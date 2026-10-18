@@ -7,19 +7,16 @@ import {
   Volume2,
   CheckCircle2,
   AlertTriangle,
-  ArrowRight,
-  TrendingUp,
-  FileAudio,
   UserCheck,
   Phone,
   PhoneOff,
 } from 'lucide-react';
 
 interface ProblemSolutionProps {
-  onOpenDemo: () => void;
+  onOpenDemo?: () => void;
 }
 
-export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) => {
+export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
   const [viewMode, setViewMode] = useState<'flow' | 'comparison'>('flow');
 
   const nodes = [
@@ -81,55 +78,17 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
     },
   ];
 
-  const pipelineSteps = [
-    {
-      title: 'Enquiry Received',
-      subtitle: 'Website Inbound',
-      icon: PhoneCall,
-      color: 'bg-blue-500/15 text-blue-600 border-blue-500/30',
-      step: '01',
-    },
-    {
-      title: 'AI Conversation',
-      subtitle: 'Autonomous Speech',
-      icon: Bot,
-      color: 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30',
-      step: '02',
-    },
-    {
-      title: 'Lead Qualification',
-      subtitle: 'Intent & Budget',
-      icon: TrendingUp,
-      color: 'bg-indigo-500/15 text-indigo-600 border-indigo-500/30',
-      step: '03',
-    },
-    {
-      title: 'Slot Confirmed',
-      subtitle: 'Calendar Booked',
-      icon: CalendarCheck,
-      color: 'bg-amber-500/15 text-amber-600 border-amber-500/30',
-      step: '04',
-    },
-    {
-      title: 'WhatsApp Follow-Up',
-      subtitle: 'Audit & Records',
-      icon: FileAudio,
-      color: 'bg-emerald-600/15 text-emerald-700 border-emerald-600/30',
-      step: '05',
-    },
-  ];
-
   return (
     <section
       id="problem-solution"
-      className="py-28 bg-white text-black relative border-t border-black/10 select-none"
+      className="py-12 sm:py-16 lg:py-20 bg-white text-black relative border-t border-black/10 select-none"
     >
       {/* Subtle light dot grid */}
       <div className="absolute inset-0 bg-grid-light opacity-60 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
+        <div className="text-center max-w-3xl mx-auto space-y-3">
           <h2 className="text-3xl sm:text-5xl font-black text-black tracking-tight leading-[1.12]">
             Every Missed Follow-Up Is a Missed Opportunity.{' '}
             <span className="block bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-600 bg-clip-text text-transparent font-extrabold mt-1">
@@ -170,7 +129,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
 
         {/* View Mode 1: Central AI Hub Diagram */}
         {viewMode === 'flow' ? (
-          <div className="mt-10 space-y-8">
+          <div className="mt-6 sm:mt-8">
             {/* Main Interactive Diagram Canvas (No outer card border/background) */}
             <div className="relative">
               {/* Connecting circuit lines SVG overlay with emerald & cyan accent */}
@@ -328,54 +287,6 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                     </p>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Bottom Pipeline Ribbon: 5 Sequential Stages with Priority Color Accents */}
-            <div className="pt-2 space-y-4">
-              <div className="text-center">
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-zinc-500">
-                  End-to-End Autonomous Follow-Up Pipeline
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-                {pipelineSteps.map((step, idx) => {
-                  const Icon = step.icon;
-                  return (
-                    <div
-                      key={step.title}
-                      className="group rounded-2xl bg-white border border-zinc-200 p-4 text-center hover:border-black transition-all flex flex-col items-center justify-between shadow-sm"
-                    >
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform ${step.color} border`}>
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <span className="text-[10px] font-mono font-bold text-zinc-400 block mb-0.5">
-                        Step {step.step}
-                      </span>
-                      <h5 className="text-xs font-bold text-black">{step.title}</h5>
-                      <p className="text-[11px] text-zinc-500 mt-0.5">{step.subtitle}</p>
-
-                      {idx < pipelineSteps.length - 1 && (
-                        <div className="hidden lg:block absolute -right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 font-mono">
-                          &rarr;
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Centered CTA Button to Demo */}
-              <div className="pt-3 text-center">
-                <button
-                  type="button"
-                  onClick={onOpenDemo}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 transition-all shadow-md shadow-blue-500/20 cursor-pointer"
-                >
-                  <span>Experience This Live</span>
-                  <ArrowRight className="w-4 h-4 text-white" />
-                </button>
               </div>
             </div>
           </div>
