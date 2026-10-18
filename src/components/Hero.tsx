@@ -2,27 +2,6 @@ import React from 'react';
 import { ArrowDown, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const Hero: React.FC = () => {
-  const cardRef = React.useRef<HTMLDivElement>(null);
-  const [isCardHovered, setIsCardHovered] = React.useState(false);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    cardRef.current.style.setProperty('--mouse-x', `${x}px`);
-    cardRef.current.style.setProperty('--mouse-y', `${y}px`);
-  };
-
-  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
-    setIsCardHovered(true);
-    handleMouseMove(e);
-  };
-
-  const handleMouseLeave = () => {
-    setIsCardHovered(false);
-  };
-
   const scrollToNext = () => {
     const nextSection = document.querySelector('#problem-solution');
     if (nextSection) {
@@ -61,25 +40,13 @@ export const Hero: React.FC = () => {
 
         {/* Right Column: Pricing & Turn-Key Setup Highlight Card (Enlarged, Dotted Background, Clean Non-Neon) */}
         <div className="w-full max-w-lg lg:max-w-[490px] xl:max-w-[520px] shrink-0">
-          <div
-            ref={cardRef}
-            onMouseMove={handleMouseMove}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            className="relative rounded-2xl bg-zinc-950 border border-white/20 hover:border-white/35 p-7 sm:p-8 xl:p-9 shadow-2xl overflow-hidden transition-colors text-left"
-          >
-            {/* Dotted background pattern strictly inside the rate card: only dots around the cursor fade out */}
+          <div className="relative rounded-2xl bg-zinc-950 border border-white/20 p-7 sm:p-8 xl:p-9 shadow-2xl overflow-hidden text-left">
+            {/* Dotted background pattern strictly inside the rate card */}
             <div
-              className="absolute inset-0 pointer-events-none transition-[opacity] duration-200"
+              className="absolute inset-0 pointer-events-none"
               style={{
                 backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.28) 1.35px, transparent 1.35px)',
                 backgroundSize: '18px 18px',
-                maskImage: isCardHovered
-                  ? 'radial-gradient(circle 120px at var(--mouse-x, -999px) var(--mouse-y, -999px), transparent 0%, rgba(0, 0, 0, 0.2) 60%, black 100%)'
-                  : 'none',
-                WebkitMaskImage: isCardHovered
-                  ? 'radial-gradient(circle 120px at var(--mouse-x, -999px) var(--mouse-y, -999px), transparent 0%, rgba(0, 0, 0, 0.2) 60%, black 100%)'
-                  : 'none',
               }}
             />
 
