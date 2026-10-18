@@ -23,13 +23,13 @@ export const Hero: React.FC = () => {
       className="relative min-h-screen w-full bg-black flex flex-col items-center justify-center px-4 sm:px-8 lg:px-12 text-center select-none overflow-hidden"
     >
       {/* Subtle monochrome dot grid */}
-      <div className="absolute inset-0 bg-grid-dark opacity-40 pointer-events-none" />
+      <div className="absolute inset-0 bg-grid-dark opacity-65 pointer-events-none" />
 
       {/* Main 2-Column Container */}
-      <div className="relative z-10 w-full max-w-7xl xl:max-w-[1400px] mx-auto my-auto py-20 sm:py-24 lg:py-28 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
+      <div className="relative z-10 w-full max-w-7xl xl:max-w-[1450px] mx-auto my-auto py-20 sm:py-24 lg:py-28 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
         {/* Left Column: Enlarged headline fitted cleanly to left side of the screen */}
-        <div className="flex-1 text-left w-full max-w-2xl lg:max-w-3xl xl:max-w-4xl">
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl 2xl:text-[5.5rem] font-black text-white tracking-tight leading-[1.04]">
+        <div className="flex-1 text-left w-full max-w-3xl lg:max-w-4xl xl:max-w-5xl">
+          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] 2xl:text-[6.5rem] font-black text-white tracking-tight leading-[1.02]">
             Never Miss a Lead.
             <br />
             <span className="text-zinc-200">
@@ -40,12 +40,12 @@ export const Hero: React.FC = () => {
 
         {/* Right Column: Pricing & Turn-Key Setup Highlight Card (Enlarged, Dotted Background, Clean Non-Neon) */}
         <div className="w-full max-w-lg lg:max-w-[490px] xl:max-w-[520px] shrink-0">
-          <div className="relative rounded-2xl bg-zinc-950 border border-white/15 hover:border-white/30 p-7 sm:p-8 xl:p-9 shadow-2xl overflow-hidden transition-colors text-left group">
-            {/* Dotted background pattern strictly inside the rate card */}
+          <div className="relative rounded-2xl bg-zinc-950 border border-white/20 hover:border-white/35 p-7 sm:p-8 xl:p-9 shadow-2xl overflow-hidden transition-colors text-left group">
+            {/* Dotted background pattern strictly inside the rate card - bright & clearly visible */}
             <div
-              className="absolute inset-0 pointer-events-none opacity-45"
+              className="absolute inset-0 pointer-events-none"
               style={{
-                backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.16) 1.25px, transparent 1.25px)',
+                backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.45) 1.5px, transparent 1.5px)',
                 backgroundSize: '18px 18px',
               }}
             />
