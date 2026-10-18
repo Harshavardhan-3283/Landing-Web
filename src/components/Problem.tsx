@@ -1,5 +1,5 @@
 import React from 'react';
-import { PhoneOff, Clock, Repeat, CalendarX, EyeOff, AlertTriangle } from 'lucide-react';
+import { PhoneOff, Clock, Repeat, CalendarX, EyeOff, AlertCircle } from 'lucide-react';
 import { PROBLEM_CARDS } from '../data/siteContent';
 
 const iconMap = {
@@ -12,26 +12,23 @@ const iconMap = {
 
 export const Problem: React.FC = () => {
   return (
-    <section id="problem" className="py-24 bg-[#080b13] relative border-t border-white/5">
-      {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-rose-500/5 blur-[120px] rounded-full pointer-events-none" />
+    <section id="problem" className="py-28 bg-white text-black relative border-t border-black/10">
+      {/* Subtle light dot grid */}
+      <div className="absolute inset-0 bg-grid-light opacity-50 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-rose-500/25 bg-rose-500/10 text-xs font-semibold text-rose-300">
-            <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-black/20 bg-zinc-100 text-xs font-bold text-black uppercase tracking-wider">
+            <AlertCircle className="w-3.5 h-3.5 text-black" />
             <span>The Traditional Follow-Up Bottleneck</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            Every Missed Follow-Up Is a{' '}
-            <span className="bg-gradient-to-r from-rose-400 via-amber-300 to-orange-400 bg-clip-text text-transparent">
-              Missed Opportunity.
-            </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
+            Every Missed Follow-Up Is a Missed Opportunity.
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300">
+          <p className="text-base sm:text-lg text-zinc-700 font-medium">
             When customer acquisition costs are rising, manual sales workflows fail to connect with prospects when their buying interest is highest.
           </p>
         </div>
@@ -43,29 +40,29 @@ export const Problem: React.FC = () => {
             return (
               <div
                 key={item.id}
-                className={`relative group rounded-2xl bg-[#0c111e] border border-white/10 p-6 hover:border-rose-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-rose-500/5 flex flex-col justify-between ${
+                className={`relative group rounded-2xl bg-zinc-50 border border-zinc-200 p-7 hover:border-black transition-all duration-200 flex flex-col justify-between ${
                   index === 4 ? 'md:col-span-2 lg:col-span-1' : ''
                 }`}
               >
                 <div>
                   {/* Card Icon */}
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500/15 to-amber-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 mb-5 group-hover:scale-105 transition-transform duration-200">
-                    <IconComponent className="w-6 h-6" />
+                  <div className="w-12 h-12 rounded-xl bg-black text-white flex items-center justify-center mb-5 group-hover:scale-105 transition-transform duration-200">
+                    <IconComponent className="w-5 h-5" />
                   </div>
 
-                  <h3 className="text-lg font-bold text-white mb-2.5 group-hover:text-rose-200 transition-colors">
+                  <h3 className="text-lg font-bold text-black mb-2.5">
                     {item.title}
                   </h3>
 
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-sm text-zinc-600 leading-relaxed font-normal">
                     {item.description}
                   </p>
                 </div>
 
                 {/* Bottom Impact Badge */}
-                <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-medium">
-                  <span className="text-slate-400">Bottleneck:</span>
-                  <span className="text-rose-400 font-semibold bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20">
+                <div className="mt-6 pt-4 border-t border-zinc-200 flex items-center justify-between text-xs font-semibold">
+                  <span className="text-zinc-500">Bottleneck:</span>
+                  <span className="text-black bg-zinc-200 px-2.5 py-0.5 rounded border border-zinc-300">
                     {item.impact}
                   </span>
                 </div>

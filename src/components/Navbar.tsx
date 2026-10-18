@@ -20,9 +20,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
 
   const navLinks = [
     { label: 'Home', href: '#hero' },
+    { label: 'The Problem', href: '#problem' },
+    { label: 'The Solution', href: '#solution' },
     { label: 'How It Works', href: '#how-it-works' },
     { label: 'Features', href: '#features' },
+    { label: 'Dashboard', href: '#dashboard-preview' },
     { label: 'Industries', href: '#industries' },
+    { label: 'Benefits', href: '#benefits' },
     { label: 'FAQs', href: '#faqs' },
     { label: 'Contact', href: '#demo-form' },
   ];
@@ -40,8 +44,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#07090e]/90 backdrop-blur-md border-b border-white/10 py-3.5 shadow-2xl shadow-black/50'
-          : 'bg-transparent py-5'
+          ? 'bg-black/95 backdrop-blur-md border-b border-white/15 py-3 shadow-xl'
+          : 'bg-black/40 backdrop-blur-sm py-4 border-b border-white/5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -50,36 +54,36 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
           <a
             href="#hero"
             onClick={(e) => handleLinkClick(e, '#hero')}
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+            className="focus:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-lg"
             aria-label="DevDoes AI Calling CRM Home"
           >
-            <BrandLogo size="md" />
+            <BrandLogo size="md" variant="light" />
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#0e1322]/80 px-4 py-1.5 rounded-full border border-white/10 backdrop-blur-sm">
+          <nav className="hidden lg:flex items-center gap-0.5 bg-zinc-950/90 px-3.5 py-1.5 rounded-full border border-white/15">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className="px-3.5 py-1.5 text-sm font-medium text-slate-300 hover:text-white rounded-full transition-colors hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                className="px-3 py-1 text-xs font-semibold text-zinc-300 hover:text-white rounded-full transition-colors hover:bg-white/10"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Primary CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Primary CTA Button */}
+          <div className="hidden sm:flex items-center gap-3">
             <button
               type="button"
               onClick={onOpenDemo}
-              className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:via-indigo-500 hover:to-violet-500 shadow-lg shadow-blue-500/20 hover:shadow-blue-500/35 transition-all duration-200 active:scale-[0.98] border border-blue-400/30"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-all active:scale-[0.98] border border-white shadow-sm"
             >
-              <PhoneCall className="w-4 h-4 text-blue-200 group-hover:rotate-12 transition-transform duration-200" />
+              <PhoneCall className="w-3.5 h-3.5 text-black" />
               <span>Book a Free Demo</span>
-              <ArrowRight className="w-4 h-4 text-blue-200 group-hover:translate-x-0.5 transition-transform duration-200" />
+              <ArrowRight className="w-3.5 h-3.5 text-black" />
             </button>
           </div>
 
@@ -87,25 +91,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-300 hover:text-white bg-[#0f1422] border border-white/10 hover:border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-zinc-300 hover:text-white bg-zinc-900 border border-white/10"
             aria-label="Toggle navigation menu"
-            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-white/10 bg-[#090d18]/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-3 animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="lg:hidden border-b border-white/15 bg-black px-4 pt-3 pb-6 space-y-3 animate-in fade-in duration-150">
           <nav className="flex flex-col space-y-1">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className="px-4 py-2.5 text-base font-medium text-slate-200 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+                className="px-3 py-2 text-sm font-semibold text-zinc-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
               >
                 {link.label}
               </a>
@@ -118,11 +121,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
                 setMobileMenuOpen(false);
                 onOpenDemo();
               }}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-500/25 border border-blue-400/30"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold text-black bg-white hover:bg-zinc-200 border border-white"
             >
-              <PhoneCall className="w-4 h-4" />
+              <PhoneCall className="w-3.5 h-3.5" />
               <span>Book a Free Demo</span>
-              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>

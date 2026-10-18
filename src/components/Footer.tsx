@@ -21,9 +21,13 @@ export const Footer: React.FC<FooterProps> = ({
 
   const navLinks = [
     { label: 'Home', href: '#hero' },
+    { label: 'The Problem', href: '#problem' },
+    { label: 'The Solution', href: '#solution' },
     { label: 'How It Works', href: '#how-it-works' },
     { label: 'Features', href: '#features' },
+    { label: 'Dashboard', href: '#dashboard-preview' },
     { label: 'Industries', href: '#industries' },
+    { label: 'Benefits', href: '#benefits' },
     { label: 'FAQs', href: '#faqs' },
     { label: 'Contact', href: '#demo-form' },
   ];
@@ -46,29 +50,29 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-[#05070c] border-t border-white/10 pt-16 pb-12 text-slate-400 font-sans relative">
+    <footer className="bg-black border-t border-white/10 pt-16 pb-12 text-zinc-400 font-sans relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          {/* Brand info (Col 1-5) */}
+          {/* Brand info */}
           <div className="lg:col-span-5 space-y-4">
-            <BrandLogo size="md" />
-            <p className="text-sm text-slate-300 leading-relaxed max-w-sm pt-2">
+            <BrandLogo size="md" variant="light" />
+            <p className="text-sm text-zinc-300 leading-relaxed max-w-sm pt-2">
               DevDoes AI Calling CRM is an enterprise-grade autonomous lead follow-up platform that automates customer communication through AI voice calls, WhatsApp messages, and direct calendar scheduling.
             </p>
             <div className="pt-2">
               <button
                 type="button"
                 onClick={onOpenDemo}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-blue-600/80 hover:bg-blue-600 border border-blue-400/30 transition-all shadow-md shadow-blue-600/20"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-all border border-white"
               >
                 <span>Book a Free Demonstration</span>
               </button>
             </div>
           </div>
 
-          {/* Navigation Links (Col 6-7) */}
+          {/* Navigation Links */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">
+            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
               Navigation
             </h4>
             <ul className="space-y-2 text-xs">
@@ -77,7 +81,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <a
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link.href)}
-                    className="hover:text-blue-400 transition-colors"
+                    className="hover:text-white transition-colors"
                   >
                     {link.label}
                   </a>
@@ -86,10 +90,10 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
-          {/* Features (Col 8-10) */}
+          {/* Features */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">
-              Core Capabilities
+            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+              Capabilities
             </h4>
             <ul className="space-y-2 text-xs">
               {featureLinks.map((feat) => (
@@ -97,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <a
                     href={feat.href}
                     onClick={(e) => handleLinkClick(e, feat.href)}
-                    className="hover:text-blue-400 transition-colors"
+                    className="hover:text-white transition-colors"
                   >
                     {feat.label}
                   </a>
@@ -106,12 +110,12 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
-          {/* Contact Details & Team (Col 11-12) */}
+          {/* Contact & Team Portal */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">
+            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
               Enquiry &amp; Support
             </h4>
-            <div className="space-y-2 text-xs text-slate-400">
+            <div className="space-y-2 text-xs text-zinc-400">
               <p className="leading-relaxed">
                 Connect directly through our enquiry form to schedule a tailored walkthrough.
               </p>
@@ -119,21 +123,21 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="#demo-form"
                   onClick={(e) => handleLinkClick(e, '#demo-form')}
-                  className="text-blue-400 hover:underline font-semibold block"
+                  className="text-white hover:underline font-bold block"
                 >
                   Submit Demo Request &rarr;
                 </a>
               </div>
 
               {/* Discreet Business Team Portal Link */}
-              <div className="pt-4 border-t border-white/5">
+              <div className="pt-4 border-t border-white/10">
                 <button
                   type="button"
                   onClick={onOpenTeamPortal}
-                  className="flex items-center gap-1.5 text-[11px] text-slate-400 hover:text-slate-300 transition-colors"
+                  className="flex items-center gap-1.5 text-[11px] text-zinc-500 hover:text-white transition-colors"
                   title="DevDoes Team Submissions Viewer"
                 >
-                  <Lock className="w-3 h-3 text-slate-400" />
+                  <Lock className="w-3 h-3 text-zinc-500" />
                   <span>Team Submissions Portal</span>
                 </button>
               </div>
@@ -143,13 +147,13 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <div className="flex flex-wrap items-center gap-4 text-slate-400">
+          <div className="flex flex-wrap items-center gap-4 text-zinc-500">
             <span>&copy; {new Date().getFullYear()} DevDoes AI Calling CRM. All rights reserved.</span>
             <span>•</span>
             <button
               type="button"
               onClick={onOpenPrivacy}
-              className="hover:text-slate-300 flex items-center gap-1 transition-colors"
+              className="hover:text-white flex items-center gap-1 transition-colors"
             >
               <Shield className="w-3 h-3" />
               <span>Privacy Policy</span>
@@ -158,7 +162,7 @@ export const Footer: React.FC<FooterProps> = ({
             <button
               type="button"
               onClick={onOpenTerms}
-              className="hover:text-slate-300 flex items-center gap-1 transition-colors"
+              className="hover:text-white flex items-center gap-1 transition-colors"
             >
               <FileText className="w-3 h-3" />
               <span>Terms &amp; Conditions</span>
@@ -168,10 +172,10 @@ export const Footer: React.FC<FooterProps> = ({
           <button
             type="button"
             onClick={scrollToTop}
-            className="p-2 rounded-lg bg-[#0e1322] border border-white/10 hover:border-white/20 text-slate-300 hover:text-white transition-all flex items-center gap-1.5"
+            className="p-2 rounded-lg bg-zinc-900 border border-white/15 hover:border-white text-zinc-300 hover:text-white transition-all flex items-center gap-1.5 text-xs font-mono"
             aria-label="Scroll to top"
           >
-            <span className="text-[11px]">Back to top</span>
+            <span>Back to top</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>

@@ -20,36 +20,35 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
   });
 
   return (
-    <section id="faqs" className="py-24 bg-[#07090e] relative border-t border-white/5">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <section id="faqs" className="py-28 bg-black text-white relative border-t border-white/10">
+      <div className="absolute inset-0 bg-grid-dark opacity-40 pointer-events-none" />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-xs font-semibold text-blue-300">
-            <HelpCircle className="w-3.5 h-3.5 text-blue-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/20 bg-zinc-900 text-xs font-bold text-white uppercase tracking-wider">
+            <HelpCircle className="w-3.5 h-3.5 text-white" />
             <span>Got Questions?</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            Frequently Asked{' '}
-            <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-violet-400 bg-clip-text text-transparent">
-              Questions.
-            </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+            Frequently Asked Questions.
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300">
+          <p className="text-base sm:text-lg text-zinc-300 font-medium">
             Straightforward answers regarding our AI calling technology, integrations, and deployment capabilities.
           </p>
 
-          {/* Quick Search Filter */}
+          {/* Monochrome Search Filter */}
           <div className="max-w-md mx-auto pt-4">
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search questions (e.g., WhatsApp, recording, demo)..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0c101d] border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-950 border border-white/20 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors font-sans"
               />
             </div>
           </div>
@@ -64,24 +63,24 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
                 key={faq.id}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? 'bg-[#0e1322] border-blue-500/40 shadow-lg shadow-blue-500/5'
-                    : 'bg-[#0a0e19] border-white/5 hover:border-white/15'
+                    ? 'bg-zinc-900 border-white'
+                    : 'bg-zinc-950 border-white/10 hover:border-white/30'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => toggleAccordion(faq.id)}
-                  className="w-full px-6 py-4.5 flex items-center justify-between text-left gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  className="w-full px-6 py-4.5 flex items-center justify-between text-left gap-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-white"
                   aria-expanded={isOpen}
                 >
-                  <span className={`text-base font-bold transition-colors ${isOpen ? 'text-blue-300' : 'text-white'}`}>
+                  <span className="text-base font-bold text-white">
                     {faq.question}
                   </span>
                   <div
                     className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-transform duration-200 ${
                       isOpen
-                        ? 'bg-blue-600/20 border-blue-500/40 text-blue-300 rotate-180'
-                        : 'bg-white/5 border-white/10 text-slate-400'
+                        ? 'bg-white text-black border-white rotate-180'
+                        : 'bg-zinc-900 border-white/20 text-white'
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -89,7 +88,7 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-5 pt-1 text-sm text-slate-300 leading-relaxed border-t border-white/5 animate-in fade-in duration-150">
+                  <div className="px-6 pb-5 pt-1 text-sm text-zinc-300 leading-relaxed border-t border-white/10 font-normal">
                     {faq.answer}
                   </div>
                 )}
@@ -98,27 +97,27 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
           })}
 
           {filteredFaqs.length === 0 && (
-            <div className="text-center py-10 text-slate-400 text-sm">
-              No matching questions found for "{searchQuery}". Try a different keyword or contact our team directly below.
+            <div className="text-center py-10 text-zinc-500 text-sm">
+              No matching questions found for "{searchQuery}".
             </div>
           )}
         </div>
 
         {/* Still have questions CTA */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#0c101d] border border-white/10 text-center sm:flex sm:items-center sm:justify-between gap-4">
+        <div className="mt-12 p-6 rounded-2xl bg-zinc-950 border border-white/20 text-center sm:flex sm:items-center sm:justify-between gap-4">
           <div className="text-left mb-4 sm:mb-0">
             <h4 className="text-base font-bold text-white">Have a specific technical question?</h4>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-zinc-400 mt-0.5">
               Our engineering team is happy to review your telephony or CRM integration setup.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenDemo}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors border border-blue-400/30"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-colors border border-white"
           >
             <span>Ask During Demo</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 text-black" />
           </button>
         </div>
       </div>

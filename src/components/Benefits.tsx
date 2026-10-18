@@ -6,7 +6,6 @@ import {
   Eye,
   BarChart2,
   Users,
-  Sparkles,
   ShieldCheck,
 } from 'lucide-react';
 import { BENEFITS } from '../data/siteContent';
@@ -22,23 +21,21 @@ const benefitIcons = [
 
 export const Benefits: React.FC = () => {
   return (
-    <section id="benefits" className="py-24 bg-[#080c16] relative border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <section id="benefits" className="py-28 bg-white text-black relative border-t border-black/10">
+      <div className="absolute inset-0 bg-grid-light opacity-50 pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-xs font-semibold text-blue-300">
-            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-black/20 bg-zinc-100 text-xs font-bold text-black uppercase tracking-wider">
             <span>Operational Advantages</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            Spend Less Time Chasing Leads.{' '}
-            <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-violet-400 bg-clip-text text-transparent">
-              More Time Growing Your Business.
-            </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
+            Spend Less Time Chasing Leads. More Time Growing Your Business.
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300">
+          <p className="text-base sm:text-lg text-zinc-700 font-medium">
             Practical operational efficiency improvements designed to eliminate manual bottlenecks without relying on exaggerated promises.
           </p>
         </div>
@@ -50,35 +47,35 @@ export const Benefits: React.FC = () => {
             return (
               <div
                 key={benefit.title}
-                className="rounded-2xl bg-[#0c101d] border border-white/10 p-7 hover:border-blue-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/5 flex flex-col justify-between"
+                className="rounded-2xl bg-zinc-50 border border-zinc-300 p-7 hover:border-black transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600/20 to-indigo-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
-                      <Icon className="w-6 h-6" />
+                    <div className="w-12 h-12 rounded-xl bg-black text-white flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-white" />
                     </div>
 
-                    <div className="text-right">
-                      <span className="text-lg font-bold font-mono text-white block">
+                    <div className="text-right font-mono">
+                      <span className="text-xl font-black text-black block">
                         {benefit.stat}
                       </span>
-                      <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400">
+                      <span className="text-[10px] uppercase tracking-wider text-zinc-500 font-bold">
                         {benefit.statLabel}
                       </span>
                     </div>
                   </div>
 
-                  <h3 className="text-lg font-bold text-white mb-2.5">
+                  <h3 className="text-lg font-bold text-black mb-2.5">
                     {benefit.title}
                   </h3>
 
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-sm text-zinc-600 leading-relaxed font-normal">
                     {benefit.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/5 flex items-center gap-2 text-xs text-blue-400 font-medium">
-                  <ShieldCheck className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                <div className="mt-6 pt-4 border-t border-zinc-200 flex items-center gap-2 text-xs text-black font-semibold">
+                  <ShieldCheck className="w-4 h-4 text-black shrink-0" />
                   <span>Standardized Operational Workflow</span>
                 </div>
               </div>

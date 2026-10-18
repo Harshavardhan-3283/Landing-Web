@@ -39,14 +39,14 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-slate-100 flex flex-col font-sans selection:bg-blue-500/30 selection:text-white">
+    <div className="min-h-screen bg-black text-white flex flex-col font-sans selection:bg-white selection:text-black">
       {/* Navigation */}
       <Navbar onOpenDemo={scrollToDemo} />
 
       {/* Main Sections */}
       <main className="flex-1">
-        {/* Section 2: Hero */}
-        <Hero onOpenDemo={scrollToDemo} />
+        {/* Section 1: Hero */}
+        <Hero />
 
         {/* Section 3: The Problem */}
         <Problem />

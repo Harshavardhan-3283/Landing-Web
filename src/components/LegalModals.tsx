@@ -14,16 +14,16 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in duration-200"
     >
-      <div className="relative w-full max-w-2xl max-h-[85vh] bg-[#0c101d] border border-white/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-left">
+      <div className="relative w-full max-w-2xl max-h-[85vh] bg-zinc-950 border border-white/20 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-left text-white">
         {/* Header */}
-        <div className="px-6 py-4 bg-[#090d18] border-b border-white/10 flex items-center justify-between">
+        <div className="px-6 py-4 bg-black border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             {type === 'privacy' ? (
-              <Shield className="w-5 h-5 text-blue-400" />
+              <Shield className="w-5 h-5 text-white" />
             ) : (
-              <FileText className="w-5 h-5 text-indigo-400" />
+              <FileText className="w-5 h-5 text-white" />
             )}
             <h3 className="text-lg font-bold text-white">
               {type === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'}
@@ -32,7 +32,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 transition-colors"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 transition-colors"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -40,10 +40,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 overflow-y-auto space-y-4 text-sm text-slate-300 leading-relaxed font-sans">
+        <div className="p-6 overflow-y-auto space-y-4 text-sm text-zinc-300 leading-relaxed font-sans">
           {type === 'privacy' ? (
             <>
-              <p className="text-xs font-mono text-slate-400">Effective Date: October 2026</p>
+              <p className="text-xs font-mono text-zinc-500">Effective Date: October 2026</p>
               <h4 className="text-base font-bold text-white">1. Information We Collect</h4>
               <p>
                 When you request a demo or submit an enquiry through the DevDoes AI Calling CRM website, we collect the business information you explicitly provide, including your full name, work email address, mobile phone number, company name, industry, and project specifications.
@@ -66,7 +66,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
             </>
           ) : (
             <>
-              <p className="text-xs font-mono text-slate-400">Effective Date: October 2026</p>
+              <p className="text-xs font-mono text-zinc-500">Effective Date: October 2026</p>
               <h4 className="text-base font-bold text-white">1. Service Scope</h4>
               <p>
                 DevDoes AI Calling CRM provides autonomous AI telephony integration, WhatsApp automation workflows, and conversation management tools. This website is an informational and lead-generation portal for prospective business clients.
@@ -91,11 +91,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 bg-[#090d18] border-t border-white/10 flex justify-end">
+        <div className="px-6 py-4 bg-black border-t border-white/10 flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors"
+            className="px-5 py-2 rounded-xl text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-colors"
           >
             I Understand
           </button>
