@@ -26,74 +26,81 @@ export const Hero: React.FC = () => {
       <div className="absolute inset-0 bg-grid-dark opacity-40 pointer-events-none" />
 
       {/* Main 2-Column Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto my-auto py-24 sm:py-28 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
-        {/* Left Column: ONLY this one sentence */}
-        <div className="flex-1 text-left max-w-2xl lg:max-w-2xl xl:max-w-3xl">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black text-white tracking-tighter leading-[1.1]">
-            Never Miss a Lead.<br />
-            <span className="bg-gradient-to-r from-zinc-200 via-blue-200 to-indigo-200 bg-clip-text text-transparent">
+      <div className="relative z-10 w-full max-w-7xl xl:max-w-[1400px] mx-auto my-auto py-20 sm:py-24 lg:py-28 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
+        {/* Left Column: Enlarged headline fitted cleanly to left side of the screen */}
+        <div className="flex-1 text-left w-full max-w-2xl lg:max-w-3xl xl:max-w-4xl">
+          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl 2xl:text-[5.5rem] font-black text-white tracking-tight leading-[1.04]">
+            Never Miss a Lead.
+            <br />
+            <span className="text-zinc-200">
               Let AI Handle the Follow-Up.
             </span>
           </h1>
         </div>
 
-        {/* Right Column: Pricing & Turn-Key Setup Highlight Card */}
-        <div className="w-full max-w-md shrink-0">
-          <div className="relative rounded-2xl bg-zinc-950/90 border border-white/20 p-6 sm:p-7 shadow-2xl backdrop-blur-xl hover:border-emerald-500/60 transition-all duration-300 group text-left">
-            {/* Ambient soft glow */}
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-emerald-500/20 via-blue-500/20 to-indigo-500/20 rounded-2xl blur-md opacity-40 group-hover:opacity-80 transition-opacity pointer-events-none" />
+        {/* Right Column: Pricing & Turn-Key Setup Highlight Card (Enlarged, Dotted Background, Clean Non-Neon) */}
+        <div className="w-full max-w-lg lg:max-w-[490px] xl:max-w-[520px] shrink-0">
+          <div className="relative rounded-2xl bg-zinc-950 border border-white/15 hover:border-white/30 p-7 sm:p-8 xl:p-9 shadow-2xl overflow-hidden transition-colors text-left group">
+            {/* Dotted background pattern strictly inside the rate card */}
+            <div
+              className="absolute inset-0 pointer-events-none opacity-45"
+              style={{
+                backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.16) 1.25px, transparent 1.25px)',
+                backgroundSize: '18px 18px',
+              }}
+            />
 
-            <div className="relative z-10 space-y-4">
-              {/* Badge */}
+            <div className="relative z-10 space-y-5">
+              {/* Badge & Sub-label */}
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider">
-                  <Zap className="w-3 h-3 text-emerald-400" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+                  <Zap className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Transparent Rate</span>
                 </span>
-                <span className="text-[10px] font-mono text-zinc-500 font-medium">Turn-Key Setup</span>
+                <span className="text-xs font-mono text-zinc-400 font-medium">Turn-Key Setup</span>
               </div>
 
               {/* Highlight 1: Starts from 4rs Talk time */}
-              <div className="border-b border-white/10 pb-3.5">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block mb-1">
+              <div className="border-b border-white/10 pb-4">
+                <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-1">
                   AI Calling Talk Time
                 </span>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-                    ₹4<span className="text-emerald-400 text-lg sm:text-xl font-bold">/min</span>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl sm:text-5xl font-black text-white tracking-tight">
+                    ₹4<span className="text-emerald-400 text-xl sm:text-2xl font-bold">/min</span>
                   </span>
-                  <span className="text-xs text-zinc-400 font-semibold">(4 Rs) Talk Time</span>
+                  <span className="text-sm sm:text-base text-zinc-300 font-semibold">(4 Rs) Talk Time</span>
                 </div>
-                <p className="text-xs text-zinc-400 mt-1 leading-snug">
+                <p className="text-sm text-zinc-300 mt-2 leading-relaxed">
                   Starts from <strong>4 Rs Talk Time</strong> per minute. Pay strictly for connected conversations.
                 </p>
               </div>
 
               {/* Highlight 2: Upto full setup at once */}
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+              <div className="space-y-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-4 h-4 text-blue-400" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white leading-tight">
+                    <h4 className="text-base font-bold text-white leading-tight">
                       Up to Full Setup at Once
                     </h4>
-                    <span className="text-[10px] text-zinc-400">Zero-friction single deployment</span>
+                    <span className="text-xs text-zinc-400">Zero-friction single deployment</span>
                   </div>
                 </div>
 
-                <ul className="text-xs text-zinc-400 space-y-1.5 pt-1 font-medium">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <ul className="text-sm text-zinc-300 space-y-2 pt-1 font-medium">
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>Custom AI voice prompts &amp; dialogues</span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>WhatsApp business &amp; calendar sync</span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>End-to-end CRM lead triage configured</span>
                   </li>
                 </ul>
@@ -104,10 +111,10 @@ export const Hero: React.FC = () => {
                 <button
                   type="button"
                   onClick={scrollToDemo}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-colors shadow-md cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2.5 py-3 sm:py-3.5 px-5 rounded-xl text-sm font-bold text-black bg-white hover:bg-zinc-200 transition-colors shadow-lg cursor-pointer"
                 >
                   <span>Book Free Setup Demo</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-black" />
+                  <ArrowRight className="w-4 h-4 text-black" />
                 </button>
               </div>
             </div>
