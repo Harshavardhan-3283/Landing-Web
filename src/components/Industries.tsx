@@ -21,21 +21,21 @@ const industryIcons = {
 
 export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
   return (
-    <section id="industries" className="py-28 bg-black text-white relative border-t border-white/10">
-      <div className="absolute inset-0 bg-grid-dark opacity-40 pointer-events-none" />
+    <section id="industries" className="py-28 bg-white text-black relative border-t border-black/10">
+      <div className="absolute inset-0 bg-grid-light opacity-50 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/20 bg-zinc-900 text-xs font-bold text-white uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-black/20 bg-zinc-100 text-xs font-bold text-black uppercase tracking-wider">
             <span>Versatile Across Sectors</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
             Built for Businesses That Depend on Follow-Ups.
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-300 font-medium">
+          <p className="text-base sm:text-lg text-zinc-700 font-medium">
             Tailored voice dialogues and WhatsApp workflows calibrated to the exact customer journey of your industry.
           </p>
         </div>
@@ -47,34 +47,34 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
             return (
               <div
                 key={ind.id}
-                className="group rounded-2xl bg-zinc-950 border border-white/15 p-7 hover:border-white transition-all duration-200 flex flex-col justify-between"
+                className="group rounded-2xl bg-zinc-50 border border-zinc-300 p-7 hover:border-black transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-white text-black flex items-center justify-center mb-5 group-hover:scale-105 transition-transform duration-200">
-                    <Icon className="w-5 h-5 text-black" />
+                  <div className="w-12 h-12 rounded-xl bg-black text-white flex items-center justify-center mb-5 group-hover:scale-105 transition-transform duration-200">
+                    <Icon className="w-5 h-5 text-white" />
                   </div>
 
-                  <h3 className="text-xl font-bold text-white mb-2">
+                  <h3 className="text-xl font-bold text-black mb-2">
                     {ind.title}
                   </h3>
 
                   <div className="mb-4">
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded border border-white/20 bg-white/5 text-zinc-300 inline-block">
+                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded border border-zinc-300 bg-zinc-200 text-black font-semibold inline-block">
                       Solves: {ind.problemSolved}
                     </span>
                   </div>
 
-                  <p className="text-sm text-zinc-400 leading-relaxed font-normal">
+                  <p className="text-sm text-zinc-600 leading-relaxed font-normal">
                     {ind.workflowDescription}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-white/10 space-y-3">
+                <div className="mt-6 pt-5 border-t border-zinc-200 space-y-3">
                   <div className="flex flex-wrap gap-1.5">
                     {ind.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-white/15 text-zinc-300"
+                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-200 text-black font-medium border border-zinc-300"
                       >
                         {tag}
                       </span>
@@ -87,9 +87,9 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
         </div>
 
         {/* Non-restriction disclaimer */}
-        <div className="mt-12 text-center max-w-2xl mx-auto p-4 rounded-xl bg-zinc-950 border border-white/10 text-xs text-zinc-400">
+        <div className="mt-12 text-center max-w-2xl mx-auto p-4 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-600">
           <p>
-            <strong className="text-white">Custom Lead Intake Integration:</strong> DevDoes is not restricted to these six industries. Any business that receives website inquiries, booking forms, or ads leads can configure a custom conversational voice and WhatsApp workflow.
+            <strong className="text-black">Custom Lead Intake Integration:</strong> DevDoes is not restricted to these six industries. Any business that receives website inquiries, booking forms, or ads leads can configure a custom conversational voice and WhatsApp workflow.
           </p>
         </div>
 
@@ -97,10 +97,10 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
           <button
             type="button"
             onClick={onOpenDemo}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-all border border-white"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-white bg-black hover:bg-zinc-800 transition-all border border-black"
           >
             <span>Discuss Your Industry Workflow</span>
-            <ArrowRight className="w-4 h-4 text-black" />
+            <ArrowRight className="w-4 h-4 text-white" />
           </button>
         </div>
       </div>

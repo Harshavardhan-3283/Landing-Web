@@ -21,21 +21,21 @@ const featureIcons = {
 
 export const Features: React.FC = () => {
   return (
-    <section id="features" className="py-28 bg-black text-white relative border-t border-white/10">
-      <div className="absolute inset-0 bg-grid-dark opacity-40 pointer-events-none" />
+    <section id="features" className="py-28 bg-white text-black relative border-t border-black/10">
+      <div className="absolute inset-0 bg-grid-light opacity-50 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/20 bg-zinc-900 text-xs font-bold text-white uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-black/20 bg-zinc-100 text-xs font-bold text-black uppercase tracking-wider">
             <span>Core Product Architecture</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
             Key Features Designed for Conversion &amp; Scale.
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-300 font-medium">
+          <p className="text-base sm:text-lg text-zinc-700 font-medium">
             Engineered from the ground up for high reliability, low-latency telephony, and clean multi-tenant management.
           </p>
         </div>
@@ -47,32 +47,32 @@ export const Features: React.FC = () => {
             return (
               <div
                 key={feature.id}
-                className="group relative rounded-2xl bg-zinc-950 border border-white/15 p-7 hover:border-white transition-all duration-200 flex flex-col justify-between"
+                className="group relative rounded-2xl bg-zinc-50 border border-zinc-300 p-7 hover:border-black transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
                   {/* Icon */}
-                  <div className="w-12 h-12 rounded-xl bg-white text-black flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-200">
-                    <Icon className="w-5 h-5 text-black" />
+                  <div className="w-12 h-12 rounded-xl bg-black text-white flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-200">
+                    <Icon className="w-5 h-5 text-white" />
                   </div>
 
-                  <h3 className="text-xl font-bold text-white mb-3">
+                  <h3 className="text-xl font-bold text-black mb-3">
                     {feature.title}
                   </h3>
 
-                  <p className="text-sm text-zinc-400 leading-relaxed mb-6 font-normal">
+                  <p className="text-sm text-zinc-600 leading-relaxed mb-6 font-normal">
                     {feature.summary}
                   </p>
                 </div>
 
                 {/* Badges / Pill Tags */}
-                <div className="pt-4 border-t border-white/10 space-y-2">
+                <div className="pt-4 border-t border-zinc-200 space-y-2">
                   <div className="flex flex-wrap gap-1.5">
                     {feature.badges.map((badge) => (
                       <span
                         key={badge}
-                        className="inline-flex items-center gap-1 text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-zinc-900 border border-white/15 text-zinc-300"
+                        className="inline-flex items-center gap-1 text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-zinc-200 text-black border border-zinc-300"
                       >
-                        <Check className="w-3 h-3 text-white" />
+                        <Check className="w-3 h-3 text-black" />
                         <span>{badge}</span>
                       </span>
                     ))}

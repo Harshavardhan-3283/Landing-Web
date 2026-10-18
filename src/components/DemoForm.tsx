@@ -220,65 +220,65 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
   };
 
   return (
-    <section id="demo-form" className="py-28 bg-white text-black relative border-t border-black/10 scroll-mt-20">
-      <div className="absolute inset-0 bg-grid-light opacity-50 pointer-events-none" />
+    <section id="demo-form" className="py-28 bg-black text-white relative border-t border-white/10 scroll-mt-20">
+      <div className="absolute inset-0 bg-grid-dark opacity-40 pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center space-y-4 mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-black/20 bg-zinc-100 text-xs font-bold text-black uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/20 bg-zinc-900 text-xs font-bold text-white uppercase tracking-wider">
             <span>Consultation &amp; Architecture Walkthrough</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
             See How AI Calling Can Work for Your Business.
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-700 max-w-2xl mx-auto font-medium">
+          <p className="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto font-medium">
             Tell us a little about your business. Our team will get in touch to understand your requirements and arrange a demo.
           </p>
         </div>
 
         {/* Form Container Card */}
-        <div className="rounded-2xl bg-white border border-zinc-300 p-6 sm:p-10 shadow-xl relative text-left">
+        <div className="rounded-2xl bg-zinc-950 border border-white/20 p-6 sm:p-10 shadow-2xl relative text-left">
           {submissionSuccess ? (
             <div className="py-8 text-center space-y-6">
-              <div className="w-16 h-16 rounded-full bg-black text-white flex items-center justify-center mx-auto shadow-lg">
-                <CheckCircle2 className="w-8 h-8 text-white" />
+              <div className="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center mx-auto shadow-lg">
+                <CheckCircle2 className="w-8 h-8 text-black" />
               </div>
 
               <div className="space-y-2">
-                <span className="text-xs font-mono font-bold text-black tracking-wider uppercase">
+                <span className="text-xs font-mono font-bold text-white tracking-wider uppercase">
                   Enquiry Successfully Recorded
                 </span>
-                <h3 className="text-2xl font-black text-black">
+                <h3 className="text-2xl font-black text-white">
                   Thank You, {formData.fullName}!
                 </h3>
-                <p className="text-sm text-zinc-600 max-w-lg mx-auto font-medium">
-                  Your demo request for <strong className="text-black">{formData.businessName}</strong> has been securely registered in our system.
+                <p className="text-sm text-zinc-300 max-w-lg mx-auto font-medium">
+                  Your demo request for <strong className="text-white">{formData.businessName}</strong> has been securely registered in our system.
                 </p>
               </div>
 
               {/* Reference ID Card */}
-              <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-300 max-w-md mx-auto text-left font-mono text-xs space-y-2">
+              <div className="p-4 rounded-xl bg-black border border-white/20 max-w-md mx-auto text-left font-mono text-xs space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-zinc-600">Reference Tracking ID:</span>
-                  <span className="text-black font-bold">{confirmedEnquiryId}</span>
+                  <span className="text-zinc-400">Reference Tracking ID:</span>
+                  <span className="text-white font-bold">{confirmedEnquiryId}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-zinc-600">Preferred Channel:</span>
-                  <span className="text-black font-bold capitalize">{formData.preferredContact}</span>
+                  <span className="text-zinc-400">Preferred Channel:</span>
+                  <span className="text-white font-bold capitalize">{formData.preferredContact}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-zinc-600">Contact Target:</span>
-                  <span className="text-black">{formData.workEmail}</span>
+                  <span className="text-zinc-400">Contact Target:</span>
+                  <span className="text-white">{formData.workEmail}</span>
                 </div>
               </div>
 
               {/* Next Steps */}
-              <div className="max-w-md mx-auto text-left p-4 rounded-xl bg-zinc-100 border border-zinc-300 text-xs text-zinc-700 space-y-1.5 font-sans font-medium">
-                <h4 className="font-bold text-black text-sm flex items-center gap-1.5">
-                  <PhoneCall className="w-4 h-4 text-black" />
+              <div className="max-w-md mx-auto text-left p-4 rounded-xl bg-zinc-900 border border-white/10 text-xs text-zinc-300 space-y-1.5 font-sans font-medium">
+                <h4 className="font-bold text-white text-sm flex items-center gap-1.5">
+                  <PhoneCall className="w-4 h-4 text-white" />
                   What Happens Next:
                 </h4>
                 <p>1. Our solution architect reviews your industry ({formData.industry}) requirements.</p>
@@ -290,7 +290,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="px-6 py-2.5 rounded-xl text-xs font-bold text-black bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 transition-colors"
+                  className="px-6 py-2.5 rounded-xl text-xs font-bold text-black bg-white hover:bg-zinc-200 border border-white transition-colors"
                 >
                   Submit Another Enquiry
                 </button>
@@ -314,11 +314,11 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
 
               {/* Error Banner */}
               {apiErrorMessage && (
-                <div className="p-4 rounded-xl bg-zinc-100 border border-black/30 flex items-start gap-3 text-sm text-black">
-                  <AlertCircle className="w-5 h-5 text-black shrink-0 mt-0.5" />
+                <div className="p-4 rounded-xl bg-zinc-900 border border-white/30 flex items-start gap-3 text-sm text-white">
+                  <AlertCircle className="w-5 h-5 text-white shrink-0 mt-0.5" />
                   <div>
-                    <h5 className="font-bold text-black">Submission Alert</h5>
-                    <p className="mt-0.5 text-xs text-zinc-700">{apiErrorMessage}</p>
+                    <h5 className="font-bold text-white">Submission Alert</h5>
+                    <p className="mt-0.5 text-xs text-zinc-300">{apiErrorMessage}</p>
                   </div>
                 </div>
               )}
@@ -326,11 +326,11 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
               {/* Row 1: Full Name & Business Name */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="fullName" className="block text-xs font-bold text-black mb-1.5">
-                    Full Name <span className="text-black">*</span>
+                  <label htmlFor="fullName" className="block text-xs font-bold text-white mb-1.5">
+                    Full Name <span className="text-zinc-400">*</span>
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <User className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       id="fullName"
@@ -338,23 +338,23 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                       value={formData.fullName}
                       onChange={handleInputChange}
                       placeholder="e.g. Harsha Vardhan"
-                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black placeholder-zinc-400 focus:outline-none transition-colors ${
-                        errors.fullName ? 'border-black bg-zinc-100 font-semibold' : 'border-zinc-300 focus:border-black'
+                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-black border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+                        errors.fullName ? 'border-white bg-zinc-900 font-semibold' : 'border-white/20 focus:border-white'
                       }`}
                       required
                     />
                   </div>
                   {errors.fullName && (
-                    <p className="text-xs text-black font-semibold mt-1">{errors.fullName}</p>
+                    <p className="text-xs text-zinc-300 font-semibold mt-1">{errors.fullName}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="businessName" className="block text-xs font-bold text-black mb-1.5">
-                    Business / Organization Name <span className="text-black">*</span>
+                  <label htmlFor="businessName" className="block text-xs font-bold text-white mb-1.5">
+                    Business / Organization Name <span className="text-zinc-400">*</span>
                   </label>
                   <div className="relative">
-                    <Building className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Building className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       id="businessName"
@@ -362,14 +362,14 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                       value={formData.businessName}
                       onChange={handleInputChange}
                       placeholder="e.g. Apex Living Real Estate"
-                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black placeholder-zinc-400 focus:outline-none transition-colors ${
-                        errors.businessName ? 'border-black bg-zinc-100 font-semibold' : 'border-zinc-300 focus:border-black'
+                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-black border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+                        errors.businessName ? 'border-white bg-zinc-900 font-semibold' : 'border-white/20 focus:border-white'
                       }`}
                       required
                     />
                   </div>
                   {errors.businessName && (
-                    <p className="text-xs text-black font-semibold mt-1">{errors.businessName}</p>
+                    <p className="text-xs text-zinc-300 font-semibold mt-1">{errors.businessName}</p>
                   )}
                 </div>
               </div>
@@ -377,11 +377,11 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
               {/* Row 2: Work Email & Mobile Number */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="workEmail" className="block text-xs font-bold text-black mb-1.5">
-                    Work Email Address <span className="text-black">*</span>
+                  <label htmlFor="workEmail" className="block text-xs font-bold text-white mb-1.5">
+                    Work Email Address <span className="text-zinc-400">*</span>
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Mail className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="email"
                       id="workEmail"
@@ -389,23 +389,23 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                       value={formData.workEmail}
                       onChange={handleInputChange}
                       placeholder="you@company.com"
-                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black placeholder-zinc-400 focus:outline-none transition-colors ${
-                        errors.workEmail ? 'border-black bg-zinc-100 font-semibold' : 'border-zinc-300 focus:border-black'
+                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-black border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+                        errors.workEmail ? 'border-white bg-zinc-900 font-semibold' : 'border-white/20 focus:border-white'
                       }`}
                       required
                     />
                   </div>
                   {errors.workEmail && (
-                    <p className="text-xs text-black font-semibold mt-1">{errors.workEmail}</p>
+                    <p className="text-xs text-zinc-300 font-semibold mt-1">{errors.workEmail}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="mobileNumber" className="block text-xs font-bold text-black mb-1.5">
-                    Mobile / Contact Number <span className="text-black">*</span>
+                  <label htmlFor="mobileNumber" className="block text-xs font-bold text-white mb-1.5">
+                    Mobile / Contact Number <span className="text-zinc-400">*</span>
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Phone className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="tel"
                       id="mobileNumber"
@@ -413,14 +413,14 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                       value={formData.mobileNumber}
                       onChange={handleInputChange}
                       placeholder="+91 98450 12345"
-                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black placeholder-zinc-400 focus:outline-none transition-colors ${
-                        errors.mobileNumber ? 'border-black bg-zinc-100 font-semibold' : 'border-zinc-300 focus:border-black'
+                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-black border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+                        errors.mobileNumber ? 'border-white bg-zinc-900 font-semibold' : 'border-white/20 focus:border-white'
                       }`}
                       required
                     />
                   </div>
                   {errors.mobileNumber && (
-                    <p className="text-xs text-black font-semibold mt-1">{errors.mobileNumber}</p>
+                    <p className="text-xs text-zinc-300 font-semibold mt-1">{errors.mobileNumber}</p>
                   )}
                 </div>
               </div>
@@ -428,16 +428,16 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
               {/* Row 3: Industry & Monthly Lead Volume */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="industry" className="block text-xs font-bold text-black mb-1.5">
-                    Industry <span className="text-black">*</span>
+                  <label htmlFor="industry" className="block text-xs font-bold text-white mb-1.5">
+                    Industry <span className="text-zinc-400">*</span>
                   </label>
                   <select
                     id="industry"
                     name="industry"
                     value={formData.industry}
                     onChange={handleInputChange}
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black focus:outline-none transition-colors ${
-                      errors.industry ? 'border-black font-semibold' : 'border-zinc-300 focus:border-black'
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-black border text-sm text-white focus:outline-none transition-colors ${
+                      errors.industry ? 'border-white font-semibold' : 'border-white/20 focus:border-white'
                     }`}
                     required
                   >
@@ -445,27 +445,27 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                       Select your industry...
                     </option>
                     {INDUSTRY_OPTIONS.map((ind) => (
-                      <option key={ind} value={ind} className="text-black">
+                      <option key={ind} value={ind} className="bg-black text-white">
                         {ind}
                       </option>
                     ))}
                   </select>
                   {errors.industry && (
-                    <p className="text-xs text-black font-semibold mt-1">{errors.industry}</p>
+                    <p className="text-xs text-zinc-300 font-semibold mt-1">{errors.industry}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="monthlyLeadVolume" className="block text-xs font-bold text-black mb-1.5">
-                    Approximate Monthly Lead Volume <span className="text-black">*</span>
+                  <label htmlFor="monthlyLeadVolume" className="block text-xs font-bold text-white mb-1.5">
+                    Approximate Monthly Lead Volume <span className="text-zinc-400">*</span>
                   </label>
                   <select
                     id="monthlyLeadVolume"
                     name="monthlyLeadVolume"
                     value={formData.monthlyLeadVolume}
                     onChange={handleInputChange}
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black focus:outline-none transition-colors ${
-                      errors.monthlyLeadVolume ? 'border-black font-semibold' : 'border-zinc-300 focus:border-black'
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-black border text-sm text-white focus:outline-none transition-colors ${
+                      errors.monthlyLeadVolume ? 'border-white font-semibold' : 'border-white/20 focus:border-white'
                     }`}
                     required
                   >
@@ -473,24 +473,24 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                       Select lead volume range...
                     </option>
                     {LEAD_VOLUME_OPTIONS.map((vol) => (
-                      <option key={vol} value={vol} className="text-black">
+                      <option key={vol} value={vol} className="bg-black text-white">
                         {vol}
                       </option>
                     ))}
                   </select>
                   {errors.monthlyLeadVolume && (
-                    <p className="text-xs text-black font-semibold mt-1">{errors.monthlyLeadVolume}</p>
+                    <p className="text-xs text-zinc-300 font-semibold mt-1">{errors.monthlyLeadVolume}</p>
                   )}
                 </div>
               </div>
 
               {/* Row 4: Website URL */}
               <div>
-                <label htmlFor="websiteUrl" className="block text-xs font-bold text-black mb-1.5">
-                  Website URL <span className="text-zinc-500 font-normal">(Optional)</span>
+                <label htmlFor="websiteUrl" className="block text-xs font-bold text-white mb-1.5">
+                  Website URL <span className="text-zinc-400 font-normal">(Optional)</span>
                 </label>
                 <div className="relative">
-                  <Globe className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Globe className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="url"
                     id="websiteUrl"
@@ -498,20 +498,20 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                     value={formData.websiteUrl}
                     onChange={handleInputChange}
                     placeholder="https://yourcompany.com"
-                    className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black placeholder-zinc-400 focus:outline-none transition-colors ${
-                      errors.websiteUrl ? 'border-black font-semibold' : 'border-zinc-300 focus:border-black'
+                    className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-black border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+                      errors.websiteUrl ? 'border-white font-semibold' : 'border-white/20 focus:border-white'
                     }`}
                   />
                 </div>
                 {errors.websiteUrl && (
-                  <p className="text-xs text-black font-semibold mt-1">{errors.websiteUrl}</p>
+                  <p className="text-xs text-zinc-300 font-semibold mt-1">{errors.websiteUrl}</p>
                 )}
               </div>
 
               {/* Row 5: Interested Services */}
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-black">
-                  Interested Services <span className="text-black">*</span>
+                <label className="block text-xs font-bold text-white">
+                  Interested Services <span className="text-zinc-400">*</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                   {SERVICE_OPTIONS.map((srv) => {
@@ -523,30 +523,30 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                         onClick={() => toggleService(srv)}
                         className={`p-3 rounded-xl border text-left text-xs font-bold flex items-center justify-between transition-all ${
                           isChecked
-                            ? 'bg-black text-white border-black'
-                            : 'bg-zinc-50 text-zinc-800 border-zinc-300 hover:border-black'
+                            ? 'bg-white text-black border-white'
+                            : 'bg-black text-zinc-300 border-white/20 hover:border-white'
                         }`}
                       >
                         <span>{srv}</span>
                         <div
                           className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
-                            isChecked ? 'bg-white text-black border-white' : 'border-zinc-400 bg-white'
+                            isChecked ? 'bg-black text-white border-black' : 'border-zinc-500 bg-black'
                           }`}
                         >
-                          {isChecked && <CheckCircle2 className="w-3.5 h-3.5 text-black" />}
+                          {isChecked && <CheckCircle2 className="w-3.5 h-3.5 text-white" />}
                         </div>
                       </button>
                     );
                   })}
                 </div>
                 {errors.interestedServices && (
-                  <p className="text-xs text-black font-semibold mt-1">{errors.interestedServices}</p>
+                  <p className="text-xs text-zinc-300 font-semibold mt-1">{errors.interestedServices}</p>
                 )}
               </div>
 
               {/* Row 6: Preferred Contact Method */}
               <div>
-                <label className="block text-xs font-bold text-black mb-1.5">
+                <label className="block text-xs font-bold text-white mb-1.5">
                   Preferred Contact Method
                 </label>
                 <div className="grid grid-cols-3 gap-3">
@@ -559,8 +559,8 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                         onClick={() => setFormData((prev) => ({ ...prev, preferredContact: method }))}
                         className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                           isSelected
-                            ? 'bg-black text-white border-black shadow-md'
-                            : 'bg-zinc-50 text-zinc-800 border-zinc-300 hover:border-black'
+                            ? 'bg-white text-black border-white shadow-md'
+                            : 'bg-black text-zinc-300 border-white/20 hover:border-white'
                         }`}
                       >
                         {method === 'WhatsApp' && <MessageSquare className="w-3.5 h-3.5" />}
@@ -575,8 +575,8 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
 
               {/* Row 7: Additional Requirements */}
               <div>
-                <label htmlFor="additionalRequirements" className="block text-xs font-bold text-black mb-1.5">
-                  Additional Requirements / Specific Goals <span className="text-zinc-500 font-normal">(Optional)</span>
+                <label htmlFor="additionalRequirements" className="block text-xs font-bold text-white mb-1.5">
+                  Additional Requirements / Specific Goals <span className="text-zinc-400 font-normal">(Optional)</span>
                 </label>
                 <textarea
                   id="additionalRequirements"
@@ -585,7 +585,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                   value={formData.additionalRequirements}
                   onChange={handleInputChange}
                   placeholder="Tell us about your current CRM, telephony tools, primary language needs, or specific appointment scheduling requirements..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-black placeholder-zinc-400 focus:outline-none focus:border-black transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/20 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors"
                 />
               </div>
 
@@ -597,9 +597,9 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                     name="consent"
                     checked={formData.consent}
                     onChange={handleInputChange}
-                    className="mt-1 w-4 h-4 rounded border-zinc-400 text-black focus:ring-0"
+                    className="mt-1 w-4 h-4 rounded border-white/30 text-white focus:ring-0"
                   />
-                  <span className="text-xs text-zinc-700 leading-relaxed font-medium">
+                  <span className="text-xs text-zinc-300 leading-relaxed font-medium">
                     I agree to the{' '}
                     <button
                       type="button"
@@ -607,7 +607,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                         e.preventDefault();
                         if (onOpenPrivacy) onOpenPrivacy();
                       }}
-                      className="text-black font-bold underline hover:text-zinc-700"
+                      className="text-white font-bold underline hover:text-zinc-200"
                     >
                       Privacy Policy
                     </button>{' '}
@@ -615,7 +615,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                   </span>
                 </label>
                 {errors.consent && (
-                  <p className="text-xs text-black font-semibold mt-1">{errors.consent}</p>
+                  <p className="text-xs text-zinc-300 font-semibold mt-1">{errors.consent}</p>
                 )}
               </div>
 
@@ -624,16 +624,16 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-black text-white bg-black hover:bg-zinc-800 border border-black shadow-xl transition-all duration-150 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-black text-black bg-white hover:bg-zinc-200 border border-white shadow-xl transition-all duration-150 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="w-5 h-5 animate-spin text-white" />
+                      <Loader2 className="w-5 h-5 animate-spin text-black" />
                       <span>Recording Your Demo Request...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="w-5 h-5 text-white" />
+                      <Send className="w-5 h-5 text-black" />
                       <span>Request My Free Demo</span>
                     </>
                   )}
@@ -641,8 +641,8 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
               </div>
 
               {/* Confidentiality notice */}
-              <div className="flex items-center justify-center gap-2 text-xs text-zinc-600 text-center pt-2 font-medium">
-                <ShieldCheck className="w-4 h-4 text-black" />
+              <div className="flex items-center justify-center gap-2 text-xs text-zinc-400 text-center pt-2 font-medium">
+                <ShieldCheck className="w-4 h-4 text-white" />
                 <span>Your business information is strictly confidential. Never sold or shared.</span>
               </div>
             </form>

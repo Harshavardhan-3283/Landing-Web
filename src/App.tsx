@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { Problem } from './components/Problem';
-import { Solution } from './components/Solution';
+import { ProblemSolution } from './components/ProblemSolution';
 import { HowItWorks } from './components/HowItWorks';
 import { Features } from './components/Features';
 import { DashboardPreview } from './components/DashboardPreview';
@@ -43,40 +42,37 @@ export const App: React.FC = () => {
       {/* Navigation */}
       <Navbar onOpenDemo={scrollToDemo} />
 
-      {/* Main Sections */}
+      {/* Main Sections (Alternating Pure Black & White) */}
       <main className="flex-1">
-        {/* Section 1: Hero */}
+        {/* Page 1: Hero (Black) */}
         <Hero />
 
-        {/* Section 3: The Problem */}
-        <Problem />
+        {/* Page 2: The Problem & The Solution in One Page (White) */}
+        <ProblemSolution onOpenDemo={scrollToDemo} />
 
-        {/* Section 4: The Solution */}
-        <Solution onOpenDemo={scrollToDemo} />
-
-        {/* Section 5: How It Works */}
+        {/* Page 3: How It Works (Black) */}
         <HowItWorks onOpenDemo={scrollToDemo} />
 
-        {/* Section 6: Key Features */}
+        {/* Page 4: Key Features (White) */}
         <Features />
 
-        {/* Section 7: Dashboard Preview */}
+        {/* Page 5: Dashboard Preview (Black) */}
         <DashboardPreview />
 
-        {/* Section 8: Industries */}
+        {/* Page 6: Industries (White) */}
         <Industries onOpenDemo={scrollToDemo} />
 
-        {/* Section 9: Benefits */}
+        {/* Page 7: Benefits (Black) */}
         <Benefits />
 
-        {/* Section 10: FAQs */}
+        {/* Page 8: FAQs (White) */}
         <FAQ onOpenDemo={scrollToDemo} />
 
-        {/* Section 11: Main Enquiry and Demo Request Form */}
+        {/* Page 9: Main Enquiry and Demo Request Form (Black) */}
         <DemoForm onOpenPrivacy={() => setLegalModalType('privacy')} />
       </main>
 
-      {/* Section 12: Footer */}
+      {/* Page 10: Footer (Black) */}
       <Footer
         onOpenPrivacy={() => setLegalModalType('privacy')}
         onOpenTerms={() => setLegalModalType('terms')}
