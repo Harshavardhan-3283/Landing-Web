@@ -178,9 +178,9 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
 
         {/* View Mode 1: Central AI Hub Diagram */}
         {viewMode === 'flow' ? (
-          <div className="mt-14 space-y-12">
-            {/* Main Interactive Diagram Canvas */}
-            <div className="relative rounded-3xl bg-zinc-50 border border-zinc-300 p-6 sm:p-12 shadow-xl overflow-hidden">
+          <div className="mt-10 space-y-8">
+            {/* Main Interactive Diagram Canvas (No outer card border/background) */}
+            <div className="relative">
               {/* Connecting circuit lines SVG overlay with emerald & cyan accent */}
               <svg
                 className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0"
@@ -221,7 +221,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                 />
               </svg>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 py-4">
                 {/* Left Column: Top-Left & Bottom-Left Cards */}
                 <div className="lg:col-span-4 space-y-6">
                   {/* Card 1: Instant AI Voice Call (With Accept/Decline Phone Buttons from Reference) */}
@@ -435,7 +435,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
               </div>
 
               {/* Active Inspector Deep-Dive Bar with Priority Crimson Alert & Emerald Check */}
-              <div className="mt-8 p-5 rounded-2xl bg-zinc-100 border border-zinc-300 text-left flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-sans">
+              <div className="mt-8 p-5 rounded-2xl bg-zinc-50 border border-zinc-200 text-left flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-sans shadow-sm">
                 <div className="space-y-1.5 max-w-2xl">
                   <div className="flex items-start gap-2">
                     <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-600 border border-rose-500/30 shrink-0 mt-0.5">
