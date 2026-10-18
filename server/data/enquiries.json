@@ -1,0 +1,24 @@
+[
+  {
+    "id": "DEMO-MVE0QTB1-1CR9",
+    "fullName": "Test Client",
+    "businessName": "Horizon Dental Clinics",
+    "workEmail": "dr.reddy@horizondental.in",
+    "mobileNumber": "+91 98450 12345",
+    "industry": "Hospitals and Clinics",
+    "websiteUrl": "https://horizondental.in",
+    "monthlyLeadVolume": "500 - 2,000 leads / month",
+    "interestedServices": [
+      "AI Voice Calling",
+      "Appointment Scheduling"
+    ],
+    "additionalRequirements": "Need Telugu and English voice calling agent for appointment triage.",
+    "preferredContact": "WhatsApp",
+    "consent": true,
+    "createdAt": "2026-10-18T16:07:20.029Z",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.9444",
+    "sourcePage": "DevDoes AI Calling CRM Landing Page",
+    "status": "new"
+  }
+]
