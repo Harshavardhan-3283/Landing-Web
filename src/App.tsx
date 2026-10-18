@@ -2,9 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProblemSolution } from './components/ProblemSolution';
-import { HowItWorks } from './components/HowItWorks';
 import { Features } from './components/Features';
-import { DashboardPreview } from './components/DashboardPreview';
 import { Industries } from './components/Industries';
 import { Benefits } from './components/Benefits';
 import { FAQ } from './components/FAQ';
@@ -47,28 +45,22 @@ export const App: React.FC = () => {
         {/* Page 1: Hero (Black) */}
         <Hero />
 
-        {/* Page 2: The Problem & The Solution in One Page (White) */}
+        {/* Page 2: The Problem & The Solution (White) */}
         <ProblemSolution onOpenDemo={scrollToDemo} />
 
-        {/* Page 3: How It Works (Black) */}
-        <HowItWorks onOpenDemo={scrollToDemo} />
-
-        {/* Page 4: Key Features (White) */}
+        {/* Page 3: Key Features (Black) */}
         <Features />
 
-        {/* Page 5: Dashboard Preview (Black) */}
-        <DashboardPreview />
-
-        {/* Page 6: Industries (White) */}
+        {/* Page 4: Industries (White) */}
         <Industries onOpenDemo={scrollToDemo} />
 
-        {/* Page 7: Benefits (Black) */}
+        {/* Page 5: Benefits (Black) */}
         <Benefits />
 
-        {/* Page 8: FAQs (White) */}
+        {/* Page 6: FAQs (White) */}
         <FAQ onOpenDemo={scrollToDemo} />
 
-        {/* Page 9: Main Enquiry and Demo Request Form (Black) */}
+        {/* Page 7: Main Enquiry and Demo Request Form (Black) */}
         <DemoForm onOpenPrivacy={() => setLegalModalType('privacy')} />
       </main>
 
