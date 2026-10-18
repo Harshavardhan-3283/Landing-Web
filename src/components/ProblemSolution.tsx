@@ -7,14 +7,12 @@ import {
   Volume2,
   CheckCircle2,
   AlertTriangle,
-  Sparkles,
   ArrowRight,
   TrendingUp,
   FileAudio,
   UserCheck,
   Phone,
   PhoneOff,
-  Star,
 } from 'lucide-react';
 
 interface ProblemSolutionProps {
@@ -133,11 +131,6 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-xs font-bold text-blue-600 uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-blue-500" />
-            <span>The Problem &amp; The AI Solution</span>
-          </div>
-
           <h2 className="text-3xl sm:text-5xl font-black text-black tracking-tight leading-[1.12]">
             Every Missed Follow-Up Is a Missed Opportunity.{' '}
             <span className="block bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-600 bg-clip-text text-transparent font-extrabold mt-1">
@@ -234,14 +227,11 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                     }`}
                   >
                     <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-600 border border-blue-500/30 flex items-center justify-center font-bold">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-600 border border-blue-500/30 flex items-center justify-center font-bold shrink-0">
                           <PhoneCall className="w-5 h-5" />
                         </div>
-                        <div>
-                          <h4 className="text-sm font-bold text-black leading-tight">Incoming Lead</h4>
-                          <span className="text-[10px] text-zinc-500 font-mono">Web Form Trigger</span>
-                        </div>
+                        <h4 className="text-base font-bold text-black leading-tight">Incoming Lead</h4>
                       </div>
 
                       {/* Phone Accept / Decline Buttons (Visual cue matching reference image) */}
@@ -258,16 +248,9 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                     <p className="text-xs text-zinc-600 leading-relaxed font-medium">
                       {nodes[0].solution}
                     </p>
-
-                    <div className="mt-3 pt-3 border-t border-zinc-200 flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-zinc-500">Contact Time:</span>
-                      <span className="font-bold text-blue-600 px-2 py-0.5 rounded bg-blue-50 border border-blue-200">
-                        {nodes[0].metric}
-                      </span>
-                    </div>
                   </div>
 
-                  {/* Card 2: Lead Intent Qualification (With 92% Badge from Reference) */}
+                  {/* Card 2: Lead Intent Qualification */}
                   <div
                     onClick={() => setActiveNode(1)}
                     className={`p-5 rounded-2xl border transition-all duration-200 cursor-pointer text-left bg-white shadow-sm ${
@@ -277,31 +260,17 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                     }`}
                   >
                     <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 flex items-center justify-center font-bold">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 flex items-center justify-center font-bold shrink-0">
                           <UserCheck className="w-5 h-5" />
                         </div>
-                        <div>
-                          <h4 className="text-sm font-bold text-black leading-tight">Lead Qualified</h4>
-                          <span className="text-[10px] text-emerald-600 font-bold font-mono">Score: 94% Intent</span>
-                        </div>
+                        <h4 className="text-base font-bold text-black leading-tight">Lead Qualified</h4>
                       </div>
-
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        ✓ AI Qualified
-                      </span>
                     </div>
 
                     <p className="text-xs text-zinc-600 leading-relaxed font-medium">
                       {nodes[1].solution}
                     </p>
-
-                    <div className="mt-3 pt-3 border-t border-zinc-200 flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-zinc-500">Efficiency Gain:</span>
-                      <span className="font-bold text-emerald-600 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200">
-                        {nodes[1].metric}
-                      </span>
-                    </div>
                   </div>
                 </div>
 
@@ -361,34 +330,20 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                     }`}
                   >
                     <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <div className="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 border border-indigo-500/30 flex items-center justify-center font-bold">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 border border-indigo-500/30 flex items-center justify-center font-bold shrink-0">
                           <CalendarCheck className="w-5 h-5" />
                         </div>
-                        <div>
-                          <h4 className="text-sm font-bold text-black leading-tight">Appointment Booked</h4>
-                          <span className="text-[10px] text-zinc-500 font-mono">Cal / Outlook Synced</span>
-                        </div>
+                        <h4 className="text-base font-bold text-black leading-tight">Appointment Booked</h4>
                       </div>
-
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                        {nodes[2].badge}
-                      </span>
                     </div>
 
                     <p className="text-xs text-zinc-600 leading-relaxed font-medium">
                       {nodes[2].solution}
                     </p>
-
-                    <div className="mt-3 pt-3 border-t border-zinc-200 flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-zinc-500">Calendar Sync:</span>
-                      <span className="font-bold text-indigo-600 px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200">
-                        {nodes[2].metric}
-                      </span>
-                    </div>
                   </div>
 
-                  {/* Card 4: WhatsApp Follow-Up & Feedback (With Stars & Green from Reference) */}
+                  {/* Card 4: WhatsApp Follow-Up & Feedback */}
                   <div
                     onClick={() => setActiveNode(3)}
                     className={`p-5 rounded-2xl border transition-all duration-200 cursor-pointer text-left bg-white shadow-sm ${
@@ -398,38 +353,17 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                     }`}
                   >
                     <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-600/15 text-emerald-700 border border-emerald-600/30 flex items-center justify-center font-bold">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-600/15 text-emerald-700 border border-emerald-600/30 flex items-center justify-center font-bold shrink-0">
                           <MessageSquare className="w-5 h-5" />
                         </div>
-                        <div>
-                          <h4 className="text-sm font-bold text-black leading-tight">WhatsApp Follow-Up</h4>
-                          <div className="flex items-center gap-1 mt-0.5">
-                            <div className="flex text-amber-400">
-                              {[...Array(5)].map((_, i) => (
-                                <Star key={i} className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
-                              ))}
-                            </div>
-                            <span className="text-[10px] font-mono text-emerald-700 font-bold">5.0 Verified</span>
-                          </div>
-                        </div>
+                        <h4 className="text-base font-bold text-black leading-tight">WhatsApp Follow-Up</h4>
                       </div>
-
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                        WABA Verified
-                      </span>
                     </div>
 
                     <p className="text-xs text-zinc-600 leading-relaxed font-medium">
                       {nodes[3].solution}
                     </p>
-
-                    <div className="mt-3 pt-3 border-t border-zinc-200 flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-zinc-500">Audit Coverage:</span>
-                      <span className="font-bold text-emerald-700 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200">
-                        {nodes[3].metric}
-                      </span>
-                    </div>
                   </div>
                 </div>
               </div>
