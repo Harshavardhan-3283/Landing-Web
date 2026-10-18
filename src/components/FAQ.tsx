@@ -3,11 +3,13 @@ import { ChevronDown, HelpCircle, Search, ArrowRight } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/siteContent';
 
 export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
-  const [openId, setOpenId] = useState<string | null>('faq-1');
+  const [openIds, setOpenIds] = useState<string[]>(['faq-1']);
   const [searchQuery, setSearchQuery] = useState('');
 
   const toggleAccordion = (id: string) => {
-    setOpenId(openId === id ? null : id);
+    setOpenIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
   };
 
   const filteredFaqs = FAQ_ITEMS.filter((item) => {
@@ -19,11 +21,55 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
     );
   });
 
+  const midPoint = Math.ceil(filteredFaqs.length / 2);
+  const leftFaqs = filteredFaqs.slice(0, midPoint);
+  const rightFaqs = filteredFaqs.slice(midPoint);
+
+  const renderFaqCard = (faq: (typeof FAQ_ITEMS)[0]) => {
+    const isOpen = openIds.includes(faq.id);
+    return (
+      <div
+        key={faq.id}
+        className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+          isOpen
+            ? 'bg-blue-50/30 border-blue-300 shadow-sm'
+            : 'bg-zinc-50 border-zinc-200 hover:border-zinc-400'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => toggleAccordion(faq.id)}
+          className="w-full px-5 py-4.5 flex items-center justify-between text-left gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          aria-expanded={isOpen}
+        >
+          <span className="text-sm sm:text-base font-bold text-black leading-snug">
+            {faq.question}
+          </span>
+          <div
+            className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-all duration-200 ${
+              isOpen
+                ? 'bg-blue-600 text-white border-blue-600 rotate-180 shadow-sm'
+                : 'bg-white border-zinc-300 text-zinc-600 hover:text-black'
+            }`}
+          >
+            <ChevronDown className="w-4 h-4" />
+          </div>
+        </button>
+
+        {isOpen && (
+          <div className="px-5 pb-5 pt-1 text-sm text-zinc-700 leading-relaxed border-t border-blue-100/70 font-normal">
+            {faq.answer}
+          </div>
+        )}
+      </div>
+    );
+  };
+
   return (
     <section id="faqs" className="py-28 bg-white text-black relative border-t border-black/10">
       <div className="absolute inset-0 bg-grid-light opacity-50 pointer-events-none" />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/20 bg-blue-50 text-xs font-bold text-blue-700 uppercase tracking-wider">
@@ -54,57 +100,27 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
           </div>
         </div>
 
-        {/* 10 FAQ Accordion Items */}
-        <div className="mt-12 space-y-3.5">
-          {filteredFaqs.map((faq) => {
-            const isOpen = openId === faq.id;
-            return (
-              <div
-                key={faq.id}
-                className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-                  isOpen
-                    ? 'bg-blue-50/30 border-blue-300 shadow-sm'
-                    : 'bg-zinc-50 border-zinc-200 hover:border-zinc-400'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleAccordion(faq.id)}
-                  className="w-full px-6 py-4.5 flex items-center justify-between text-left gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                  aria-expanded={isOpen}
-                >
-                  <span className="text-base font-bold text-black">
-                    {faq.question}
-                  </span>
-                  <div
-                    className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-all duration-200 ${
-                      isOpen
-                        ? 'bg-blue-600 text-white border-blue-600 rotate-180 shadow-sm'
-                        : 'bg-white border-zinc-300 text-zinc-600 hover:text-black'
-                    }`}
-                  >
-                    <ChevronDown className="w-4 h-4" />
-                  </div>
-                </button>
-
-                {isOpen && (
-                  <div className="px-6 pb-5 pt-1 text-sm text-zinc-700 leading-relaxed border-t border-blue-100/70 font-normal">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-
-          {filteredFaqs.length === 0 && (
-            <div className="text-center py-10 text-zinc-500 text-sm">
-              No matching questions found for "{searchQuery}".
+        {/* 10 FAQ Accordion Items (5 / 5 Side-by-Side) */}
+        {filteredFaqs.length > 0 ? (
+          <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+            {/* Left Column (First 5 FAQs) */}
+            <div className="space-y-4">
+              {leftFaqs.map(renderFaqCard)}
             </div>
-          )}
-        </div>
+
+            {/* Right Column (Next 5 FAQs) */}
+            <div className="space-y-4">
+              {rightFaqs.map(renderFaqCard)}
+            </div>
+          </div>
+        ) : (
+          <div className="text-center py-10 text-zinc-500 text-sm mt-8">
+            No matching questions found for "{searchQuery}".
+          </div>
+        )}
 
         {/* Still have questions CTA */}
-        <div className="mt-12 p-6 rounded-2xl bg-zinc-50 border border-zinc-200 text-center sm:flex sm:items-center sm:justify-between gap-4">
+        <div className="mt-14 p-6 rounded-2xl bg-zinc-50 border border-zinc-200 text-center sm:flex sm:items-center sm:justify-between gap-4 max-w-4xl mx-auto">
           <div className="text-left mb-4 sm:mb-0">
             <h4 className="text-base font-bold text-black">Have a specific technical question?</h4>
             <p className="text-xs text-zinc-600 mt-0.5">
