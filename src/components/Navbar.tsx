@@ -53,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
           <a
             href="#hero"
             onClick={(e) => handleLinkClick(e, '#hero')}
-            className="focus:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-lg"
+            className="focus:outline-none focus-visible:ring-1 focus-visible:ring-blue-400 rounded-lg"
             aria-label="DevDoes AI Calling CRM Home"
           >
             <BrandLogo size="md" variant="light" />
@@ -73,16 +73,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
             ))}
           </nav>
 
-          {/* Primary CTA Button */}
+          {/* Primary CTA Button with vibrant electric blue priority */}
           <div className="hidden sm:flex items-center gap-3">
             <button
               type="button"
               onClick={onOpenDemo}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-all active:scale-[0.98] border border-white shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:via-indigo-500 hover:to-violet-500 transition-all active:scale-[0.98] border border-blue-400/30 shadow-md shadow-blue-500/25"
             >
-              <PhoneCall className="w-3.5 h-3.5 text-black" />
+              <PhoneCall className="w-3.5 h-3.5 text-blue-200" />
               <span>Book a Free Demo</span>
-              <ArrowRight className="w-3.5 h-3.5 text-black" />
+              <ArrowRight className="w-3.5 h-3.5 text-blue-200" />
             </button>
           </div>
 
@@ -120,7 +120,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
                 setMobileMenuOpen(false);
                 onOpenDemo();
               }}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold text-black bg-white hover:bg-zinc-200 border border-white"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 border border-blue-400/30 shadow-md shadow-blue-500/20"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>Book a Free Demo</span>

@@ -26,8 +26,8 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-black/20 bg-zinc-100 text-xs font-bold text-black uppercase tracking-wider">
-            <HelpCircle className="w-3.5 h-3.5 text-black" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/20 bg-blue-50 text-xs font-bold text-blue-700 uppercase tracking-wider">
+            <HelpCircle className="w-3.5 h-3.5 text-blue-600" />
             <span>Got Questions?</span>
           </div>
 
@@ -39,16 +39,16 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
             Straightforward answers regarding our AI calling technology, integrations, and deployment capabilities.
           </p>
 
-          {/* Monochrome Search Filter */}
+          {/* Search Filter with subtle blue accent */}
           <div className="max-w-md mx-auto pt-4">
             <div className="relative">
-              <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-blue-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search questions (e.g., WhatsApp, recording, demo)..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-black placeholder-zinc-400 focus:outline-none focus:border-black transition-colors font-sans"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-black placeholder-zinc-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-colors font-sans"
               />
             </div>
           </div>
@@ -63,24 +63,24 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
                 key={faq.id}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? 'bg-zinc-100 border-black'
-                    : 'bg-zinc-50 border-zinc-300 hover:border-black'
+                    ? 'bg-blue-50/30 border-blue-300 shadow-sm'
+                    : 'bg-zinc-50 border-zinc-200 hover:border-zinc-400'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => toggleAccordion(faq.id)}
-                  className="w-full px-6 py-4.5 flex items-center justify-between text-left gap-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-black"
+                  className="w-full px-6 py-4.5 flex items-center justify-between text-left gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                   aria-expanded={isOpen}
                 >
                   <span className="text-base font-bold text-black">
                     {faq.question}
                   </span>
                   <div
-                    className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                    className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-all duration-200 ${
                       isOpen
-                        ? 'bg-black text-white border-black rotate-180'
-                        : 'bg-white border-zinc-300 text-black'
+                        ? 'bg-blue-600 text-white border-blue-600 rotate-180 shadow-sm'
+                        : 'bg-white border-zinc-300 text-zinc-600 hover:text-black'
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -88,7 +88,7 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-5 pt-1 text-sm text-zinc-700 leading-relaxed border-t border-zinc-200 font-normal">
+                  <div className="px-6 pb-5 pt-1 text-sm text-zinc-700 leading-relaxed border-t border-blue-100/70 font-normal">
                     {faq.answer}
                   </div>
                 )}
@@ -104,7 +104,7 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
         </div>
 
         {/* Still have questions CTA */}
-        <div className="mt-12 p-6 rounded-2xl bg-zinc-50 border border-zinc-300 text-center sm:flex sm:items-center sm:justify-between gap-4">
+        <div className="mt-12 p-6 rounded-2xl bg-zinc-50 border border-zinc-200 text-center sm:flex sm:items-center sm:justify-between gap-4">
           <div className="text-left mb-4 sm:mb-0">
             <h4 className="text-base font-bold text-black">Have a specific technical question?</h4>
             <p className="text-xs text-zinc-600 mt-0.5">
@@ -114,10 +114,10 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
           <button
             type="button"
             onClick={onOpenDemo}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-black hover:bg-zinc-800 transition-colors border border-black"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-black hover:bg-zinc-800 transition-colors border border-black shadow hover:shadow-blue-500/20"
           >
             <span>Ask During Demo</span>
-            <ArrowRight className="w-4 h-4 text-white" />
+            <ArrowRight className="w-4 h-4 text-blue-400" />
           </button>
         </div>
       </div>
