@@ -27,42 +27,14 @@ export const Hero: React.FC = () => {
 
       {/* Main 2-Column Container */}
       <div className="relative z-10 w-full max-w-7xl mx-auto my-auto py-24 sm:py-28 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
-        {/* Left Column: Headline and Value Proposition */}
-        <div className="flex-1 text-left space-y-6 max-w-2xl lg:max-w-2xl xl:max-w-3xl">
-          {/* Sleek status pill with emerald priority indicator */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 backdrop-blur-md text-xs font-mono tracking-wider text-emerald-300 shadow-lg shadow-emerald-500/10">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span>AUTONOMOUS TELEPHONY AGENT</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black text-white tracking-tighter leading-[1.08]">
+        {/* Left Column: ONLY this one sentence */}
+        <div className="flex-1 text-left max-w-2xl lg:max-w-2xl xl:max-w-3xl">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black text-white tracking-tighter leading-[1.1]">
             Never Miss a Lead.<br />
             <span className="bg-gradient-to-r from-zinc-200 via-blue-200 to-indigo-200 bg-clip-text text-transparent">
               Let AI Handle the Follow-Up.
             </span>
           </h1>
-
-          <p className="text-base sm:text-lg text-zinc-300 font-medium max-w-xl leading-relaxed">
-            Turn website enquiries into meaningful conversations with instant AI voice calls, automated WhatsApp follow-ups, and intelligent appointment scheduling — all in one platform.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-mono text-zinc-400">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-zinc-900 border border-white/10 text-white font-medium">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              Sub-minute lead outreach
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-zinc-900 border border-white/10 text-white font-medium">
-              <CheckCircle2 className="w-3.5 h-3.5 text-blue-400" />
-              Direct calendar locks
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-zinc-900 border border-white/10 text-white font-medium">
-              <CheckCircle2 className="w-3.5 h-3.5 text-violet-400" />
-              WhatsApp audit trail
-            </span>
-          </div>
         </div>
 
         {/* Right Column: Pricing & Turn-Key Setup Highlight Card */}
