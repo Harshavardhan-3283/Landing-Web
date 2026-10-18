@@ -4,7 +4,6 @@ import { Hero } from './components/Hero';
 import { ProblemSolution } from './components/ProblemSolution';
 import { Features } from './components/Features';
 import { Industries } from './components/Industries';
-import { Benefits } from './components/Benefits';
 import { FAQ } from './components/FAQ';
 import { DemoForm } from './components/DemoForm';
 import { Footer } from './components/Footer';
@@ -54,13 +53,10 @@ export const App: React.FC = () => {
         {/* Page 4: Industries (White) */}
         <Industries onOpenDemo={scrollToDemo} />
 
-        {/* Page 5: Benefits (Black) */}
-        <Benefits />
-
-        {/* Page 6: FAQs (White) */}
+        {/* Page 5: FAQs (Black) */}
         <FAQ onOpenDemo={scrollToDemo} />
 
-        {/* Page 7: Main Enquiry and Demo Request Form (Black) */}
+        {/* Page 6: Main Enquiry and Demo Request Form (White) */}
         <DemoForm onOpenPrivacy={() => setLegalModalType('privacy')} />
       </main>
 

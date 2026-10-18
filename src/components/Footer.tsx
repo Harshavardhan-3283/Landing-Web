@@ -24,7 +24,6 @@ export const Footer: React.FC<FooterProps> = ({
     { label: 'Problem & Solution', href: '#problem-solution' },
     { label: 'Features', href: '#features' },
     { label: 'Industries', href: '#industries' },
-    { label: 'Benefits', href: '#benefits' },
     { label: 'FAQs', href: '#faqs' },
     { label: 'Contact', href: '#demo-form' },
   ];
