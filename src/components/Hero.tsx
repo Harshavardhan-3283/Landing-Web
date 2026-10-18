@@ -23,7 +23,7 @@ export const Hero: React.FC = () => {
       className="relative min-h-screen w-full bg-black flex flex-col items-center justify-center px-4 sm:px-8 lg:px-12 text-center select-none overflow-hidden"
     >
       {/* Subtle monochrome dot grid */}
-      <div className="absolute inset-0 bg-grid-dark opacity-65 pointer-events-none" />
+      <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
 
       {/* Main 2-Column Container */}
       <div className="relative z-10 w-full max-w-7xl xl:max-w-[1450px] mx-auto my-auto py-20 sm:py-24 lg:py-28 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
@@ -41,11 +41,11 @@ export const Hero: React.FC = () => {
         {/* Right Column: Pricing & Turn-Key Setup Highlight Card (Enlarged, Dotted Background, Clean Non-Neon) */}
         <div className="w-full max-w-lg lg:max-w-[490px] xl:max-w-[520px] shrink-0">
           <div className="relative rounded-2xl bg-zinc-950 border border-white/20 hover:border-white/35 p-7 sm:p-8 xl:p-9 shadow-2xl overflow-hidden transition-colors text-left group">
-            {/* Dotted background pattern strictly inside the rate card - bright & clearly visible */}
+            {/* Dotted background pattern strictly inside the rate card: balanced brightness, fades softly on hover */}
             <div
-              className="absolute inset-0 pointer-events-none"
+              className="absolute inset-0 pointer-events-none opacity-100 group-hover:opacity-15 transition-opacity duration-500 ease-out"
               style={{
-                backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.45) 1.5px, transparent 1.5px)',
+                backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.28) 1.35px, transparent 1.35px)',
                 backgroundSize: '18px 18px',
               }}
             />
