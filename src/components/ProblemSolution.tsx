@@ -20,7 +20,6 @@ interface ProblemSolutionProps {
 }
 
 export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) => {
-  const [activeNode, setActiveNode] = useState<number>(0);
   const [viewMode, setViewMode] = useState<'flow' | 'comparison'>('flow');
 
   const nodes = [
@@ -217,15 +216,8 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 py-4">
                 {/* Left Column: Top-Left & Bottom-Left Cards */}
                 <div className="lg:col-span-4 space-y-6">
-                  {/* Card 1: Instant AI Voice Call (With Accept/Decline Phone Buttons from Reference) */}
-                  <div
-                    onClick={() => setActiveNode(0)}
-                    className={`p-5 rounded-2xl border transition-all duration-200 cursor-pointer text-left bg-white shadow-sm ${
-                      activeNode === 0
-                        ? 'border-blue-500 ring-2 ring-blue-500/30 shadow-lg scale-[1.02]'
-                        : 'border-zinc-300 hover:border-blue-400'
-                    }`}
-                  >
+                  {/* Card 1: Instant AI Voice Call */}
+                  <div className="p-5 rounded-2xl border border-zinc-200 hover:border-blue-400 transition-all text-left bg-white shadow-sm">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2.5">
                         <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-600 border border-blue-500/30 flex items-center justify-center font-bold shrink-0">
@@ -251,14 +243,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                   </div>
 
                   {/* Card 2: Lead Intent Qualification */}
-                  <div
-                    onClick={() => setActiveNode(1)}
-                    className={`p-5 rounded-2xl border transition-all duration-200 cursor-pointer text-left bg-white shadow-sm ${
-                      activeNode === 1
-                        ? 'border-emerald-500 ring-2 ring-emerald-500/30 shadow-lg scale-[1.02]'
-                        : 'border-zinc-300 hover:border-emerald-400'
-                    }`}
-                  >
+                  <div className="p-5 rounded-2xl border border-zinc-200 hover:border-emerald-400 transition-all text-left bg-white shadow-sm">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2.5">
                         <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 flex items-center justify-center font-bold shrink-0">
@@ -274,14 +259,9 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                   </div>
                 </div>
 
-                {/* Center Node: The AI Voice Agent Core Mascot (With Glowing Green Rings from Reference) */}
+                {/* Center Node: The AI Voice Agent Core Mascot (Clean without outer circles) */}
                 <div className="lg:col-span-4 flex flex-col items-center justify-center py-6 text-center">
-                  <div className="relative group cursor-pointer">
-                    {/* Concentric pulsing emerald acoustic rings */}
-                    <div className="absolute -inset-4 rounded-full border-2 border-emerald-500/40 animate-ping opacity-35"></div>
-                    <div className="absolute -inset-8 rounded-full border border-emerald-500/30 bg-emerald-500/5"></div>
-                    <div className="absolute -inset-14 rounded-full border border-emerald-500/15 hidden sm:block"></div>
-
+                  <div className="relative group">
                     {/* Central Sphere Mascot with Emerald Gradient Aura */}
                     <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-b from-emerald-500 via-teal-600 to-emerald-700 text-white border-4 border-white shadow-2xl shadow-emerald-500/35 flex flex-col items-center justify-center p-4 transition-transform duration-300 group-hover:scale-105">
                       <div className="w-16 h-16 rounded-full bg-white text-emerald-600 flex items-center justify-center mb-2 shadow-inner">
@@ -312,23 +292,12 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                       </span>
                     </div>
                   </div>
-
-                  <p className="text-xs text-zinc-500 font-mono mt-4">
-                    Click any node to inspect Problem vs. Solution
-                  </p>
                 </div>
 
                 {/* Right Column: Top-Right & Bottom-Right Cards */}
                 <div className="lg:col-span-4 space-y-6">
                   {/* Card 3: Appointment Scheduling (Indigo / Violet Priority) */}
-                  <div
-                    onClick={() => setActiveNode(2)}
-                    className={`p-5 rounded-2xl border transition-all duration-200 cursor-pointer text-left bg-white shadow-sm ${
-                      activeNode === 2
-                        ? 'border-indigo-500 ring-2 ring-indigo-500/30 shadow-lg scale-[1.02]'
-                        : 'border-zinc-300 hover:border-indigo-400'
-                    }`}
-                  >
+                  <div className="p-5 rounded-2xl border border-zinc-200 hover:border-indigo-400 transition-all text-left bg-white shadow-sm">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2.5">
                         <div className="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 border border-indigo-500/30 flex items-center justify-center font-bold shrink-0">
@@ -344,14 +313,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                   </div>
 
                   {/* Card 4: WhatsApp Follow-Up & Feedback */}
-                  <div
-                    onClick={() => setActiveNode(3)}
-                    className={`p-5 rounded-2xl border transition-all duration-200 cursor-pointer text-left bg-white shadow-sm ${
-                      activeNode === 3
-                        ? 'border-emerald-600 ring-2 ring-emerald-600/30 shadow-lg scale-[1.02]'
-                        : 'border-zinc-300 hover:border-emerald-500'
-                    }`}
-                  >
+                  <div className="p-5 rounded-2xl border border-zinc-200 hover:border-emerald-500 transition-all text-left bg-white shadow-sm">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2.5">
                         <div className="w-10 h-10 rounded-xl bg-emerald-600/15 text-emerald-700 border border-emerald-600/30 flex items-center justify-center font-bold shrink-0">
@@ -366,37 +328,6 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                     </p>
                   </div>
                 </div>
-              </div>
-
-              {/* Active Inspector Deep-Dive Bar with Priority Crimson Alert & Emerald Check */}
-              <div className="mt-8 p-5 rounded-2xl bg-zinc-50 border border-zinc-200 text-left flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-sans shadow-sm">
-                <div className="space-y-1.5 max-w-2xl">
-                  <div className="flex items-start gap-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-600 border border-rose-500/30 shrink-0 mt-0.5">
-                      The Problem
-                    </span>
-                    <span className="text-xs text-zinc-800 font-medium leading-relaxed">
-                      {nodes[activeNode].problem}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 shrink-0 mt-0.5">
-                      AI Solution
-                    </span>
-                    <span className="text-xs text-black font-bold leading-relaxed">
-                      {nodes[activeNode].detailSnippet}
-                    </span>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={onOpenDemo}
-                  className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 transition-all border border-blue-400/30 shadow-md shadow-blue-500/25"
-                >
-                  <span>Experience This Live</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-white" />
-                </button>
               </div>
             </div>
 
@@ -433,6 +364,18 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) 
                     </div>
                   );
                 })}
+              </div>
+
+              {/* Centered CTA Button to Demo */}
+              <div className="pt-3 text-center">
+                <button
+                  type="button"
+                  onClick={onOpenDemo}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 transition-all shadow-md shadow-blue-500/20 cursor-pointer"
+                >
+                  <span>Experience This Live</span>
+                  <ArrowRight className="w-4 h-4 text-white" />
+                </button>
               </div>
             </div>
           </div>
