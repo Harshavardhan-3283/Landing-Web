@@ -4,7 +4,6 @@ import {
   CalendarCheck,
   MessageSquare,
   Bot,
-  Volume2,
   CheckCircle2,
   AlertTriangle,
   UserCheck,
@@ -95,10 +94,6 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
               Meet Your AI-Powered Calling Assistant.
             </span>
           </h2>
-
-          <p className="text-base sm:text-lg text-zinc-700 font-medium max-w-2xl mx-auto">
-            See how DevDoes replaces slow, manual follow-up friction with autonomous voice calling, intelligent appointment booking, and instant WhatsApp workflows.
-          </p>
 
           {/* View Mode Toggle */}
           <div className="inline-flex items-center p-1 rounded-xl bg-zinc-100 border border-zinc-300 text-xs font-bold mt-2">
@@ -231,23 +226,6 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                       </span>
                       <span className="text-[10px] text-emerald-100 font-mono mt-0.5 font-semibold">
                         Autonomous Voice
-                      </span>
-                    </div>
-
-                    {/* Acoustic Soundwave Pill Underneath with Emerald Accents */}
-                    <div className="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-emerald-400 shadow-md shadow-emerald-500/15">
-                      <Volume2 className="w-3.5 h-3.5 text-emerald-600 animate-pulse" />
-                      <div className="flex items-center gap-0.5">
-                        {[10, 18, 14, 22, 12, 20, 16, 12, 18, 10].map((h, i) => (
-                          <span
-                            key={i}
-                            style={{ height: `${h}px` }}
-                            className="w-0.5 bg-emerald-600 rounded-full"
-                          />
-                        ))}
-                      </div>
-                      <span className="text-[10px] font-mono font-bold text-emerald-700 ml-1">
-                        Active Call Engine
                       </span>
                     </div>
                   </div>
