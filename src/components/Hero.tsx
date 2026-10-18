@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, Zap, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ArrowDown, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const Hero: React.FC = () => {
   const scrollToNext = () => {
@@ -50,47 +50,28 @@ export const Hero: React.FC = () => {
               }}
             />
 
-            <div className="relative z-10 space-y-5">
-              {/* Badge & Sub-label */}
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
-                  <Zap className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Transparent Rate</span>
-                </span>
-                <span className="text-xs font-mono text-zinc-400 font-medium">Turn-Key Setup</span>
-              </div>
-
-              {/* Highlight 1: Starts from 4rs Talk time */}
-              <div className="border-b border-white/10 pb-4">
-                <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-1">
-                  AI Calling Talk Time
-                </span>
+            <div className="relative z-10 space-y-6">
+              {/* Rate Highlight: ₹4/min */}
+              <div className="border-b border-white/10 pb-5">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-4xl sm:text-5xl font-black text-white tracking-tight">
-                    ₹4<span className="text-emerald-400 text-xl sm:text-2xl font-bold">/min</span>
+                  <span className="text-5xl sm:text-6xl font-black text-white tracking-tight">
+                    ₹4<span className="text-emerald-400 text-2xl sm:text-3xl font-bold">/min</span>
                   </span>
-                  <span className="text-sm sm:text-base text-zinc-300 font-semibold">(4 Rs) Talk Time</span>
                 </div>
-                <p className="text-sm text-zinc-300 mt-2 leading-relaxed">
-                  Starts from <strong>4 Rs Talk Time</strong> per minute. Pay strictly for connected conversations.
-                </p>
               </div>
 
-              {/* Highlight 2: Upto full setup at once */}
-              <div className="space-y-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-4 h-4 text-blue-400" />
+              {/* Turn-key Setup Highlight: Up to Full Setup at Once */}
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-4.5 h-4.5 text-blue-400" />
                   </div>
-                  <div>
-                    <h4 className="text-base font-bold text-white leading-tight">
-                      Up to Full Setup at Once
-                    </h4>
-                    <span className="text-xs text-zinc-400">Zero-friction single deployment</span>
-                  </div>
+                  <h4 className="text-lg sm:text-xl font-bold text-white leading-tight">
+                    Up to Full Setup at Once
+                  </h4>
                 </div>
 
-                <ul className="text-sm text-zinc-300 space-y-2 pt-1 font-medium">
+                <ul className="text-sm sm:text-base text-zinc-300 space-y-2.5 pt-1 font-medium">
                   <li className="flex items-center gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>Custom AI voice prompts &amp; dialogues</span>
@@ -111,7 +92,7 @@ export const Hero: React.FC = () => {
                 <button
                   type="button"
                   onClick={scrollToDemo}
-                  className="w-full inline-flex items-center justify-center gap-2.5 py-3 sm:py-3.5 px-5 rounded-xl text-sm font-bold text-black bg-white hover:bg-zinc-200 transition-colors shadow-lg cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl text-sm sm:text-base font-bold text-black bg-white hover:bg-zinc-200 transition-colors shadow-lg cursor-pointer"
                 >
                   <span>Book Free Setup Demo</span>
                   <ArrowRight className="w-4 h-4 text-black" />
