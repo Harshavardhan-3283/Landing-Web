@@ -4,17 +4,19 @@ import {
   CalendarCheck,
   MessageSquare,
   CheckCircle2,
-  AlertTriangle,
   UserCheck,
   Phone,
   PhoneOff,
+  ArrowRight,
+  XCircle,
+  Sparkles,
 } from 'lucide-react';
 
 interface ProblemSolutionProps {
   onOpenDemo?: () => void;
 }
 
-export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
+export const ProblemSolution: React.FC<ProblemSolutionProps> = ({ onOpenDemo }) => {
   const [viewMode, setViewMode] = useState<'flow' | 'comparison'>('flow');
 
   const nodes = [
@@ -322,51 +324,174 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
             </div>
           </div>
         ) : (
-          /* View Mode 2: Problem vs. Solution Structured Table */
-          <div className="mt-14 overflow-x-auto rounded-3xl border border-white/15 bg-zinc-950 shadow-xl text-left">
-            <table className="w-full text-xs">
-              <thead className="bg-zinc-900 text-white font-mono uppercase tracking-wider border-b border-white/15">
-                <tr>
-                  <th className="py-4 px-6 w-1/3 text-rose-400">Traditional Business Problem</th>
-                  <th className="py-4 px-6 w-1/2 text-emerald-400">DevDoes AI Calling Solution</th>
-                  <th className="py-4 px-6 w-1/6 text-right">Outcome Metric</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/10">
-                {nodes.map((item) => (
-                  <tr key={item.id} className="hover:bg-zinc-900/60 transition-colors">
-                    <td className="py-4 px-6">
-                      <div className="flex items-start gap-2.5">
-                        <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-                        <div>
-                          <strong className="text-white block text-sm mb-1">{item.title}</strong>
-                          <p className="text-zinc-400 leading-relaxed font-normal">{item.problem}</p>
+          /* View Mode 2: Problem vs. Solution Professional Comparison Matrix */
+          <div className="mt-8 sm:mt-10">
+            {/* Desktop Comparison Table (md and up) */}
+            <div className="hidden md:block rounded-3xl border border-white/15 bg-zinc-950/90 shadow-2xl overflow-hidden backdrop-blur-sm text-left">
+              {/* Header Bar */}
+              <div className="grid grid-cols-12 bg-zinc-900/95 border-b border-white/15 px-8 py-4.5 text-xs font-mono uppercase tracking-wider items-center">
+                <div className="col-span-4 flex items-center gap-2.5 text-rose-400 font-bold">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
+                  <span>Traditional Business Bottleneck</span>
+                </div>
+                <div className="col-span-5 flex items-center gap-2.5 text-emerald-400 font-bold pl-6 border-l border-white/10">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                  <span>DevDoes AI Calling Solution</span>
+                </div>
+                <div className="col-span-3 text-right text-zinc-300 font-bold pl-6 border-l border-white/10">
+                  <span>Measured Business Impact</span>
+                </div>
+              </div>
+
+              {/* Rows */}
+              <div className="divide-y divide-white/10">
+                {nodes.map((item, idx) => {
+                  const IconComponent = item.icon;
+                  return (
+                    <div
+                      key={item.id}
+                      className="grid grid-cols-12 px-8 py-6 items-center hover:bg-zinc-900/40 transition-colors group/row"
+                    >
+                      {/* Left: Traditional Problem */}
+                      <div className="col-span-4 pr-6">
+                        <div className="flex items-start gap-3.5">
+                          <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <XCircle className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <div className="flex items-center gap-2 mb-1">
+                              <span className="text-[11px] font-mono font-bold text-rose-400 uppercase tracking-wider">
+                                Step 0{idx + 1}
+                              </span>
+                              <span className="text-zinc-500 text-xs">/</span>
+                              <span className="text-[11px] font-mono text-zinc-400">Manual Process</span>
+                            </div>
+                            <h4 className="text-base font-bold text-white mb-1.5 leading-snug">
+                              {item.title.replace(/^\d+\.\s*/, '')}
+                            </h4>
+                            <p className="text-xs sm:text-[13px] text-zinc-400 leading-relaxed font-normal">
+                              {item.problem}
+                            </p>
+                          </div>
                         </div>
                       </div>
-                    </td>
 
-                    <td className="py-4 px-6">
-                      <div className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                        <div>
-                          <p className="text-white font-semibold leading-relaxed mb-1">{item.solution}</p>
-                          <p className="text-zinc-400 font-mono text-[11px]">{item.detailSnippet}</p>
+                      {/* Middle: DevDoes AI Solution */}
+                      <div className="col-span-5 px-6 border-l border-white/10">
+                        <div className="flex items-start gap-3.5">
+                          <div className={`w-10 h-10 rounded-xl ${item.iconColor} flex items-center justify-center shrink-0 mt-0.5 font-bold`}>
+                            <IconComponent className="w-5 h-5" />
+                          </div>
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2.5 mb-1.5">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                <CheckCircle2 className="w-3 h-3" />
+                                <span>Autonomous AI</span>
+                              </span>
+                              <span className="text-[11px] font-mono text-zinc-400 font-medium">
+                                {item.badge}
+                              </span>
+                            </div>
+                            <p className="text-sm text-zinc-100 font-semibold leading-relaxed mb-2.5">
+                              {item.solution}
+                            </p>
+                            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-300">
+                              <Sparkles className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                              <span>{item.detailSnippet}</span>
+                            </div>
+                          </div>
                         </div>
                       </div>
-                    </td>
 
-                    <td className="py-4 px-6 text-right font-mono">
-                      <span className={`inline-block px-2.5 py-1 rounded-md font-bold text-xs border ${item.metricColor}`}>
+                      {/* Right: Outcome KPI Metric */}
+                      <div className="col-span-3 pl-6 text-right flex flex-col items-end justify-center border-l border-white/10">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl font-mono font-bold text-sm bg-zinc-900 border border-white/15 text-white shadow-sm mb-1.5">
+                          <span className="text-emerald-400 font-black text-base">{item.metric}</span>
+                        </div>
+                        <span className="text-xs font-mono text-zinc-400 font-medium">
+                          {item.metricLabel}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Bottom Conversion Action Bar */}
+              <div className="bg-zinc-900/70 border-t border-white/10 px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-3 text-left">
+                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+                  <span className="text-xs sm:text-sm text-zinc-300 font-medium">
+                    Turn-key deployment in <strong className="text-white">under 24 hours</strong> with full CRM &amp; telephony integration.
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={onOpenDemo}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-black bg-white hover:bg-zinc-200 transition-colors shadow-lg cursor-pointer shrink-0"
+                >
+                  <span>Book Free Setup Demo</span>
+                  <ArrowRight className="w-4 h-4 text-black" />
+                </button>
+              </div>
+            </div>
+
+            {/* Mobile Stacked Comparative Cards (< md screens, no horizontal scroll) */}
+            <div className="space-y-4 block md:hidden text-left">
+              {nodes.map((item, idx) => {
+                const IconComponent = item.icon;
+                return (
+                  <div
+                    key={item.id}
+                    className="rounded-2xl border border-white/15 bg-zinc-950 p-5 shadow-xl space-y-4"
+                  >
+                    {/* Header */}
+                    <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                      <div className="flex items-center gap-2.5">
+                        <div className={`w-8 h-8 rounded-lg ${item.iconColor} flex items-center justify-center font-bold`}>
+                          <IconComponent className="w-4 h-4" />
+                        </div>
+                        <span className="text-sm font-bold text-white">
+                          Step 0{idx + 1}: {item.title.replace(/^\d+\.\s*/, '')}
+                        </span>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-zinc-900 border border-white/15 text-emerald-400">
                         {item.metric}
                       </span>
-                      <span className="block text-[10px] text-zinc-400 font-normal mt-0.5">
-                        {item.metricLabel}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </div>
+
+                    {/* Traditional Problem */}
+                    <div className="p-3.5 rounded-xl bg-rose-500/5 border border-rose-500/20 text-xs text-zinc-300 space-y-1">
+                      <div className="flex items-center gap-1.5 text-rose-400 font-bold uppercase tracking-wider text-[10px] font-mono">
+                        <XCircle className="w-3.5 h-3.5" />
+                        <span>Traditional Bottleneck</span>
+                      </div>
+                      <p className="leading-relaxed font-normal">{item.problem}</p>
+                    </div>
+
+                    {/* DevDoes Solution */}
+                    <div className="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20 text-xs text-zinc-200 space-y-1.5">
+                      <div className="flex items-center gap-1.5 text-emerald-400 font-bold uppercase tracking-wider text-[10px] font-mono">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>DevDoes AI Solution</span>
+                      </div>
+                      <p className="font-semibold leading-relaxed text-white">{item.solution}</p>
+                      <p className="text-[11px] font-mono text-zinc-400 pt-0.5">{item.detailSnippet}</p>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Mobile CTA */}
+              <button
+                type="button"
+                onClick={onOpenDemo}
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-colors shadow-md cursor-pointer mt-4"
+              >
+                <span>Book Free Setup Demo</span>
+                <ArrowRight className="w-4 h-4 text-black" />
+              </button>
+            </div>
           </div>
         )}
       </div>
