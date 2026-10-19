@@ -3,7 +3,6 @@ import {
   PhoneCall,
   CalendarCheck,
   MessageSquare,
-  Bot,
   CheckCircle2,
   AlertTriangle,
   UserCheck,
@@ -213,17 +212,33 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   </div>
                 </div>
 
-                {/* Center Node: The AI Voice Agent Core Mascot */}
+                {/* Center Node: The AI Voice Sound Wave Effect */}
                 <div className="lg:col-span-4 flex flex-col items-center justify-center py-6 text-center">
                   <div className="relative group">
-                    <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-b from-emerald-500 via-teal-600 to-emerald-700 text-white border-4 border-zinc-900 shadow-2xl shadow-emerald-500/30 flex flex-col items-center justify-center p-4 transition-transform duration-300 group-hover:scale-105">
-                      <div className="w-16 h-16 rounded-full bg-white text-emerald-600 flex items-center justify-center mb-2 shadow-inner">
-                        <Bot className="w-9 h-9 text-emerald-600" />
+                    <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-white border border-purple-200/90 shadow-2xl shadow-indigo-500/10 flex flex-col items-center justify-center p-4 transition-transform duration-300 group-hover:scale-105">
+                      {/* Purple Voice Equalizer Sound Wave Bars */}
+                      <div className="flex items-end justify-center gap-2 h-10 sm:h-12 mb-3">
+                        <span
+                          className="w-2 sm:w-2.5 rounded-full bg-gradient-to-b from-[#6264ed] to-[#784fd9] animate-voice-1"
+                          style={{ height: '100%' }}
+                        />
+                        <span
+                          className="w-2 sm:w-2.5 rounded-full bg-gradient-to-b from-[#6264ed] to-[#784fd9] animate-voice-2"
+                          style={{ height: '58%' }}
+                        />
+                        <span
+                          className="w-2 sm:w-2.5 rounded-full bg-gradient-to-b from-[#6264ed] to-[#784fd9] animate-voice-3"
+                          style={{ height: '58%' }}
+                        />
+                        <span
+                          className="w-2 sm:w-2.5 rounded-full bg-gradient-to-b from-[#6264ed] to-[#784fd9] animate-voice-4"
+                          style={{ height: '88%' }}
+                        />
                       </div>
-                      <span className="text-xs font-black tracking-wider uppercase font-mono text-white">
+                      <span className="text-xs font-black tracking-wider uppercase font-mono text-black">
                         DevDoes AI
                       </span>
-                      <span className="text-[10px] text-emerald-100 font-mono mt-0.5 font-semibold">
+                      <span className="text-[10px] text-zinc-600 font-mono mt-0.5 font-semibold">
                         Autonomous Voice
                       </span>
                     </div>
