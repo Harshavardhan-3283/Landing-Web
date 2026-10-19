@@ -79,14 +79,14 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
   return (
     <section
       id="problem-solution"
-      className="pt-14 sm:pt-16 lg:pt-20 pb-8 sm:pb-10 lg:pb-12 bg-black text-white relative border-t border-white/10 select-none overflow-hidden"
+      className="pt-10 sm:pt-12 lg:pt-14 pb-4 sm:pb-6 lg:pb-8 bg-black text-white relative border-t border-white/10 select-none overflow-hidden"
     >
       {/* Subtle dark dot grid */}
       <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
 
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 flex flex-col justify-center">
-        {/* Section Header */}
-        <div className="text-center max-w-4xl mx-auto space-y-3">
+        {/* Section Header (Shifted down side) */}
+        <div className="text-center max-w-4xl mx-auto space-y-3 pt-2 sm:pt-4">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12]">
             Every Missed Follow-Up Is a Missed Opportunity.{' '}
             <span className="block bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent font-extrabold mt-1.5">
@@ -95,7 +95,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
           </h2>
 
           {/* View Mode Toggle */}
-          <div className="inline-flex items-center p-1 rounded-xl bg-zinc-900 border border-white/15 text-xs font-bold mt-2">
+          <div className="inline-flex items-center p-1 rounded-xl bg-zinc-900 border border-white/15 text-xs font-bold mt-3.5">
             <button
               type="button"
               onClick={() => setViewMode('flow')}
@@ -123,7 +123,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
 
         {/* View Mode 1: Central AI Hub Diagram */}
         {viewMode === 'flow' ? (
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-5 sm:mt-7">
             {/* Main Interactive Diagram Canvas */}
             <div className="relative">
               {/* Long connecting circuit lines SVG overlay with emerald dashed threads */}
@@ -133,7 +133,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                 preserveAspectRatio="none"
               >
                 <path
-                  d="M 310 115 C 390 115, 430 300, 480 300"
+                  d="M 310 130 C 390 130, 430 300, 480 300"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="2.5"
@@ -141,7 +141,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   className="opacity-60"
                 />
                 <path
-                  d="M 310 485 C 390 485, 430 300, 480 300"
+                  d="M 310 470 C 390 470, 430 300, 480 300"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="2.5"
@@ -149,7 +149,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   className="opacity-60"
                 />
                 <path
-                  d="M 520 300 C 570 300, 610 115, 690 115"
+                  d="M 520 300 C 570 300, 610 130, 690 130"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="2.5"
@@ -157,7 +157,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   className="opacity-60"
                 />
                 <path
-                  d="M 520 300 C 570 300, 610 485, 690 485"
+                  d="M 520 300 C 570 300, 610 470, 690 470"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="2.5"
@@ -166,9 +166,9 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                 />
               </svg>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center relative z-10 py-6">
-                {/* Left Column: Pushed to far left with increased vertical gap */}
-                <div className="lg:col-span-4 flex flex-col items-start space-y-16 sm:space-y-20 lg:space-y-24 xl:space-y-28 w-full max-w-lg lg:max-w-[430px] xl:max-w-[470px]">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center relative z-10 py-4">
+                {/* Left Column: Pushed to far left with balanced vertical gap */}
+                <div className="lg:col-span-4 flex flex-col items-start space-y-10 sm:space-y-12 lg:space-y-14 xl:space-y-16 w-full max-w-lg lg:max-w-[430px] xl:max-w-[470px]">
                   {/* Card 1: Instant AI Voice Call */}
                   <div className="p-5 sm:p-6 rounded-2xl border border-white/15 hover:border-blue-400 transition-all text-left bg-zinc-950/90 shadow-xl w-full">
                     <div className="flex items-center justify-between mb-3">
@@ -270,8 +270,8 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   </div>
                 </div>
 
-                {/* Right Column: Pushed to far right with increased vertical gap */}
-                <div className="lg:col-span-4 flex flex-col items-end space-y-16 sm:space-y-20 lg:space-y-24 xl:space-y-28 w-full max-w-lg lg:max-w-[430px] xl:max-w-[470px] lg:ml-auto">
+                {/* Right Column: Pushed to far right with balanced vertical gap */}
+                <div className="lg:col-span-4 flex flex-col items-end space-y-10 sm:space-y-12 lg:space-y-14 xl:space-y-16 w-full max-w-lg lg:max-w-[430px] xl:max-w-[470px] lg:ml-auto">
                   {/* Card 3: Appointment Scheduling */}
                   <div className="p-5 sm:p-6 rounded-2xl border border-white/15 hover:border-indigo-400 transition-all text-left bg-zinc-950/90 shadow-xl w-full">
                     <div className="flex items-center justify-between mb-3">
