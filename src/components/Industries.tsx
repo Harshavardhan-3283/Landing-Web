@@ -53,8 +53,10 @@ const industryStyles: Record<
 };
 
 export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
+  const [hoveredId, setHoveredId] = React.useState<string | null>(null);
+
   return (
-    <section id="industries" className="py-20 sm:py-24 bg-white text-black relative border-t border-black/10">
+    <section id="industries" className="py-20 sm:py-24 bg-white text-black relative border-t border-black/10 overflow-hidden">
       <div className="absolute inset-0 bg-grid-light opacity-60 pointer-events-none" />
 
       <div className="relative z-10 w-full">
@@ -71,8 +73,11 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
           </p>
         </div>
 
-        {/* Full-Screen Left-to-Right Bands */}
-        <div className="mt-12 sm:mt-14 w-full px-3 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 space-y-3.5 sm:space-y-4">
+        {/* End-to-End Left-to-Right Bands (Full Page Width) */}
+        <div
+          className="mt-12 sm:mt-14 w-full space-y-4 px-0"
+          onMouseLeave={() => setHoveredId(null)}
+        >
           {INDUSTRIES.map((ind, index) => {
             const Icon = industryIcons[ind.icon as keyof typeof industryIcons] || Sparkles;
             const style = industryStyles[ind.id] || {
@@ -80,9 +85,13 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
               iconText: 'text-black',
             };
 
+            const isHovered = hoveredId === ind.id;
+            const isAnyHovered = hoveredId !== null;
+
             return (
               <div
                 key={ind.id}
+                onMouseEnter={() => setHoveredId(ind.id)}
                 onClick={onOpenDemo}
                 role="button"
                 tabIndex={0}
@@ -92,53 +101,88 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     onOpenDemo();
                   }
                 }}
-                className="group relative w-full rounded-2xl bg-zinc-950 border border-white/15 hover:border-white/35 hover:scale-[1.004] transition-all duration-300 cursor-pointer overflow-hidden p-5 sm:px-7 sm:py-5 lg:py-6 shadow-xl"
+                className={`group relative w-full min-h-[100px] sm:min-h-[105px] transition-all duration-300 ease-out cursor-pointer overflow-hidden ${
+                  isHovered
+                    ? 'scale-[1.003] shadow-2xl z-20'
+                    : isAnyHovered
+                    ? 'opacity-85 z-10'
+                    : 'z-10'
+                }`}
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 xl:gap-8 items-center">
-                  {/* Col 1: Index + Icon + Heading + Problem (lg:col-span-4 xl:col-span-4) */}
-                  <div className="lg:col-span-4 xl:col-span-4 flex items-center gap-3.5 sm:gap-4 min-w-0">
-                    <span className="font-mono text-xs sm:text-sm font-bold text-zinc-500 group-hover:text-white transition-colors w-6 shrink-0">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
+                {/* SVG Scooped Cutout Silhouette across full page width end-to-end with black border */}
+                <svg
+                  className="hidden sm:block absolute inset-0 w-full h-full pointer-events-none transition-all duration-300"
+                  preserveAspectRatio="none"
+                  viewBox="0 0 1000 100"
+                  fill="none"
+                >
+                  <path
+                    d="M 0 6 H 460 C 476 6, 486 20, 496 34 C 506 46, 518 52, 534 52 H 915 C 928 52, 936 46, 944 34 C 952 20, 960 6, 974 6 H 1000 V 96 C 1000 98, 998 100, 996 100 H 4 C 2 100, 0 98, 0 96 Z"
+                    fill={isHovered ? '#18181b' : '#09090b'}
+                    stroke="#000000"
+                    strokeWidth="2"
+                    className="transition-colors duration-300"
+                  />
+                </svg>
 
-                    <div
-                      className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl ${style.iconBg} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 shadow-md`}
-                    >
-                      <Icon className={`w-5 h-5 ${style.iconText}`} />
-                    </div>
+                {/* Mobile Fallback Container (< sm) */}
+                <div className="sm:hidden absolute inset-0 bg-zinc-950 border-y-2 border-black" />
 
-                    <div className="min-w-0">
+                {/* Content Layer Spanning Left to Right */}
+                <div className="relative z-10 w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  {/* Left Block (High Tab): Index + Icon + Heading + Matter */}
+                  <div className="flex-1 min-w-0 sm:max-w-[48%] xl:max-w-[46%] pr-2">
+                    {/* Row 1: Index Number + Icon + Heading */}
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono text-xs sm:text-sm font-bold text-zinc-500 group-hover:text-white transition-colors w-6 shrink-0">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+
+                      <div
+                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl ${style.iconBg} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 shadow-md`}
+                      >
+                        <Icon className={`w-4.5 h-4.5 ${style.iconText}`} />
+                      </div>
+
                       <h3 className="text-base sm:text-lg xl:text-xl font-bold text-white tracking-tight truncate">
                         {ind.title}
                       </h3>
-                      <p className="text-[11px] sm:text-xs text-zinc-400 font-medium truncate mt-0.5">
-                        {ind.problemSolved}
+                    </div>
+
+                    {/* Row 2: Matter (Workflow Description) */}
+                    <div className="mt-2 sm:pl-9">
+                      <p className="text-xs sm:text-[13px] text-zinc-300 group-hover:text-zinc-100 font-normal leading-relaxed line-clamp-2 transition-colors">
+                        {ind.workflowDescription}
                       </p>
                     </div>
                   </div>
 
-                  {/* Col 2: Matter (Description) (lg:col-span-5 xl:col-span-5) */}
-                  <div className="lg:col-span-5 xl:col-span-5 min-w-0">
-                    <p className="text-xs sm:text-sm xl:text-base text-zinc-300 group-hover:text-zinc-100 font-normal leading-relaxed transition-colors">
-                      {ind.workflowDescription}
-                    </p>
-                  </div>
-
-                  {/* Col 3: Tags + Arrow (lg:col-span-3 xl:col-span-3) */}
-                  <div className="lg:col-span-3 xl:col-span-3 flex items-center justify-between lg:justify-end gap-2.5 shrink-0">
-                    {/* Desktop & Tablet: Tags */}
-                    <div className="hidden sm:flex items-center gap-1.5 xl:gap-2 flex-wrap lg:flex-nowrap">
+                  {/* Right Block (Lower Shelf): Tags + Action Circle */}
+                  <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 sm:pt-4 lg:pt-5">
+                    {/* Tags nestled on the shelf */}
+                    <div className="hidden lg:flex items-center gap-2">
                       {ind.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10px] xl:text-[11px] font-mono font-medium px-2.5 xl:px-3 py-1 rounded-lg bg-zinc-900 text-zinc-200 border border-white/15 shadow-sm whitespace-nowrap group-hover:border-white/35 group-hover:text-white transition-all"
+                          className="text-[11px] font-mono font-medium px-3.5 py-1.5 rounded-xl bg-zinc-900 text-zinc-200 border border-white/15 shadow-sm whitespace-nowrap group-hover:border-white/35 group-hover:text-white transition-all"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
-                    {/* Mobile (< sm): 1 Tag */}
-                    <div className="flex sm:hidden items-center">
+                    {/* Tablet: 2 Tags */}
+                    <div className="hidden sm:flex lg:hidden items-center gap-1.5">
+                      {ind.tags.slice(0, 2).map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[10px] font-mono font-medium px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-200 border border-white/15 shadow-sm whitespace-nowrap"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    {/* Mobile: 1 Tag */}
+                    <div className="flex sm:hidden items-center gap-1">
                       <span className="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-lg bg-zinc-900 text-zinc-200 border border-white/15 shadow-sm whitespace-nowrap">
                         {ind.tags[0]}
                       </span>
