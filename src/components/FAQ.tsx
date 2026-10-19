@@ -3,14 +3,11 @@ import { ChevronDown, HelpCircle, Search, ArrowRight } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/siteContent';
 
 export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
-  const [openIds, setOpenIds] = useState<string[]>(['faq-1']);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string>('faq-1');
   const [searchQuery, setSearchQuery] = useState('');
 
   const toggleAccordion = (id: string) => {
-    setOpenIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+    setActiveId((prev) => (prev === id ? '' : id));
   };
 
   const filteredFaqs = FAQ_ITEMS.filter((item) => {
@@ -27,22 +24,15 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
   const rightFaqs = filteredFaqs.slice(midPoint);
 
   const renderFaqCard = (faq: (typeof FAQ_ITEMS)[0]) => {
-    const isHovered = hoveredId === faq.id;
-    const isPinned = openIds.includes(faq.id);
-    const isOpen = isHovered || isPinned;
-    const isAnyHovered = hoveredId !== null;
+    const isOpen = activeId === faq.id;
 
     return (
       <div
         key={faq.id}
-        onMouseEnter={() => setHoveredId(faq.id)}
+        onMouseEnter={() => setActiveId(faq.id)}
         className={`group rounded-2xl border transition-all duration-300 ease-out overflow-hidden cursor-pointer ${
-          isHovered
-            ? 'bg-white border-blue-600 scale-[1.015] sm:scale-[1.02] shadow-2xl shadow-blue-500/20 z-20'
-            : isOpen
-            ? 'bg-white border-blue-500 shadow-xl shadow-blue-500/10 z-10'
-            : isAnyHovered
-            ? 'bg-white border-zinc-200 opacity-75 shadow-sm z-0'
+          isOpen
+            ? 'bg-white border-blue-600 scale-[1.015] sm:scale-[1.02] shadow-2xl shadow-blue-500/20 z-10'
             : 'bg-white border-zinc-200 hover:border-zinc-300 shadow-md z-0'
         }`}
       >
@@ -52,7 +42,9 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
           className="w-full px-5 py-4.5 flex items-center justify-between text-left gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer"
           aria-expanded={isOpen}
         >
-          <span className="text-sm sm:text-base font-bold text-black leading-snug group-hover:text-blue-950 transition-colors">
+          <span className={`text-sm sm:text-base font-bold leading-snug transition-colors ${
+            isOpen ? 'text-black' : 'text-zinc-900 group-hover:text-black'
+          }`}>
             {faq.question}
           </span>
           <div
@@ -119,10 +111,7 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
 
         {/* 10 FAQ Accordion Items (5 / 5 Side-by-Side) */}
         {filteredFaqs.length > 0 ? (
-          <div
-            className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-5 items-start"
-            onMouseLeave={() => setHoveredId(null)}
-          >
+          <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
             {/* Left Column (First 5 FAQs) */}
             <div className="space-y-4">
               {leftFaqs.map(renderFaqCard)}
