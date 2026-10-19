@@ -50,14 +50,14 @@ export const Hero: React.FC = () => {
           </h1>
         </div>
 
-        {/* Right Column: Pricing & Turn-Key Setup Highlight Card */}
+        {/* Right Column: Pricing & Turn-Key Setup Highlight Card (Black with White Dots) */}
         <div className="w-full max-w-lg lg:max-w-[490px] xl:max-w-[520px] shrink-0">
-          <div className="relative rounded-2xl bg-white border border-black/15 p-7 sm:p-8 xl:p-9 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.12),0_4px_16px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.06)] overflow-hidden text-left">
-            {/* Dotted background pattern strictly inside the rate card - clear & crisp */}
+          <div className="relative rounded-2xl bg-zinc-950 border border-white/20 p-7 sm:p-8 xl:p-9 shadow-2xl shadow-black/40 overflow-hidden text-left">
+            {/* Dotted background pattern strictly inside the rate card - crisp white dots */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
-                backgroundImage: 'radial-gradient(rgba(0, 0, 0, 0.28) 1.5px, transparent 1.5px)',
+                backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px)',
                 backgroundSize: '18px 18px',
               }}
             />
@@ -66,8 +66,8 @@ export const Hero: React.FC = () => {
               {/* Rate Highlight: ₹4/min (No dividing connection line) */}
               <div className="pb-1">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-5xl sm:text-6xl font-black text-black tracking-tight">
-                    ₹4<span className="text-emerald-600 text-2xl sm:text-3xl font-bold">/min</span>
+                  <span className="text-5xl sm:text-6xl font-black text-white tracking-tight">
+                    ₹4<span className="text-emerald-400 text-2xl sm:text-3xl font-bold">/min</span>
                   </span>
                 </div>
               </div>
@@ -75,25 +75,25 @@ export const Hero: React.FC = () => {
               {/* Turn-key Setup Highlight: Up to Full Setup at Once */}
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-4.5 h-4.5 text-blue-600" />
+                  <div className="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-4.5 h-4.5 text-blue-400" />
                   </div>
-                  <h4 className="text-lg sm:text-xl font-bold text-black leading-tight">
+                  <h4 className="text-lg sm:text-xl font-bold text-white leading-tight">
                     Up to Full Setup at Once
                   </h4>
                 </div>
 
-                <ul className="text-sm sm:text-base text-black space-y-2.5 pt-1 font-medium">
+                <ul className="text-sm sm:text-base text-zinc-200 space-y-2.5 pt-1 font-medium">
                   <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>Custom AI voice prompts &amp; dialogues</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>WhatsApp business &amp; calendar sync</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>End-to-end CRM lead triage configured</span>
                   </li>
                 </ul>
@@ -104,10 +104,10 @@ export const Hero: React.FC = () => {
                 <button
                   type="button"
                   onClick={scrollToDemo}
-                  className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl text-sm sm:text-base font-bold text-white bg-black hover:bg-zinc-800 transition-colors shadow-lg cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl text-sm sm:text-base font-bold text-black bg-white hover:bg-zinc-200 transition-colors shadow-lg cursor-pointer"
                 >
                   <span>Book Free Setup Demo</span>
-                  <ArrowRight className="w-4 h-4 text-white" />
+                  <ArrowRight className="w-4 h-4 text-black" />
                 </button>
               </div>
             </div>
