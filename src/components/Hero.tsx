@@ -20,7 +20,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full bg-white text-black flex flex-col items-center justify-center px-4 sm:px-8 lg:px-12 text-center select-none overflow-hidden"
+      className="relative min-h-screen w-full bg-white text-black flex flex-col items-center justify-center px-4 sm:px-8 lg:px-12 text-center overflow-hidden"
     >
       {/* Subtle monochrome dot grid - clearly visible */}
       <div className="absolute inset-0 bg-grid-light opacity-100 pointer-events-none" />
@@ -32,7 +32,7 @@ export const Hero: React.FC = () => {
           <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] 2xl:text-[6.5rem] font-black text-black tracking-tight leading-[1.02]">
             Never Miss a Lead.
             <br />
-            <span className="text-black">
+            <span className="inline-block bg-[#9c9dd9] text-black px-3 sm:px-5 py-0.5 sm:py-1 rounded-xl mt-2 sm:mt-3 shadow-sm">
               Let AI Handle the Follow-Up.
             </span>
           </h1>

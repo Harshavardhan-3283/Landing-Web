@@ -34,7 +34,7 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-black flex flex-col font-sans selection:bg-black selection:text-white">
+    <div className="min-h-screen bg-white text-black flex flex-col font-sans selection:bg-[#9c9dd9] selection:text-black">
       {/* Navigation */}
       <Navbar onOpenDemo={scrollToDemo} />
 
