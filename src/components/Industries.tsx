@@ -52,53 +52,6 @@ const industryStyles: Record<
   },
 };
 
-const NotchedTag: React.FC<{ label: string }> = ({ label }) => (
-  <div className="relative inline-flex items-center justify-center pt-2 pb-1 px-1 shrink-0">
-    <svg
-      className="absolute inset-0 w-full h-full pointer-events-none"
-      preserveAspectRatio="none"
-      viewBox="0 0 130 46"
-      fill="none"
-    >
-      <path
-        d="M 0 6 C 10 6, 14 16, 18 26 C 22 36, 30 40, 42 40 L 88 40 C 100 40, 108 36, 112 26 C 116 16, 120 6, 130 6 L 130 44 L 0 44 Z"
-        fill="#000000"
-      />
-      <path
-        d="M 0 6 C 10 6, 14 16, 18 26 C 22 36, 30 40, 42 40 L 88 40 C 100 40, 108 36, 112 26 C 116 16, 120 6, 130 6"
-        stroke="rgba(255,255,255,0.22)"
-        strokeWidth="1.5"
-        className="group-hover:stroke-white/40 transition-colors"
-      />
-    </svg>
-    <span className="relative z-10 text-[10px] sm:text-[11px] font-mono font-medium text-zinc-300 group-hover:text-white px-2.5 sm:px-3 py-1 rounded-full bg-zinc-900 border border-white/15 shadow-sm whitespace-nowrap my-1 transition-colors">
-      {label}
-    </span>
-  </div>
-);
-
-const NotchedActionCircle: React.FC = () => (
-  <div className="relative inline-flex items-center justify-center pt-2 pb-1 px-1 shrink-0">
-    <svg className="w-13 h-11 pointer-events-none" viewBox="0 0 52 44" fill="none">
-      <path
-        d="M 0 6 C 8 6, 12 16, 15 26 C 18 36, 21 40, 26 40 C 31 40, 34 36, 37 26 C 40 16, 44 6, 52 6 L 52 44 L 0 44 Z"
-        fill="#000000"
-      />
-      <path
-        d="M 0 6 C 8 6, 12 16, 15 26 C 18 36, 21 40, 26 40 C 31 40, 34 36, 37 26 C 40 16, 44 6, 52 6"
-        stroke="rgba(255,255,255,0.22)"
-        strokeWidth="1.5"
-        className="group-hover:stroke-white/45 transition-colors"
-      />
-    </svg>
-    <div className="absolute inset-0 flex items-center justify-center">
-      <div className="w-7 h-7 rounded-full bg-zinc-900 border border-white/25 flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:border-white/50 group-hover:translate-x-0.5 transition-all">
-        <ArrowRight className="w-3.5 h-3.5" />
-      </div>
-    </div>
-  </div>
-);
-
 export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
   const [hoveredId, setHoveredId] = React.useState<string | null>(null);
 
@@ -120,7 +73,7 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
 
         {/* 6 Industry Bars (Stacked Line by Line) */}
         <div
-          className="mt-14 space-y-3.5 max-w-5xl mx-auto"
+          className="mt-14 space-y-4 max-w-5xl mx-auto"
           onMouseLeave={() => setHoveredId(null)}
         >
           {INDUSTRIES.map((ind, index) => {
@@ -146,15 +99,35 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     onOpenDemo();
                   }
                 }}
-                className={`group relative rounded-2xl border transition-all duration-300 ease-out cursor-pointer overflow-hidden ${
+                className={`group relative transition-all duration-300 ease-out cursor-pointer rounded-2xl bg-zinc-950 border border-white/15 sm:bg-transparent sm:border-0 ${
                   isHovered
-                    ? 'bg-zinc-900/90 border-white/30 scale-[1.015] sm:scale-[1.02] shadow-xl shadow-black/50 z-20 py-4.5 sm:py-5 px-5 sm:px-7'
+                    ? 'scale-[1.015] sm:scale-[1.02] shadow-2xl shadow-black/80 z-20'
                     : isAnyHovered
-                    ? 'bg-zinc-950/70 border-white/10 opacity-70 py-4 px-5 sm:px-7 z-10'
-                    : 'bg-zinc-950 border-white/15 hover:border-white/30 py-4 px-5 sm:px-7 z-10'
+                    ? 'opacity-70 z-10'
+                    : 'z-10'
                 }`}
               >
-                <div className="flex items-start sm:items-center justify-between gap-4">
+                {/* SVG Scooped Bar Silhouette on Desktop (sm and up) matching media_1792410444498_5db490ed.png */}
+                <svg
+                  className="hidden sm:block absolute inset-0 w-full h-full pointer-events-none transition-all duration-300"
+                  preserveAspectRatio="none"
+                  viewBox={isHovered ? '0 0 1000 112' : '0 0 1000 80'}
+                  fill="none"
+                >
+                  <path
+                    d={
+                      isHovered
+                        ? 'M 20 12 H 450 C 464 12, 470 24, 478 36 C 486 46, 496 52, 510 52 H 905 C 919 52, 929 46, 937 36 C 945 24, 951 12, 965 12 H 980 C 990 12, 996 18, 996 28 V 88 C 996 98, 990 104, 980 104 H 20 C 10 104, 4 98, 4 88 V 28 C 4 18, 10 12, 20 12 Z'
+                        : 'M 20 12 H 450 C 464 12, 470 24, 478 36 C 486 46, 496 52, 510 52 H 905 C 919 52, 929 46, 937 36 C 945 24, 951 12, 965 12 H 980 C 990 12, 996 18, 996 28 V 56 C 996 66, 990 72, 980 72 H 20 C 10 72, 4 66, 4 56 V 28 C 4 18, 10 12, 20 12 Z'
+                    }
+                    fill={isHovered ? '#18181b' : '#09090b'}
+                    stroke={isHovered ? 'rgba(255,255,255,0.32)' : 'rgba(255,255,255,0.18)'}
+                    strokeWidth="1.5"
+                    className="transition-colors duration-300"
+                  />
+                </svg>
+
+                <div className="relative z-10 px-5 sm:px-7 py-4 sm:py-4.5 flex items-start sm:items-center justify-between gap-4">
                   {/* Left Block: Index Number + Icon + Heading + Description Below */}
                   <div className="flex items-start gap-3.5 sm:gap-4.5 flex-1 min-w-0">
                     {/* Index Number */}
@@ -192,27 +165,41 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     </div>
                   </div>
 
-                  {/* Right Block: Notched Tags + Notched Action Circle */}
-                  <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 self-center">
-                    {/* Large screens: all 3 tags */}
-                    <div className="hidden lg:flex items-center gap-1.5 sm:gap-2">
+                  {/* Right Block: Tag Shape nestled inside the scooped notch */}
+                  <div className="flex items-center gap-2 pr-1 sm:-translate-y-2 shrink-0 self-center">
+                    {/* Desktop (lg and up): 3 Tags */}
+                    <div className="hidden lg:flex items-center gap-2">
                       {ind.tags.map((tag) => (
-                        <NotchedTag key={tag} label={tag} />
+                        <span
+                          key={tag}
+                          className="text-[11px] font-mono font-medium px-3 py-1 rounded-full bg-zinc-900/90 text-zinc-200 border border-white/20 shadow-md whitespace-nowrap group-hover:border-white/35 transition-colors"
+                        >
+                          {tag}
+                        </span>
                       ))}
                     </div>
-                    {/* Tablet screens: 2 tags */}
-                    <div className="hidden sm:flex lg:hidden items-center gap-1.5">
+                    {/* Tablet (sm to md): 2 Tags */}
+                    <div className="hidden sm:flex lg:hidden items-center gap-2">
                       {ind.tags.slice(0, 2).map((tag) => (
-                        <NotchedTag key={tag} label={tag} />
+                        <span
+                          key={tag}
+                          className="text-[11px] font-mono font-medium px-3 py-1 rounded-full bg-zinc-900/90 text-zinc-200 border border-white/20 shadow-md whitespace-nowrap"
+                        >
+                          {tag}
+                        </span>
                       ))}
                     </div>
-                    {/* Mobile screens: 1 tag */}
+                    {/* Mobile (< sm): 1 Tag */}
                     <div className="flex sm:hidden items-center gap-1">
-                      <NotchedTag label={ind.tags[0]} />
+                      <span className="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-zinc-900 text-zinc-200 border border-white/20 shadow-md whitespace-nowrap">
+                        {ind.tags[0]}
+                      </span>
                     </div>
 
-                    {/* Notched Action Circle matching media_1792408989083_ee51ac30.png */}
-                    <NotchedActionCircle />
+                    {/* Arrow Action Circle on the flat part */}
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-900 border border-white/25 flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:border-white/50 group-hover:translate-x-0.5 transition-all shrink-0 ml-1">
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </div>
                   </div>
                 </div>
               </div>
