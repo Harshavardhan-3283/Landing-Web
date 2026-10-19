@@ -192,87 +192,73 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                   }`}
                 />
 
-                {/* Left: Index Number */}
-                <div className="absolute left-5 sm:left-7 top-1/2 -translate-y-1/2 hidden md:flex items-center font-mono text-xs sm:text-sm font-bold text-zinc-500 group-hover:text-white transition-colors">
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                </div>
-
-                {/* Center Content: Heading in middle, Below Description on hover */}
-                <div className="w-full text-center px-2 md:px-20 lg:px-44">
-                  {/* Heading with Icon in Middle */}
-                  <div className="flex items-center justify-center gap-3">
-                    <div
-                      className={`w-9 h-9 rounded-lg ${style.iconBg} flex items-center justify-center shrink-0 transition-transform duration-300 ${
-                        isHovered ? 'scale-110 shadow-md' : 'scale-100'
-                      }`}
-                    >
-                      <Icon className={`w-4.5 h-4.5 ${style.iconText}`} />
-                    </div>
-
-                    <h3
-                      className={`text-base sm:text-xl font-bold transition-all duration-300 ${
-                        isHovered ? 'text-white font-black scale-[1.02]' : 'text-zinc-200'
-                      }`}
-                    >
-                      {ind.title}
-                    </h3>
-                  </div>
-
-                  {/* Below Description: Expands smoothly on hover */}
-                  <div
-                    className={`overflow-hidden transition-all duration-300 ease-out ${
-                      isHovered
-                        ? 'max-h-36 opacity-100 mt-2.5 sm:mt-3'
-                        : 'max-h-0 opacity-0 mt-0 pointer-events-none'
-                    }`}
-                  >
-                    <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed max-w-2xl mx-auto">
-                      {ind.workflowDescription}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Right: Side Labels (Tags) + Arrow Action (Visible on Hover) */}
-                <div
-                  className={`hidden md:flex items-center gap-2 shrink-0 absolute right-5 sm:right-7 top-1/2 -translate-y-1/2 transition-all duration-300 ${
-                    isHovered
-                      ? 'opacity-100 translate-x-0 pointer-events-auto'
-                      : 'opacity-0 translate-x-3 pointer-events-none'
-                  }`}
-                >
-                  {ind.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className={`text-[10px] font-mono px-2.5 py-1 rounded-md ${style.tagBg} ${style.tagText} font-medium border ${style.tagBorder} whitespace-nowrap shadow-xs`}
-                    >
-                      {tag}
+                <div className="flex items-start sm:items-center justify-between gap-4">
+                  {/* Left Block: Index Number + (Heading with Icon & Tags Beside It + Description Below) */}
+                  <div className="flex items-start gap-3.5 sm:gap-5 flex-1 min-w-0">
+                    {/* Index Number */}
+                    <span className="font-mono text-xs sm:text-sm font-bold text-zinc-500 group-hover:text-white transition-colors w-6 shrink-0 pt-1.5 sm:pt-2">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                  ))}
 
-                  <div
-                    className={`w-7 h-7 rounded-full border border-white/15 flex items-center justify-center text-zinc-400 ${style.arrowHover} transition-all duration-200 shrink-0 ml-1`}
-                  >
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
+                    {/* Main Content: Heading & Tags on top, Description below */}
+                    <div className="flex-1 min-w-0">
+                      {/* Row 1: Icon + Heading + Tags BESIDE IT */}
+                      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+                        <div
+                          className={`w-9 h-9 rounded-lg ${style.iconBg} flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                            isHovered ? 'scale-110 shadow-md' : 'scale-100'
+                          }`}
+                        >
+                          <Icon className={`w-4.5 h-4.5 ${style.iconText}`} />
+                        </div>
 
-                {/* Mobile: Side labels appear below description when hovered */}
-                <div
-                  className={`md:hidden overflow-hidden transition-all duration-300 ease-out ${
-                    isHovered
-                      ? 'max-h-24 opacity-100 mt-3 pt-2.5 border-t border-white/10'
-                      : 'max-h-0 opacity-0 mt-0 pointer-events-none'
-                  }`}
-                >
-                  <div className="flex flex-wrap justify-center gap-1.5">
-                    {ind.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className={`text-[10px] font-mono px-2 py-0.5 rounded ${style.tagBg} ${style.tagText} font-medium border ${style.tagBorder}`}
+                        <h3
+                          className={`text-base sm:text-xl font-bold transition-all duration-300 shrink-0 ${
+                            isHovered ? 'text-white font-black scale-[1.01]' : 'text-zinc-200'
+                          }`}
+                        >
+                          {ind.title}
+                        </h3>
+
+                        {/* Tags BESIDE the heading */}
+                        <div
+                          className={`flex flex-wrap items-center gap-1.5 transition-all duration-300 ${
+                            isHovered
+                              ? 'opacity-100 translate-x-0'
+                              : 'opacity-0 -translate-x-2 pointer-events-none'
+                          }`}
+                        >
+                          {ind.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className={`text-[10px] sm:text-[11px] font-mono px-2.5 py-0.5 rounded-md ${style.tagBg} ${style.tagText} font-medium border ${style.tagBorder} whitespace-nowrap shadow-xs`}
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Row 2: Below Description (Expands smoothly on hover) */}
+                      <div
+                        className={`overflow-hidden transition-all duration-300 ease-out ${
+                          isHovered
+                            ? 'max-h-28 opacity-100 mt-2 sm:mt-2.5'
+                            : 'max-h-0 opacity-0 mt-0 pointer-events-none'
+                        }`}
                       >
-                        {tag}
-                      </span>
-                    ))}
+                        <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed max-w-3xl sm:pl-12">
+                          {ind.workflowDescription}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Far Right: Arrow Action Button */}
+                  <div
+                    className={`w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-zinc-400 ${style.arrowHover} group-hover:translate-x-1 transition-all duration-200 shrink-0 self-center`}
+                  >
+                    <ArrowRight className="w-4 h-4" />
                   </div>
                 </div>
               </div>
