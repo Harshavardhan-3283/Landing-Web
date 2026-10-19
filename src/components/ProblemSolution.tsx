@@ -79,17 +79,17 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
   return (
     <section
       id="problem-solution"
-      className="pt-6 sm:pt-8 lg:pt-10 pb-12 sm:pb-16 lg:pb-20 bg-black text-white relative border-t border-white/10 select-none"
+      className="pt-8 sm:pt-10 lg:pt-14 pb-14 sm:pb-18 lg:pb-24 min-h-[90vh] flex flex-col justify-center bg-black text-white relative border-t border-white/10 select-none overflow-hidden"
     >
       {/* Subtle dark dot grid */}
       <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header (Moved to upside space) */}
-        <div className="text-center max-w-3xl mx-auto space-y-2.5">
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-[1.12]">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 flex flex-col justify-center">
+        {/* Section Header */}
+        <div className="text-center max-w-4xl mx-auto space-y-3">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12]">
             Every Missed Follow-Up Is a Missed Opportunity.{' '}
-            <span className="block bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent font-extrabold mt-1">
+            <span className="block bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent font-extrabold mt-1.5">
               Meet Your AI-Powered Calling Assistant.
             </span>
           </h2>
@@ -123,64 +123,64 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
 
         {/* View Mode 1: Central AI Hub Diagram */}
         {viewMode === 'flow' ? (
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-8 sm:mt-12">
             {/* Main Interactive Diagram Canvas */}
             <div className="relative">
-              {/* Connecting circuit lines SVG overlay with emerald & cyan accent */}
+              {/* Long connecting circuit lines SVG overlay with emerald dashed threads */}
               <svg
                 className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0"
                 viewBox="0 0 1000 600"
                 preserveAspectRatio="none"
               >
                 <path
-                  d="M 400 150 C 460 150, 470 300, 500 300"
+                  d="M 310 140 C 390 140, 430 300, 480 300"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="2.5"
                   strokeDasharray="6 6"
-                  className="opacity-50"
+                  className="opacity-60"
                 />
                 <path
-                  d="M 400 450 C 460 450, 470 300, 500 300"
+                  d="M 310 460 C 390 460, 430 300, 480 300"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="2.5"
                   strokeDasharray="6 6"
-                  className="opacity-50"
+                  className="opacity-60"
                 />
                 <path
-                  d="M 500 300 C 530 300, 540 150, 600 150"
+                  d="M 520 300 C 570 300, 610 140, 690 140"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="2.5"
                   strokeDasharray="6 6"
-                  className="opacity-50"
+                  className="opacity-60"
                 />
                 <path
-                  d="M 500 300 C 530 300, 540 450, 600 450"
+                  d="M 520 300 C 570 300, 610 460, 690 460"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="2.5"
                   strokeDasharray="6 6"
-                  className="opacity-50"
+                  className="opacity-60"
                 />
               </svg>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10 py-4">
-                {/* Left Column: Top-Left & Bottom-Left Cards (Increased Size to col-span-5) */}
-                <div className="lg:col-span-5 space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center relative z-10 py-6">
+                {/* Left Column: Pushed to far left, sleek cards */}
+                <div className="lg:col-span-4 flex flex-col items-start space-y-8 w-full max-w-lg lg:max-w-[430px] xl:max-w-[470px]">
                   {/* Card 1: Instant AI Voice Call */}
-                  <div className="p-6 sm:p-7 rounded-2xl border border-white/15 hover:border-blue-400 transition-all text-left bg-zinc-950 shadow-md">
-                    <div className="flex items-center justify-between mb-3.5">
+                  <div className="p-5 sm:p-6 rounded-2xl border border-white/15 hover:border-blue-400 transition-all text-left bg-zinc-950/90 shadow-xl w-full">
+                    <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/30 flex items-center justify-center font-bold shrink-0">
-                          <PhoneCall className="w-6 h-6" />
+                        <div className="w-11 h-11 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/30 flex items-center justify-center font-bold shrink-0">
+                          <PhoneCall className="w-5 h-5" />
                         </div>
                         <div>
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-400 block">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-400 block">
                             Step 01
                           </span>
-                          <h4 className="text-lg sm:text-xl font-bold text-white leading-tight">
+                          <h4 className="text-base sm:text-lg font-bold text-white leading-tight">
                             01. Incoming Lead
                           </h4>
                         </div>
@@ -188,46 +188,46 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
 
                       {/* Phone Accept / Decline Buttons */}
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <div className="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-sm">
-                          <Phone className="w-3.5 h-3.5" />
+                        <div className="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-sm">
+                          <Phone className="w-3 h-3" />
                         </div>
-                        <div className="w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-sm">
-                          <PhoneOff className="w-3.5 h-3.5" />
+                        <div className="w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-sm">
+                          <PhoneOff className="w-3 h-3" />
                         </div>
                       </div>
                     </div>
 
-                    <p className="text-sm sm:text-[15px] text-zinc-300 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal">
                       {nodes[0].solution}
                     </p>
                   </div>
 
                   {/* Card 2: Lead Intent Qualification */}
-                  <div className="p-6 sm:p-7 rounded-2xl border border-white/15 hover:border-emerald-400 transition-all text-left bg-zinc-950 shadow-md">
-                    <div className="flex items-center justify-between mb-3.5">
+                  <div className="p-5 sm:p-6 rounded-2xl border border-white/15 hover:border-emerald-400 transition-all text-left bg-zinc-950/90 shadow-xl w-full">
+                    <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold shrink-0">
-                          <UserCheck className="w-6 h-6" />
+                        <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold shrink-0">
+                          <UserCheck className="w-5 h-5" />
                         </div>
                         <div>
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400 block">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 block">
                             Step 02
                           </span>
-                          <h4 className="text-lg sm:text-xl font-bold text-white leading-tight">
+                          <h4 className="text-base sm:text-lg font-bold text-white leading-tight">
                             02. Lead Intent Qualification
                           </h4>
                         </div>
                       </div>
                     </div>
 
-                    <p className="text-sm sm:text-[15px] text-zinc-300 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal">
                       {nodes[1].solution}
                     </p>
                   </div>
                 </div>
 
-                {/* Center Node: The Compact AI Voice Sound Wave Card (col-span-2) */}
-                <div className="lg:col-span-2 flex flex-col items-center justify-center py-4 text-center">
+                {/* Center Node: Generous space allowing long middle threads */}
+                <div className="lg:col-span-4 flex flex-col items-center justify-center py-6 text-center">
                   <div className="relative group flex flex-col items-center">
                     <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white border border-zinc-200/80 shadow-2xl shadow-black/50 flex items-center justify-center p-3 transition-transform duration-300 group-hover:scale-105">
                       {/* 6 Centered Waveform Bars (Exact Match to User Reference) */}
@@ -270,50 +270,50 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   </div>
                 </div>
 
-                {/* Right Column: Top-Right & Bottom-Right Cards (Increased Size to col-span-5) */}
-                <div className="lg:col-span-5 space-y-6">
+                {/* Right Column: Pushed to far right, sleek cards */}
+                <div className="lg:col-span-4 flex flex-col items-end space-y-8 w-full max-w-lg lg:max-w-[430px] xl:max-w-[470px] lg:ml-auto">
                   {/* Card 3: Appointment Scheduling */}
-                  <div className="p-6 sm:p-7 rounded-2xl border border-white/15 hover:border-indigo-400 transition-all text-left bg-zinc-950 shadow-md">
-                    <div className="flex items-center justify-between mb-3.5">
+                  <div className="p-5 sm:p-6 rounded-2xl border border-white/15 hover:border-indigo-400 transition-all text-left bg-zinc-950/90 shadow-xl w-full">
+                    <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 flex items-center justify-center font-bold shrink-0">
-                          <CalendarCheck className="w-6 h-6" />
+                        <div className="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 flex items-center justify-center font-bold shrink-0">
+                          <CalendarCheck className="w-5 h-5" />
                         </div>
                         <div>
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-400 block">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-400 block">
                             Step 03
                           </span>
-                          <h4 className="text-lg sm:text-xl font-bold text-white leading-tight">
+                          <h4 className="text-base sm:text-lg font-bold text-white leading-tight">
                             03. Appointment Scheduling
                           </h4>
                         </div>
                       </div>
                     </div>
 
-                    <p className="text-sm sm:text-[15px] text-zinc-300 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal">
                       {nodes[2].solution}
                     </p>
                   </div>
 
                   {/* Card 4: WhatsApp Follow-Up & Feedback */}
-                  <div className="p-6 sm:p-7 rounded-2xl border border-white/15 hover:border-emerald-500 transition-all text-left bg-zinc-950 shadow-md">
-                    <div className="flex items-center justify-between mb-3.5">
+                  <div className="p-5 sm:p-6 rounded-2xl border border-white/15 hover:border-emerald-500 transition-all text-left bg-zinc-950/90 shadow-xl w-full">
+                    <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-emerald-600/15 text-emerald-400 border border-emerald-600/30 flex items-center justify-center font-bold shrink-0">
-                          <MessageSquare className="w-6 h-6" />
+                        <div className="w-11 h-11 rounded-xl bg-emerald-600/15 text-emerald-400 border border-emerald-600/30 flex items-center justify-center font-bold shrink-0">
+                          <MessageSquare className="w-5 h-5" />
                         </div>
                         <div>
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400 block">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 block">
                             Step 04
                           </span>
-                          <h4 className="text-lg sm:text-xl font-bold text-white leading-tight">
+                          <h4 className="text-base sm:text-lg font-bold text-white leading-tight">
                             04. WhatsApp Follow-Up
                           </h4>
                         </div>
                       </div>
                     </div>
 
-                    <p className="text-sm sm:text-[15px] text-zinc-300 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal">
                       {nodes[3].solution}
                     </p>
                   </div>
