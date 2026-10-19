@@ -213,17 +213,17 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   </div>
                 </div>
 
-                {/* Center Node: The AI Voice Agent Core Mascot (Solid Green, No Neon) */}
+                {/* Center Node: The AI Voice Agent Core Mascot */}
                 <div className="lg:col-span-4 flex flex-col items-center justify-center py-6 text-center">
                   <div className="relative group">
-                    <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-green-600 text-white border-4 border-zinc-900 shadow-xl shadow-black/60 flex flex-col items-center justify-center p-4 transition-transform duration-300 group-hover:scale-105">
-                      <div className="w-16 h-16 rounded-full bg-white text-green-600 flex items-center justify-center mb-2 shadow-inner">
-                        <Bot className="w-9 h-9 text-green-600" />
+                    <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-b from-emerald-500 via-teal-600 to-emerald-700 text-white border-4 border-zinc-900 shadow-2xl shadow-emerald-500/30 flex flex-col items-center justify-center p-4 transition-transform duration-300 group-hover:scale-105">
+                      <div className="w-16 h-16 rounded-full bg-white text-emerald-600 flex items-center justify-center mb-2 shadow-inner">
+                        <Bot className="w-9 h-9 text-emerald-600" />
                       </div>
                       <span className="text-xs font-black tracking-wider uppercase font-mono text-white">
                         DevDoes AI
                       </span>
-                      <span className="text-[10px] text-green-100 font-mono mt-0.5 font-semibold">
+                      <span className="text-[10px] text-emerald-100 font-mono mt-0.5 font-semibold">
                         Autonomous Voice
                       </span>
                     </div>
