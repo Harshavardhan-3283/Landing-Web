@@ -22,8 +22,8 @@ export const Hero: React.FC = () => {
       id="hero"
       className="relative min-h-screen w-full bg-white text-black flex flex-col items-center justify-center px-4 sm:px-8 lg:px-12 text-center select-none overflow-hidden"
     >
-      {/* Subtle monochrome dot grid */}
-      <div className="absolute inset-0 bg-grid-light opacity-60 pointer-events-none" />
+      {/* Subtle monochrome dot grid - clearly visible */}
+      <div className="absolute inset-0 bg-grid-light opacity-100 pointer-events-none" />
 
       {/* Main 2-Column Container */}
       <div className="relative z-10 w-full max-w-7xl xl:max-w-[1450px] mx-auto my-auto py-20 sm:py-24 lg:py-28 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
@@ -40,19 +40,19 @@ export const Hero: React.FC = () => {
 
         {/* Right Column: Pricing & Turn-Key Setup Highlight Card */}
         <div className="w-full max-w-lg lg:max-w-[490px] xl:max-w-[520px] shrink-0">
-          <div className="relative rounded-2xl bg-white border border-zinc-200 p-7 sm:p-8 xl:p-9 shadow-2xl shadow-zinc-200/60 overflow-hidden text-left">
-            {/* Dotted background pattern strictly inside the rate card */}
+          <div className="relative rounded-2xl bg-white border border-black/15 p-7 sm:p-8 xl:p-9 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.12),0_4px_16px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.06)] overflow-hidden text-left">
+            {/* Dotted background pattern strictly inside the rate card - clear & crisp */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
-                backgroundImage: 'radial-gradient(rgba(0, 0, 0, 0.12) 1.35px, transparent 1.35px)',
+                backgroundImage: 'radial-gradient(rgba(0, 0, 0, 0.28) 1.5px, transparent 1.5px)',
                 backgroundSize: '18px 18px',
               }}
             />
 
             <div className="relative z-10 space-y-6">
-              {/* Rate Highlight: ₹4/min */}
-              <div className="border-b border-zinc-200 pb-5">
+              {/* Rate Highlight: ₹4/min (No dividing connection line) */}
+              <div className="pb-1">
                 <div className="flex items-baseline gap-2">
                   <span className="text-5xl sm:text-6xl font-black text-black tracking-tight">
                     ₹4<span className="text-emerald-600 text-2xl sm:text-3xl font-bold">/min</span>
