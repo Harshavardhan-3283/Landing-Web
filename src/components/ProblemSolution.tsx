@@ -212,34 +212,45 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   </div>
                 </div>
 
-                {/* Center Node: The AI Voice Sound Wave Effect */}
+                {/* Center Node: The Compact AI Voice Sound Wave Card */}
                 <div className="lg:col-span-4 flex flex-col items-center justify-center py-6 text-center">
-                  <div className="relative group">
-                    <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-white border border-purple-200/90 shadow-2xl shadow-indigo-500/10 flex flex-col items-center justify-center p-4 transition-transform duration-300 group-hover:scale-105">
-                      {/* Purple Voice Equalizer Sound Wave Bars */}
-                      <div className="flex items-end justify-center gap-2 h-10 sm:h-12 mb-3">
+                  <div className="relative group flex flex-col items-center">
+                    <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white border border-zinc-200/80 shadow-2xl shadow-black/50 flex items-center justify-center p-3 transition-transform duration-300 group-hover:scale-105">
+                      {/* 6 Centered Waveform Bars (Exact Match to User Reference) */}
+                      <div className="flex items-center justify-center gap-1.5 sm:gap-2 h-11 sm:h-12 w-full">
                         <span
-                          className="w-2 sm:w-2.5 rounded-full bg-gradient-to-b from-[#6264ed] to-[#784fd9] animate-voice-1"
+                          className="w-1.5 sm:w-2 rounded-full bg-zinc-900 animate-waveform-1"
+                          style={{ height: '26%' }}
+                        />
+                        <span
+                          className="w-1.5 sm:w-2 rounded-full bg-zinc-900 animate-waveform-2"
+                          style={{ height: '64%' }}
+                        />
+                        <span
+                          className="w-1.5 sm:w-2 rounded-full bg-zinc-900 animate-waveform-3"
+                          style={{ height: '32%' }}
+                        />
+                        <span
+                          className="w-1.5 sm:w-2 rounded-full bg-zinc-900 animate-waveform-4"
                           style={{ height: '100%' }}
                         />
                         <span
-                          className="w-2 sm:w-2.5 rounded-full bg-gradient-to-b from-[#6264ed] to-[#784fd9] animate-voice-2"
-                          style={{ height: '58%' }}
+                          className="w-1.5 sm:w-2 rounded-full bg-zinc-900 animate-waveform-5"
+                          style={{ height: '55%' }}
                         />
                         <span
-                          className="w-2 sm:w-2.5 rounded-full bg-gradient-to-b from-[#6264ed] to-[#784fd9] animate-voice-3"
-                          style={{ height: '58%' }}
-                        />
-                        <span
-                          className="w-2 sm:w-2.5 rounded-full bg-gradient-to-b from-[#6264ed] to-[#784fd9] animate-voice-4"
-                          style={{ height: '88%' }}
+                          className="w-1.5 sm:w-2 rounded-full bg-zinc-900 animate-waveform-6"
+                          style={{ height: '26%' }}
                         />
                       </div>
-                      <span className="text-xs font-black tracking-wider uppercase font-mono text-black">
+                    </div>
+
+                    <div className="mt-2.5 text-center">
+                      <span className="text-[11px] font-black tracking-wider uppercase font-mono text-white block">
                         DevDoes AI
                       </span>
-                      <span className="text-[10px] text-zinc-600 font-mono mt-0.5 font-semibold">
-                        Autonomous Voice
+                      <span className="text-[10px] text-zinc-400 font-mono block mt-0.5 font-medium">
+                        Voice Engine
                       </span>
                     </div>
                   </div>
