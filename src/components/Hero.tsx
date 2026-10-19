@@ -50,18 +50,9 @@ export const Hero: React.FC = () => {
           </h1>
         </div>
 
-        {/* Right Column: Pricing & Turn-Key Setup Highlight Card (Black with White Dots) */}
+        {/* Right Column: Pricing & Turn-Key Setup Highlight Card (Solid Black) */}
         <div className="w-full max-w-lg lg:max-w-[490px] xl:max-w-[520px] shrink-0">
           <div className="relative rounded-2xl bg-zinc-950 border border-white/20 p-7 sm:p-8 xl:p-9 shadow-2xl shadow-black/40 overflow-hidden text-left">
-            {/* Dotted background pattern strictly inside the rate card - crisp white dots */}
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px)',
-                backgroundSize: '18px 18px',
-              }}
-            />
-
             <div className="relative z-10 space-y-6">
               {/* Rate Highlight: ₹4/min (No dividing connection line) */}
               <div className="pb-1">
