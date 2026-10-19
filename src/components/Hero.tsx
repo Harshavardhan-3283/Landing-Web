@@ -26,22 +26,22 @@ export const Hero: React.FC = () => {
       <div className="relative z-10 w-full max-w-7xl xl:max-w-[1450px] mx-auto my-auto py-20 sm:py-24 lg:py-28 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
         {/* Left Column: Headline on crisp white */}
         <div className="flex-1 text-left w-full max-w-3xl lg:max-w-4xl xl:max-w-5xl">
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] 2xl:text-[6.5rem] font-black text-black tracking-tight flex flex-col space-y-3.5 sm:space-y-5 lg:space-y-6 leading-none">
-            <div>Never Miss a</div>
-            <div>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] 2xl:text-[6rem] font-black text-black tracking-tight flex flex-col space-y-3.5 sm:space-y-5 lg:space-y-6 leading-none">
+            <div className="whitespace-nowrap">Never Miss a</div>
+            <div className="whitespace-nowrap">
               <span className="inline-block bg-[#86efac] text-black px-3 sm:px-5 py-0.5 sm:py-1 rounded-xl sm:rounded-2xl shadow-sm">
                 Lead
               </span>{' '}
               .
             </div>
-            <div>
+            <div className="whitespace-nowrap">
               Let{' '}
               <span className="inline-block bg-[#9c9dd9] text-black px-3 sm:px-5 py-0.5 sm:py-1 rounded-xl sm:rounded-2xl shadow-sm">
                 AI Handle
               </span>{' '}
-              the
+              The
             </div>
-            <div>
+            <div className="whitespace-nowrap">
               <span className="inline-block bg-[#f6ad55] text-black px-3 sm:px-5 py-0.5 sm:py-1 rounded-xl sm:rounded-2xl shadow-sm">
                 Follow-Up
               </span>{' '}
