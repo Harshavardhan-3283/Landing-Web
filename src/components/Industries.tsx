@@ -99,35 +99,15 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     onOpenDemo();
                   }
                 }}
-                className={`group relative transition-all duration-300 ease-out cursor-pointer rounded-2xl bg-zinc-950 border border-white/15 sm:bg-transparent sm:border-0 ${
+                className={`group relative rounded-2xl bg-zinc-950 border transition-all duration-300 ease-out cursor-pointer overflow-hidden p-5 sm:px-7 sm:py-5 ${
                   isHovered
-                    ? 'scale-[1.015] sm:scale-[1.02] shadow-2xl shadow-black/40 z-20'
+                    ? 'border-white/30 scale-[1.015] sm:scale-[1.02] shadow-2xl shadow-black/50 z-20'
                     : isAnyHovered
-                    ? 'opacity-75 z-10'
-                    : 'z-10'
+                    ? 'border-white/10 opacity-75 z-10'
+                    : 'border-white/15 hover:border-white/25 z-10'
                 }`}
               >
-                {/* SVG Scooped Bar Silhouette on Desktop (sm and up) matching media_1792410444498_5db490ed.png */}
-                <svg
-                  className="hidden sm:block absolute inset-0 w-full h-full pointer-events-none transition-all duration-300"
-                  preserveAspectRatio="none"
-                  viewBox={isHovered ? '0 0 1000 112' : '0 0 1000 80'}
-                  fill="none"
-                >
-                  <path
-                    d={
-                      isHovered
-                        ? 'M 20 12 H 450 C 464 12, 470 24, 478 36 C 486 46, 496 52, 510 52 H 905 C 919 52, 929 46, 937 36 C 945 24, 951 12, 965 12 H 980 C 990 12, 996 18, 996 28 V 88 C 996 98, 990 104, 980 104 H 20 C 10 104, 4 98, 4 88 V 28 C 4 18, 10 12, 20 12 Z'
-                        : 'M 20 12 H 450 C 464 12, 470 24, 478 36 C 486 46, 496 52, 510 52 H 905 C 919 52, 929 46, 937 36 C 945 24, 951 12, 965 12 H 980 C 990 12, 996 18, 996 28 V 56 C 996 66, 990 72, 980 72 H 20 C 10 72, 4 66, 4 56 V 28 C 4 18, 10 12, 20 12 Z'
-                    }
-                    fill={isHovered ? '#000000' : '#09090b'}
-                    stroke={isHovered ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.18)'}
-                    strokeWidth="1.5"
-                    className="transition-colors duration-300"
-                  />
-                </svg>
-
-                <div className="relative z-10 px-5 sm:px-7 py-4 sm:py-4.5 flex items-start sm:items-center justify-between gap-4">
+                <div className="flex items-start sm:items-center justify-between gap-4">
                   {/* Left Block: Index Number + Icon + Heading + Description Below */}
                   <div className="flex items-start gap-3.5 sm:gap-4.5 flex-1 min-w-0">
                     {/* Index Number */}
@@ -165,14 +145,14 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     </div>
                   </div>
 
-                  {/* Right Block: Tag Shape nestled inside the scooped notch */}
-                  <div className="flex items-center gap-2 pr-1 sm:-translate-y-2 shrink-0 self-center">
+                  {/* Right Block: Tags raised at the same height with original border radius */}
+                  <div className="flex items-center gap-2 shrink-0 self-center">
                     {/* Desktop (lg and up): 3 Tags */}
                     <div className="hidden lg:flex items-center gap-2">
                       {ind.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[11px] font-mono font-medium px-3 py-1 rounded-full bg-zinc-900 text-zinc-200 border border-white/20 shadow-sm whitespace-nowrap group-hover:border-white/40 group-hover:text-white transition-colors"
+                          className="text-[11px] font-mono font-medium px-3.5 py-1.5 rounded-xl bg-zinc-900 text-zinc-200 border border-white/15 shadow-sm whitespace-nowrap group-hover:border-white/35 group-hover:text-white transition-all"
                         >
                           {tag}
                         </span>
@@ -183,7 +163,7 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                       {ind.tags.slice(0, 2).map((tag) => (
                         <span
                           key={tag}
-                          className="text-[11px] font-mono font-medium px-3 py-1 rounded-full bg-zinc-900 text-zinc-200 border border-white/20 shadow-sm whitespace-nowrap group-hover:border-white/40 group-hover:text-white transition-colors"
+                          className="text-[11px] font-mono font-medium px-3.5 py-1.5 rounded-xl bg-zinc-900 text-zinc-200 border border-white/15 shadow-sm whitespace-nowrap group-hover:border-white/35 group-hover:text-white transition-all"
                         >
                           {tag}
                         </span>
@@ -191,13 +171,13 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     </div>
                     {/* Mobile (< sm): 1 Tag */}
                     <div className="flex sm:hidden items-center gap-1">
-                      <span className="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-zinc-900 text-zinc-200 border border-white/20 shadow-sm whitespace-nowrap">
+                      <span className="text-[10px] font-mono font-medium px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-200 border border-white/15 shadow-sm whitespace-nowrap">
                         {ind.tags[0]}
                       </span>
                     </div>
 
-                    {/* Arrow Action Circle on the flat part */}
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-900 border border-white/20 flex items-center justify-center text-zinc-300 group-hover:text-white group-hover:border-white/50 group-hover:bg-zinc-800 group-hover:translate-x-0.5 transition-all shrink-0 ml-1 shadow-sm">
+                    {/* Arrow Action Circle */}
+                    <div className="w-8 h-8 rounded-full bg-zinc-900 border border-white/20 flex items-center justify-center text-zinc-300 group-hover:text-white group-hover:border-white/50 group-hover:bg-zinc-800 group-hover:translate-x-0.5 transition-all shrink-0 ml-1 shadow-sm">
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
                   </div>
