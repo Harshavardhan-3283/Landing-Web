@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 interface NavbarProps {
   onOpenDemo?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = () => {
+  const [isDarkSection, setIsDarkSection] = useState(false);
+
   const navLinks = [
     { label: 'Home', href: '#hero' },
     { label: 'Problem & Solution', href: '#problem-solution' },
@@ -21,20 +23,45 @@ export const Navbar: React.FC<NavbarProps> = () => {
     }
   };
 
-  return (
-    <header className="fixed top-5 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
-      {/* Liquid Glass Capsule Container */}
-      <nav className="liquid-glass-nav overflow-hidden flex items-center gap-0.5 sm:gap-1.5 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full">
-        {/* Subtle Bottom Bounce Highlight */}
-        <div className="absolute bottom-0 inset-x-8 sm:inset-x-12 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
+  useEffect(() => {
+    const checkDarkSection = () => {
+      const darkSections = ['#problem-solution', '#faqs', 'footer'];
+      const scrollPos = window.scrollY + 40;
+      let inDark = false;
+      for (const sel of darkSections) {
+        const el = document.querySelector(sel);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          const top = rect.top + window.scrollY;
+          const bottom = top + rect.height;
+          if (scrollPos >= top && scrollPos < bottom) {
+            inDark = true;
+            break;
+          }
+        }
+      }
+      setIsDarkSection(inDark);
+    };
 
-        {/* Navigation Page Links (Pure Typography - No Individual Boxes/Pills) */}
+    window.addEventListener('scroll', checkDarkSection, { passive: true });
+    checkDarkSection();
+    return () => window.removeEventListener('scroll', checkDarkSection);
+  }, []);
+
+  return (
+    <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
+      {/* Page Headings Only - No Bar Container */}
+      <nav className="flex items-center gap-3 sm:gap-6 px-3 py-1.5">
         {navLinks.map((link) => (
           <a
             key={link.label}
             href={link.href}
             onClick={(e) => handleLinkClick(e, link.href)}
-            className="relative z-10 px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium text-zinc-300 hover:text-white transition-colors duration-200 tracking-normal whitespace-nowrap cursor-pointer select-none"
+            className={`text-xs sm:text-sm font-bold tracking-tight transition-colors duration-200 whitespace-nowrap cursor-pointer select-none ${
+              isDarkSection
+                ? 'text-white hover:text-zinc-300'
+                : 'text-black hover:text-zinc-600'
+            }`}
           >
             {link.label}
           </a>
