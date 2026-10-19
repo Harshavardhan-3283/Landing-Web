@@ -22,19 +22,18 @@ export const Footer: React.FC<FooterProps> = ({
   const navLinks = [
     { label: 'Home', href: '#hero' },
     { label: 'Problem & Solution', href: '#problem-solution' },
-    { label: 'Features', href: '#features' },
     { label: 'Industries', href: '#industries' },
     { label: 'FAQs', href: '#faqs' },
     { label: 'Contact', href: '#demo-form' },
   ];
 
   const featureLinks = [
-    { label: 'Autonomous AI Voice Calling', href: '#features' },
-    { label: 'WhatsApp Lead Follow-Ups', href: '#features' },
-    { label: 'Smart Appointment Scheduling', href: '#features' },
-    { label: 'Call Recording & Transcripts', href: '#features' },
-    { label: 'Lead Management & Reports', href: '#features' },
-    { label: 'Multi-Client Workspaces', href: '#features' },
+    { label: 'Autonomous AI Voice Calling', href: '#demo-form' },
+    { label: 'WhatsApp Lead Follow-Ups', href: '#demo-form' },
+    { label: 'Smart Appointment Scheduling', href: '#demo-form' },
+    { label: 'Call Recording & Transcripts', href: '#demo-form' },
+    { label: 'Lead Management & Reports', href: '#demo-form' },
+    { label: 'Multi-Client Workspaces', href: '#demo-form' },
   ];
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {

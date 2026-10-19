@@ -35,90 +35,90 @@ const industryStyles: Record<
 > = {
   healthcare: {
     iconBg: 'bg-teal-500/15 border border-teal-500/30',
-    iconText: 'text-teal-600',
-    borderHover: 'hover:border-teal-500/60',
-    badgeBg: 'bg-teal-50 border-teal-200',
-    badgeText: 'text-teal-700',
-    tagBg: 'bg-teal-50',
-    tagText: 'text-teal-700',
-    tagBorder: 'border-teal-200',
-    cardHover: 'hover:shadow-lg hover:shadow-teal-500/5',
+    iconText: 'text-teal-400',
+    borderHover: 'hover:border-teal-500/50',
+    badgeBg: 'bg-teal-500/10 border-teal-500/30',
+    badgeText: 'text-teal-300',
+    tagBg: 'bg-teal-500/10',
+    tagText: 'text-teal-300',
+    tagBorder: 'border-teal-500/20',
+    cardHover: 'hover:shadow-lg hover:shadow-teal-500/10',
   },
   'real-estate': {
     iconBg: 'bg-blue-500/15 border border-blue-500/30',
-    iconText: 'text-blue-600',
-    borderHover: 'hover:border-blue-500/60',
-    badgeBg: 'bg-blue-50 border-blue-200',
-    badgeText: 'text-blue-700',
-    tagBg: 'bg-blue-50',
-    tagText: 'text-blue-700',
-    tagBorder: 'border-blue-200',
-    cardHover: 'hover:shadow-lg hover:shadow-blue-500/5',
+    iconText: 'text-blue-400',
+    borderHover: 'hover:border-blue-500/50',
+    badgeBg: 'bg-blue-500/10 border-blue-500/30',
+    badgeText: 'text-blue-300',
+    tagBg: 'bg-blue-500/10',
+    tagText: 'text-blue-300',
+    tagBorder: 'border-blue-500/20',
+    cardHover: 'hover:shadow-lg hover:shadow-blue-500/10',
   },
   education: {
     iconBg: 'bg-violet-500/15 border border-violet-500/30',
-    iconText: 'text-violet-600',
-    borderHover: 'hover:border-violet-500/60',
-    badgeBg: 'bg-violet-50 border-violet-200',
-    badgeText: 'text-violet-700',
-    tagBg: 'bg-violet-50',
-    tagText: 'text-violet-700',
-    tagBorder: 'border-violet-200',
-    cardHover: 'hover:shadow-lg hover:shadow-violet-500/5',
+    iconText: 'text-violet-400',
+    borderHover: 'hover:border-violet-500/50',
+    badgeBg: 'bg-violet-500/10 border-violet-500/30',
+    badgeText: 'text-violet-300',
+    tagBg: 'bg-violet-500/10',
+    tagText: 'text-violet-300',
+    tagBorder: 'border-violet-500/20',
+    cardHover: 'hover:shadow-lg hover:shadow-violet-500/10',
   },
   'sales-support': {
     iconBg: 'bg-amber-500/15 border border-amber-500/30',
-    iconText: 'text-amber-600',
-    borderHover: 'hover:border-amber-500/60',
-    badgeBg: 'bg-amber-50 border-amber-200',
-    badgeText: 'text-amber-700',
-    tagBg: 'bg-amber-50',
-    tagText: 'text-amber-700',
-    tagBorder: 'border-amber-200',
-    cardHover: 'hover:shadow-lg hover:shadow-amber-500/5',
+    iconText: 'text-amber-400',
+    borderHover: 'hover:border-amber-500/50',
+    badgeBg: 'bg-amber-500/10 border-amber-500/30',
+    badgeText: 'text-amber-300',
+    tagBg: 'bg-amber-500/10',
+    tagText: 'text-amber-300',
+    tagBorder: 'border-amber-500/20',
+    cardHover: 'hover:shadow-lg hover:shadow-amber-500/10',
   },
   'service-businesses': {
     iconBg: 'bg-rose-500/15 border border-rose-500/30',
-    iconText: 'text-rose-600',
-    borderHover: 'hover:border-rose-500/60',
-    badgeBg: 'bg-rose-50 border-rose-200',
-    badgeText: 'text-rose-700',
-    tagBg: 'bg-rose-50',
-    tagText: 'text-rose-700',
-    tagBorder: 'border-rose-200',
-    cardHover: 'hover:shadow-lg hover:shadow-rose-500/5',
+    iconText: 'text-rose-400',
+    borderHover: 'hover:border-rose-500/50',
+    badgeBg: 'bg-rose-500/10 border-rose-500/30',
+    badgeText: 'text-rose-300',
+    tagBg: 'bg-rose-500/10',
+    tagText: 'text-rose-300',
+    tagBorder: 'border-rose-500/20',
+    cardHover: 'hover:shadow-lg hover:shadow-rose-500/10',
   },
   'other-lead-driven': {
     iconBg: 'bg-cyan-500/15 border border-cyan-500/30',
-    iconText: 'text-cyan-600',
-    borderHover: 'hover:border-cyan-500/60',
-    badgeBg: 'bg-cyan-50 border-cyan-200',
-    badgeText: 'text-cyan-700',
-    tagBg: 'bg-cyan-50',
-    tagText: 'text-cyan-700',
-    tagBorder: 'border-cyan-200',
-    cardHover: 'hover:shadow-lg hover:shadow-cyan-500/5',
+    iconText: 'text-cyan-400',
+    borderHover: 'hover:border-cyan-500/50',
+    badgeBg: 'bg-cyan-500/10 border-cyan-500/30',
+    badgeText: 'text-cyan-300',
+    tagBg: 'bg-cyan-500/10',
+    tagText: 'text-cyan-300',
+    tagBorder: 'border-cyan-500/20',
+    cardHover: 'hover:shadow-lg hover:shadow-cyan-500/10',
   },
 };
 
 export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
   return (
-    <section id="industries" className="py-28 bg-white text-black relative border-t border-black/10">
-      <div className="absolute inset-0 bg-grid-light opacity-50 pointer-events-none" />
+    <section id="industries" className="py-28 bg-black text-white relative border-t border-white/10">
+      <div className="absolute inset-0 bg-grid-dark opacity-40 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/20 bg-blue-50 text-xs font-bold text-blue-700 uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-xs font-bold text-blue-400 uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
             <span>Versatile Across Sectors</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
             Built for Businesses That Depend on Follow-Ups.
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-700 font-medium">
+          <p className="text-base sm:text-lg text-zinc-300 font-medium">
             Tailored voice dialogues and WhatsApp workflows calibrated to the exact customer journey of your industry.
           </p>
         </div>
@@ -128,21 +128,21 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
           {INDUSTRIES.map((ind) => {
             const Icon = industryIcons[ind.icon as keyof typeof industryIcons] || Sparkles;
             const style = industryStyles[ind.id] || {
-              iconBg: 'bg-zinc-100 border border-zinc-300',
-              iconText: 'text-black',
-              borderHover: 'hover:border-black',
-              badgeBg: 'bg-zinc-100 border-zinc-300',
-              badgeText: 'text-black',
-              tagBg: 'bg-zinc-100',
-              tagText: 'text-zinc-700',
-              tagBorder: 'border-zinc-300',
+              iconBg: 'bg-zinc-800 border border-zinc-700',
+              iconText: 'text-white',
+              borderHover: 'hover:border-white/40',
+              badgeBg: 'bg-zinc-800 border-zinc-700',
+              badgeText: 'text-white',
+              tagBg: 'bg-zinc-800',
+              tagText: 'text-zinc-300',
+              tagBorder: 'border-zinc-700',
               cardHover: 'hover:shadow-lg',
             };
 
             return (
               <div
                 key={ind.id}
-                className={`group rounded-2xl bg-zinc-50 border border-zinc-200 p-7 ${style.borderHover} ${style.cardHover} transition-all duration-200 flex flex-col justify-between`}
+                className={`group rounded-2xl bg-zinc-950 border border-white/15 p-7 ${style.borderHover} ${style.cardHover} transition-all duration-200 flex flex-col justify-between`}
               >
                 <div>
                   <div
@@ -151,7 +151,7 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     <Icon className={`w-6 h-6 ${style.iconText}`} />
                   </div>
 
-                  <h3 className="text-xl font-bold text-black mb-2">
+                  <h3 className="text-xl font-bold text-white mb-2">
                     {ind.title}
                   </h3>
 
@@ -163,12 +163,12 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     </span>
                   </div>
 
-                  <p className="text-sm text-zinc-600 leading-relaxed font-normal">
+                  <p className="text-sm text-zinc-400 leading-relaxed font-normal">
                     {ind.workflowDescription}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-zinc-200 space-y-3">
+                <div className="mt-6 pt-5 border-t border-white/10 space-y-3">
                   <div className="flex flex-wrap gap-1.5">
                     {ind.tags.map((tag) => (
                       <span
@@ -186,9 +186,9 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
         </div>
 
         {/* Non-restriction disclaimer */}
-        <div className="mt-12 text-center max-w-2xl mx-auto p-4 rounded-xl bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">
+        <div className="mt-12 text-center max-w-2xl mx-auto p-4 rounded-xl bg-zinc-900/80 border border-white/15 text-xs text-zinc-400">
           <p>
-            <strong className="text-black">Custom Lead Intake Integration:</strong> DevDoes is not restricted to these six industries. Any business that receives website inquiries, booking forms, or ads leads can configure a custom conversational voice and WhatsApp workflow.
+            <strong className="text-white">Custom Lead Intake Integration:</strong> DevDoes is not restricted to these six industries. Any business that receives website inquiries, booking forms, or ads leads can configure a custom conversational voice and WhatsApp workflow.
           </p>
         </div>
 
@@ -196,10 +196,10 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
           <button
             type="button"
             onClick={onOpenDemo}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-white bg-black hover:bg-zinc-800 transition-all border border-black shadow-md hover:shadow-blue-500/20"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-all border border-white shadow-md hover:shadow-blue-500/20"
           >
             <span>Discuss Your Industry Workflow</span>
-            <ArrowRight className="w-4 h-4 text-white" />
+            <ArrowRight className="w-4 h-4 text-black" />
           </button>
         </div>
       </div>

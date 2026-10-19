@@ -21,7 +21,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
   const navLinks = [
     { label: 'Home', href: '#hero' },
     { label: 'Problem & Solution', href: '#problem-solution' },
-    { label: 'Features', href: '#features' },
     { label: 'Industries', href: '#industries' },
     { label: 'FAQs', href: '#faqs' },
     { label: 'Contact', href: '#demo-form' },

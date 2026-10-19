@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProblemSolution } from './components/ProblemSolution';
-import { Features } from './components/Features';
 import { Industries } from './components/Industries';
 import { FAQ } from './components/FAQ';
 import { DemoForm } from './components/DemoForm';
@@ -47,16 +46,13 @@ export const App: React.FC = () => {
         {/* Page 2: The Problem & The Solution (White) */}
         <ProblemSolution onOpenDemo={scrollToDemo} />
 
-        {/* Page 3: Key Features (Black) */}
-        <Features />
-
-        {/* Page 4: Industries (White) */}
+        {/* Page 3: Industries (Black) */}
         <Industries onOpenDemo={scrollToDemo} />
 
-        {/* Page 5: FAQs (Black) */}
+        {/* Page 4: FAQs (White) */}
         <FAQ onOpenDemo={scrollToDemo} />
 
-        {/* Page 6: Main Enquiry and Demo Request Form (White) */}
+        {/* Page 5: Main Enquiry and Demo Request Form (Black) */}
         <DemoForm onOpenPrivacy={() => setLegalModalType('privacy')} />
       </main>
 
