@@ -107,46 +107,29 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     : 'border-white/15 hover:border-white/25 z-10'
                 }`}
               >
-                <div className="flex items-start sm:items-center justify-between gap-4">
-                  {/* Left Block: Index Number + Icon + Heading + Description Below */}
-                  <div className="flex items-start gap-3.5 sm:gap-4.5 flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-4">
+                  {/* Left Block: Index Number + Icon + Heading */}
+                  <div className="flex items-center gap-3.5 sm:gap-4.5 min-w-0">
                     {/* Index Number */}
-                    <span className="font-mono text-xs sm:text-sm font-bold text-zinc-500 group-hover:text-white transition-colors w-6 shrink-0 pt-1.5">
+                    <span className="font-mono text-xs sm:text-sm font-bold text-zinc-500 group-hover:text-white transition-colors w-6 shrink-0">
                       {String(index + 1).padStart(2, '0')}
                     </span>
 
-                    {/* Main Content: Heading on top, Description below */}
-                    <div className="flex-1 min-w-0">
-                      {/* Row 1: Icon + Heading */}
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`w-9 h-9 rounded-xl ${style.iconBg} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105`}
-                        >
-                          <Icon className={`w-4.5 h-4.5 ${style.iconText}`} />
-                        </div>
-
-                        <h3 className="text-base sm:text-xl font-bold text-white tracking-tight truncate">
-                          {ind.title}
-                        </h3>
-                      </div>
-
-                      {/* Row 2: Below Description (Expands smoothly on hover) */}
-                      <div
-                        className={`overflow-hidden transition-all duration-300 ease-out ${
-                          isHovered
-                            ? 'max-h-28 opacity-100 mt-2 sm:mt-2.5'
-                            : 'max-h-0 opacity-0 mt-0 pointer-events-none'
-                        }`}
-                      >
-                        <p className="text-xs sm:text-sm text-zinc-400 group-hover:text-zinc-200 font-normal leading-relaxed max-w-2xl sm:pl-12 transition-colors">
-                          {ind.workflowDescription}
-                        </p>
-                      </div>
+                    {/* Icon */}
+                    <div
+                      className={`w-9 h-9 rounded-xl ${style.iconBg} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105`}
+                    >
+                      <Icon className={`w-4.5 h-4.5 ${style.iconText}`} />
                     </div>
+
+                    {/* Heading */}
+                    <h3 className="text-base sm:text-xl font-bold text-white tracking-tight truncate">
+                      {ind.title}
+                    </h3>
                   </div>
 
-                  {/* Right Block: Tags raised at the same height with original border radius */}
-                  <div className="flex items-center gap-2 shrink-0 self-center">
+                  {/* Right Block: Tags + Arrow (Fixed in top row - never moves down on hover!) */}
+                  <div className="flex items-center gap-2 shrink-0">
                     {/* Desktop (lg and up): 3 Tags */}
                     <div className="hidden lg:flex items-center gap-2">
                       {ind.tags.map((tag) => (
@@ -181,6 +164,19 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
                   </div>
+                </div>
+
+                {/* Row 2: Paragraph spans FULL WIDTH of card from left to right */}
+                <div
+                  className={`overflow-hidden transition-all duration-300 ease-out ${
+                    isHovered
+                      ? 'max-h-24 opacity-100 mt-3 pt-3 sm:mt-3.5 sm:pt-3.5 border-t border-white/10'
+                      : 'max-h-0 opacity-0 mt-0 pointer-events-none'
+                  }`}
+                >
+                  <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed w-full">
+                    {ind.workflowDescription}
+                  </p>
                 </div>
               </div>
             );
