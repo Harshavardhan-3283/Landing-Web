@@ -4,6 +4,7 @@ import { FAQ_ITEMS } from '../data/siteContent';
 
 export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
   const [openIds, setOpenIds] = useState<string[]>(['faq-1']);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
   const toggleAccordion = (id: string) => {
@@ -26,14 +27,23 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
   const rightFaqs = filteredFaqs.slice(midPoint);
 
   const renderFaqCard = (faq: (typeof FAQ_ITEMS)[0]) => {
-    const isOpen = openIds.includes(faq.id);
+    const isHovered = hoveredId === faq.id;
+    const isPinned = openIds.includes(faq.id);
+    const isOpen = isHovered || isPinned;
+    const isAnyHovered = hoveredId !== null;
+
     return (
       <div
         key={faq.id}
-        className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-          isOpen
-            ? 'bg-white border-blue-600 shadow-xl shadow-blue-500/10'
-            : 'bg-white border-zinc-200 hover:border-zinc-300 shadow-md'
+        onMouseEnter={() => setHoveredId(faq.id)}
+        className={`group rounded-2xl border transition-all duration-300 ease-out overflow-hidden cursor-pointer ${
+          isHovered
+            ? 'bg-white border-blue-600 scale-[1.015] sm:scale-[1.02] shadow-2xl shadow-blue-500/20 z-20'
+            : isOpen
+            ? 'bg-white border-blue-500 shadow-xl shadow-blue-500/10 z-10'
+            : isAnyHovered
+            ? 'bg-white border-zinc-200 opacity-75 shadow-sm z-0'
+            : 'bg-white border-zinc-200 hover:border-zinc-300 shadow-md z-0'
         }`}
       >
         <button
@@ -42,25 +52,32 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
           className="w-full px-5 py-4.5 flex items-center justify-between text-left gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer"
           aria-expanded={isOpen}
         >
-          <span className="text-sm sm:text-base font-bold text-black leading-snug">
+          <span className="text-sm sm:text-base font-bold text-black leading-snug group-hover:text-blue-950 transition-colors">
             {faq.question}
           </span>
           <div
             className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-all duration-200 ${
               isOpen
                 ? 'bg-blue-600 text-white border-blue-600 rotate-180 shadow-sm'
-                : 'bg-zinc-100 border-zinc-200 text-zinc-600 hover:text-black'
+                : 'bg-zinc-100 border-zinc-200 text-zinc-600 group-hover:bg-blue-50 group-hover:text-blue-600 group-hover:border-blue-200'
             }`}
           >
             <ChevronDown className="w-4 h-4" />
           </div>
         </button>
 
-        {isOpen && (
-          <div className="px-5 pb-5 pt-1 text-sm text-zinc-700 leading-relaxed border-t border-zinc-100 font-normal">
-            {faq.answer}
+        {/* Smooth height expansion for answer */}
+        <div
+          className={`grid transition-all duration-300 ease-out ${
+            isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="px-5 pb-5 pt-1 text-sm text-zinc-700 leading-relaxed border-t border-zinc-100 font-normal">
+              {faq.answer}
+            </div>
           </div>
-        )}
+        </div>
       </div>
     );
   };
@@ -102,7 +119,10 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
 
         {/* 10 FAQ Accordion Items (5 / 5 Side-by-Side) */}
         {filteredFaqs.length > 0 ? (
-          <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+          <div
+            className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-5 items-start"
+            onMouseLeave={() => setHoveredId(null)}
+          >
             {/* Left Column (First 5 FAQs) */}
             <div className="space-y-4">
               {leftFaqs.map(renderFaqCard)}
