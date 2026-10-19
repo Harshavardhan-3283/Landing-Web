@@ -34,25 +34,25 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col font-sans selection:bg-white selection:text-black">
+    <div className="min-h-screen bg-white text-black flex flex-col font-sans selection:bg-black selection:text-white">
       {/* Navigation */}
       <Navbar onOpenDemo={scrollToDemo} />
 
-      {/* Main Sections (Alternating Pure Black & White) */}
+      {/* Main Sections (Alternating Pure White & Black) */}
       <main className="flex-1">
-        {/* Page 1: Hero (Black) */}
+        {/* Page 1: Hero (White) */}
         <Hero />
 
-        {/* Page 2: The Problem & The Solution (White) */}
+        {/* Page 2: The Problem & The Solution (Black) */}
         <ProblemSolution onOpenDemo={scrollToDemo} />
 
-        {/* Page 3: Industries (Black) */}
+        {/* Page 3: Industries (White) */}
         <Industries onOpenDemo={scrollToDemo} />
 
-        {/* Page 4: FAQs (White) */}
+        {/* Page 4: FAQs (Black) */}
         <FAQ onOpenDemo={scrollToDemo} />
 
-        {/* Page 5: Main Enquiry and Demo Request Form (Black) */}
+        {/* Page 5: Main Enquiry and Demo Request Form (White) */}
         <DemoForm onOpenPrivacy={() => setLegalModalType('privacy')} />
       </main>
 

@@ -23,13 +23,13 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
       id: 'incoming-call',
       title: '1. Instant AI Voice Call',
       badge: 'Sub-Minute Outreach',
-      badgeColor: 'bg-blue-500/10 text-blue-600 border-blue-500/30',
+      badgeColor: 'bg-blue-500/15 text-blue-400 border-blue-500/30',
       icon: PhoneCall,
-      iconColor: 'bg-blue-500/15 text-blue-600 border-blue-500/30',
+      iconColor: 'bg-blue-500/15 text-blue-400 border-blue-500/30',
       problem: 'Website enquiries remain unanswered; sales reps take an average of 42+ hours to contact inbound leads.',
       solution: 'Triggers an autonomous AI voice call to the lead in under 60 seconds, answering questions from your business knowledge base.',
       metric: '< 60s Contact Time',
-      metricColor: 'text-blue-600 bg-blue-50 border-blue-200',
+      metricColor: 'text-blue-400 bg-blue-950/60 border-blue-800/60',
       metricLabel: 'Zero Dialing Delay',
       detailSnippet: 'SIP telephony auto-dials the prospect while their buying intent is at its peak.',
     },
@@ -37,13 +37,13 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
       id: 'lead-qualified',
       title: '2. Lead Intent Qualification',
       badge: 'Score: 94% High Intent',
-      badgeColor: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30',
+      badgeColor: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
       icon: UserCheck,
-      iconColor: 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30',
+      iconColor: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
       problem: 'Reps waste up to 4 hours daily dialing unanswered calls, bad numbers, and non-serious tyre-kickers.',
       solution: 'AI conversationally screens intent, budget, timeline, and requirements, tagging outcomes with structured precision.',
       metric: '70% Manual Time Saved',
-      metricColor: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+      metricColor: 'text-emerald-400 bg-emerald-950/60 border-emerald-800/60',
       metricLabel: 'Automated Lead Vetting',
       detailSnippet: 'Structured qualification metrics directly synchronized to your CRM records.',
     },
@@ -51,13 +51,13 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
       id: 'appointment-booked',
       title: '3. Appointment Scheduling',
       badge: 'Calendar Confirmed',
-      badgeColor: 'bg-indigo-500/10 text-indigo-600 border-indigo-500/30',
+      badgeColor: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
       icon: CalendarCheck,
-      iconColor: 'bg-indigo-500/15 text-indigo-600 border-indigo-500/30',
+      iconColor: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
       problem: 'Appointments are missed or poorly tracked, resulting in double bookings and high consultation no-show rates.',
       solution: 'AI negotiates convenient times, checks real-time calendar availability, and locks in appointment or callback slots.',
       metric: '0 Double Bookings',
-      metricColor: 'text-indigo-600 bg-indigo-50 border-indigo-200',
+      metricColor: 'text-indigo-400 bg-indigo-950/60 border-indigo-800/60',
       metricLabel: 'Direct Calendar Sync',
       detailSnippet: 'Syncs with Google Calendar, Outlook, and Cal.com with automated reminders.',
     },
@@ -65,13 +65,13 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
       id: 'whatsapp-audit',
       title: '4. WhatsApp Follow-Up & Audit',
       badge: 'Delivered via WABA',
-      badgeColor: 'bg-emerald-600/10 text-emerald-700 border-emerald-600/30',
+      badgeColor: 'bg-emerald-600/15 text-emerald-400 border-emerald-600/30',
       icon: MessageSquare,
-      iconColor: 'bg-emerald-600/15 text-emerald-700 border-emerald-600/30',
+      iconColor: 'bg-emerald-600/15 text-emerald-400 border-emerald-600/30',
       problem: 'Businesses lack visibility into what happened on the call, with zero recordings or standardized follow-ups.',
       solution: 'Sends instant WhatsApp brochures, site visit pin links, and stores 100% audio recordings and spoken transcripts.',
       metric: '100% Audit Trail',
-      metricColor: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+      metricColor: 'text-emerald-400 bg-emerald-950/60 border-emerald-800/60',
       metricLabel: 'Transcripts & Recordings',
       detailSnippet: 'Sent from your verified WhatsApp Business number with complete telemetry.',
     },
@@ -80,30 +80,30 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
   return (
     <section
       id="problem-solution"
-      className="py-12 sm:py-16 lg:py-20 bg-white text-black relative border-t border-black/10 select-none"
+      className="py-12 sm:py-16 lg:py-20 bg-black text-white relative border-t border-white/10 select-none"
     >
-      {/* Subtle light dot grid */}
-      <div className="absolute inset-0 bg-grid-light opacity-60 pointer-events-none" />
+      {/* Subtle dark dot grid */}
+      <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <h2 className="text-3xl sm:text-5xl font-black text-black tracking-tight leading-[1.12]">
+          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-[1.12]">
             Every Missed Follow-Up Is a Missed Opportunity.{' '}
-            <span className="block bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-600 bg-clip-text text-transparent font-extrabold mt-1">
+            <span className="block bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent font-extrabold mt-1">
               Meet Your AI-Powered Calling Assistant.
             </span>
           </h2>
 
           {/* View Mode Toggle */}
-          <div className="inline-flex items-center p-1 rounded-xl bg-zinc-100 border border-zinc-300 text-xs font-bold mt-2">
+          <div className="inline-flex items-center p-1 rounded-xl bg-zinc-900 border border-white/15 text-xs font-bold mt-2">
             <button
               type="button"
               onClick={() => setViewMode('flow')}
               className={`px-4 py-1.5 rounded-lg transition-all ${
                 viewMode === 'flow'
-                  ? 'bg-black text-white shadow-sm'
-                  : 'text-zinc-600 hover:text-black'
+                  ? 'bg-white text-black shadow-sm'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
               Interactive AI Hub Architecture
@@ -113,8 +113,8 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
               onClick={() => setViewMode('comparison')}
               className={`px-4 py-1.5 rounded-lg transition-all ${
                 viewMode === 'comparison'
-                  ? 'bg-black text-white shadow-sm'
-                  : 'text-zinc-600 hover:text-black'
+                  ? 'bg-white text-black shadow-sm'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
               Problem vs. Solution Table
@@ -125,7 +125,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
         {/* View Mode 1: Central AI Hub Diagram */}
         {viewMode === 'flow' ? (
           <div className="mt-6 sm:mt-8">
-            {/* Main Interactive Diagram Canvas (No outer card border/background) */}
+            {/* Main Interactive Diagram Canvas */}
             <div className="relative">
               {/* Connecting circuit lines SVG overlay with emerald & cyan accent */}
               <svg
@@ -139,7 +139,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   stroke="#10b981"
                   strokeWidth="2.5"
                   strokeDasharray="6 6"
-                  className="opacity-60"
+                  className="opacity-50"
                 />
                 <path
                   d="M 280 450 C 380 450, 420 300, 500 300"
@@ -147,7 +147,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   stroke="#10b981"
                   strokeWidth="2.5"
                   strokeDasharray="6 6"
-                  className="opacity-60"
+                  className="opacity-50"
                 />
                 <path
                   d="M 500 300 C 580 300, 620 150, 720 150"
@@ -155,7 +155,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   stroke="#10b981"
                   strokeWidth="2.5"
                   strokeDasharray="6 6"
-                  className="opacity-60"
+                  className="opacity-50"
                 />
                 <path
                   d="M 500 300 C 580 300, 620 450, 720 450"
@@ -163,7 +163,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   stroke="#10b981"
                   strokeWidth="2.5"
                   strokeDasharray="6 6"
-                  className="opacity-60"
+                  className="opacity-50"
                 />
               </svg>
 
@@ -171,16 +171,16 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                 {/* Left Column: Top-Left & Bottom-Left Cards */}
                 <div className="lg:col-span-4 space-y-6">
                   {/* Card 1: Instant AI Voice Call */}
-                  <div className="p-5 rounded-2xl border border-zinc-200 hover:border-blue-400 transition-all text-left bg-white shadow-sm">
+                  <div className="p-5 rounded-2xl border border-white/15 hover:border-blue-400 transition-all text-left bg-zinc-950 shadow-sm">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-600 border border-blue-500/30 flex items-center justify-center font-bold shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/30 flex items-center justify-center font-bold shrink-0">
                           <PhoneCall className="w-5 h-5" />
                         </div>
-                        <h4 className="text-base font-bold text-black leading-tight">Incoming Lead</h4>
+                        <h4 className="text-base font-bold text-white leading-tight">Incoming Lead</h4>
                       </div>
 
-                      {/* Phone Accept / Decline Buttons (Visual cue matching reference image) */}
+                      {/* Phone Accept / Decline Buttons */}
                       <div className="flex items-center gap-1.5">
                         <div className="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-sm">
                           <Phone className="w-3 h-3" />
@@ -191,33 +191,32 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                       </div>
                     </div>
 
-                    <p className="text-xs text-zinc-600 leading-relaxed font-medium">
+                    <p className="text-xs text-zinc-300 leading-relaxed font-medium">
                       {nodes[0].solution}
                     </p>
                   </div>
 
                   {/* Card 2: Lead Intent Qualification */}
-                  <div className="p-5 rounded-2xl border border-zinc-200 hover:border-emerald-400 transition-all text-left bg-white shadow-sm">
+                  <div className="p-5 rounded-2xl border border-white/15 hover:border-emerald-400 transition-all text-left bg-zinc-950 shadow-sm">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 border border-emerald-500/30 flex items-center justify-center font-bold shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold shrink-0">
                           <UserCheck className="w-5 h-5" />
                         </div>
-                        <h4 className="text-base font-bold text-black leading-tight">Lead Qualified</h4>
+                        <h4 className="text-base font-bold text-white leading-tight">Lead Qualified</h4>
                       </div>
                     </div>
 
-                    <p className="text-xs text-zinc-600 leading-relaxed font-medium">
+                    <p className="text-xs text-zinc-300 leading-relaxed font-medium">
                       {nodes[1].solution}
                     </p>
                   </div>
                 </div>
 
-                {/* Center Node: The AI Voice Agent Core Mascot (Clean without outer circles) */}
+                {/* Center Node: The AI Voice Agent Core Mascot */}
                 <div className="lg:col-span-4 flex flex-col items-center justify-center py-6 text-center">
                   <div className="relative group">
-                    {/* Central Sphere Mascot with Emerald Gradient Aura */}
-                    <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-b from-emerald-500 via-teal-600 to-emerald-700 text-white border-4 border-white shadow-2xl shadow-emerald-500/35 flex flex-col items-center justify-center p-4 transition-transform duration-300 group-hover:scale-105">
+                    <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-b from-emerald-500 via-teal-600 to-emerald-700 text-white border-4 border-zinc-900 shadow-2xl shadow-emerald-500/30 flex flex-col items-center justify-center p-4 transition-transform duration-300 group-hover:scale-105">
                       <div className="w-16 h-16 rounded-full bg-white text-emerald-600 flex items-center justify-center mb-2 shadow-inner">
                         <Bot className="w-9 h-9 text-emerald-600" />
                       </div>
@@ -233,34 +232,34 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
 
                 {/* Right Column: Top-Right & Bottom-Right Cards */}
                 <div className="lg:col-span-4 space-y-6">
-                  {/* Card 3: Appointment Scheduling (Indigo / Violet Priority) */}
-                  <div className="p-5 rounded-2xl border border-zinc-200 hover:border-indigo-400 transition-all text-left bg-white shadow-sm">
+                  {/* Card 3: Appointment Scheduling */}
+                  <div className="p-5 rounded-2xl border border-white/15 hover:border-indigo-400 transition-all text-left bg-zinc-950 shadow-sm">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 border border-indigo-500/30 flex items-center justify-center font-bold shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 flex items-center justify-center font-bold shrink-0">
                           <CalendarCheck className="w-5 h-5" />
                         </div>
-                        <h4 className="text-base font-bold text-black leading-tight">Appointment Booked</h4>
+                        <h4 className="text-base font-bold text-white leading-tight">Appointment Booked</h4>
                       </div>
                     </div>
 
-                    <p className="text-xs text-zinc-600 leading-relaxed font-medium">
+                    <p className="text-xs text-zinc-300 leading-relaxed font-medium">
                       {nodes[2].solution}
                     </p>
                   </div>
 
                   {/* Card 4: WhatsApp Follow-Up & Feedback */}
-                  <div className="p-5 rounded-2xl border border-zinc-200 hover:border-emerald-500 transition-all text-left bg-white shadow-sm">
+                  <div className="p-5 rounded-2xl border border-white/15 hover:border-emerald-500 transition-all text-left bg-zinc-950 shadow-sm">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-600/15 text-emerald-700 border border-emerald-600/30 flex items-center justify-center font-bold shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-600/15 text-emerald-400 border border-emerald-600/30 flex items-center justify-center font-bold shrink-0">
                           <MessageSquare className="w-5 h-5" />
                         </div>
-                        <h4 className="text-base font-bold text-black leading-tight">WhatsApp Follow-Up</h4>
+                        <h4 className="text-base font-bold text-white leading-tight">WhatsApp Follow-Up</h4>
                       </div>
                     </div>
 
-                    <p className="text-xs text-zinc-600 leading-relaxed font-medium">
+                    <p className="text-xs text-zinc-300 leading-relaxed font-medium">
                       {nodes[3].solution}
                     </p>
                   </div>
@@ -269,35 +268,35 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
             </div>
           </div>
         ) : (
-          /* View Mode 2: Problem vs. Solution Structured Table with Crimson & Emerald Accents */
-          <div className="mt-14 overflow-x-auto rounded-3xl border border-zinc-300 bg-white shadow-xl text-left">
+          /* View Mode 2: Problem vs. Solution Structured Table */
+          <div className="mt-14 overflow-x-auto rounded-3xl border border-white/15 bg-zinc-950 shadow-xl text-left">
             <table className="w-full text-xs">
-              <thead className="bg-zinc-100 text-black font-mono uppercase tracking-wider border-b border-zinc-300">
+              <thead className="bg-zinc-900 text-white font-mono uppercase tracking-wider border-b border-white/15">
                 <tr>
-                  <th className="py-4 px-6 w-1/3 text-rose-700">Traditional Business Problem</th>
-                  <th className="py-4 px-6 w-1/2 text-emerald-800">DevDoes AI Calling Solution</th>
+                  <th className="py-4 px-6 w-1/3 text-rose-400">Traditional Business Problem</th>
+                  <th className="py-4 px-6 w-1/2 text-emerald-400">DevDoes AI Calling Solution</th>
                   <th className="py-4 px-6 w-1/6 text-right">Outcome Metric</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200">
+              <tbody className="divide-y divide-white/10">
                 {nodes.map((item) => (
-                  <tr key={item.id} className="hover:bg-zinc-50 transition-colors">
+                  <tr key={item.id} className="hover:bg-zinc-900/60 transition-colors">
                     <td className="py-4 px-6">
                       <div className="flex items-start gap-2.5">
-                        <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                        <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                         <div>
-                          <strong className="text-black block text-sm mb-1">{item.title}</strong>
-                          <p className="text-zinc-600 leading-relaxed font-normal">{item.problem}</p>
+                          <strong className="text-white block text-sm mb-1">{item.title}</strong>
+                          <p className="text-zinc-400 leading-relaxed font-normal">{item.problem}</p>
                         </div>
                       </div>
                     </td>
 
                     <td className="py-4 px-6">
                       <div className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-black font-semibold leading-relaxed mb-1">{item.solution}</p>
-                          <p className="text-zinc-500 font-mono text-[11px]">{item.detailSnippet}</p>
+                          <p className="text-white font-semibold leading-relaxed mb-1">{item.solution}</p>
+                          <p className="text-zinc-400 font-mono text-[11px]">{item.detailSnippet}</p>
                         </div>
                       </div>
                     </td>
@@ -306,7 +305,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                       <span className={`inline-block px-2.5 py-1 rounded-md font-bold text-xs border ${item.metricColor}`}>
                         {item.metric}
                       </span>
-                      <span className="block text-[10px] text-zinc-500 font-normal mt-0.5">
+                      <span className="block text-[10px] text-zinc-400 font-normal mt-0.5">
                         {item.metricLabel}
                       </span>
                     </td>

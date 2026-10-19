@@ -56,17 +56,17 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
   const [hoveredId, setHoveredId] = React.useState<string | null>(null);
 
   return (
-    <section id="industries" className="py-24 sm:py-28 bg-black text-white relative border-t border-white/10">
-      <div className="absolute inset-0 bg-grid-dark opacity-40 pointer-events-none" />
+    <section id="industries" className="py-24 sm:py-28 bg-white text-black relative border-t border-black/10">
+      <div className="absolute inset-0 bg-grid-light opacity-60 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
             Built for Businesses That Depend on Follow-Ups.
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-300 font-medium">
+          <p className="text-base sm:text-lg text-zinc-600 font-medium">
             Tailored voice dialogues and WhatsApp workflows calibrated to the exact customer journey of your industry.
           </p>
         </div>
@@ -79,8 +79,8 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
           {INDUSTRIES.map((ind, index) => {
             const Icon = industryIcons[ind.icon as keyof typeof industryIcons] || Sparkles;
             const style = industryStyles[ind.id] || {
-              iconBg: 'bg-zinc-800/80 border border-zinc-700',
-              iconText: 'text-white',
+              iconBg: 'bg-zinc-100 border border-zinc-200',
+              iconText: 'text-black',
             };
 
             const isHovered = hoveredId === ind.id;
@@ -99,9 +99,9 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     onOpenDemo();
                   }
                 }}
-                className={`group relative transition-all duration-300 ease-out cursor-pointer rounded-2xl bg-zinc-950 border border-white/15 sm:bg-transparent sm:border-0 ${
+                className={`group relative transition-all duration-300 ease-out cursor-pointer rounded-2xl bg-zinc-50 border border-zinc-200 sm:bg-transparent sm:border-0 ${
                   isHovered
-                    ? 'scale-[1.015] sm:scale-[1.02] shadow-2xl shadow-black/80 z-20'
+                    ? 'scale-[1.015] sm:scale-[1.02] shadow-xl shadow-zinc-300/50 z-20'
                     : isAnyHovered
                     ? 'opacity-70 z-10'
                     : 'z-10'
@@ -120,8 +120,8 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                         ? 'M 20 12 H 450 C 464 12, 470 24, 478 36 C 486 46, 496 52, 510 52 H 905 C 919 52, 929 46, 937 36 C 945 24, 951 12, 965 12 H 980 C 990 12, 996 18, 996 28 V 88 C 996 98, 990 104, 980 104 H 20 C 10 104, 4 98, 4 88 V 28 C 4 18, 10 12, 20 12 Z'
                         : 'M 20 12 H 450 C 464 12, 470 24, 478 36 C 486 46, 496 52, 510 52 H 905 C 919 52, 929 46, 937 36 C 945 24, 951 12, 965 12 H 980 C 990 12, 996 18, 996 28 V 56 C 996 66, 990 72, 980 72 H 20 C 10 72, 4 66, 4 56 V 28 C 4 18, 10 12, 20 12 Z'
                     }
-                    fill={isHovered ? '#18181b' : '#09090b'}
-                    stroke={isHovered ? 'rgba(255,255,255,0.32)' : 'rgba(255,255,255,0.18)'}
+                    fill={isHovered ? '#ffffff' : '#f8fafc'}
+                    stroke={isHovered ? 'rgba(0,0,0,0.22)' : 'rgba(0,0,0,0.10)'}
                     strokeWidth="1.5"
                     className="transition-colors duration-300"
                   />
@@ -131,7 +131,7 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                   {/* Left Block: Index Number + Icon + Heading + Description Below */}
                   <div className="flex items-start gap-3.5 sm:gap-4.5 flex-1 min-w-0">
                     {/* Index Number */}
-                    <span className="font-mono text-xs sm:text-sm font-bold text-zinc-500 group-hover:text-white transition-colors w-6 shrink-0 pt-1.5">
+                    <span className="font-mono text-xs sm:text-sm font-bold text-zinc-400 group-hover:text-black transition-colors w-6 shrink-0 pt-1.5">
                       {String(index + 1).padStart(2, '0')}
                     </span>
 
@@ -145,7 +145,7 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                           <Icon className={`w-4.5 h-4.5 ${style.iconText}`} />
                         </div>
 
-                        <h3 className="text-base sm:text-xl font-bold text-white tracking-tight truncate">
+                        <h3 className="text-base sm:text-xl font-bold text-black tracking-tight truncate">
                           {ind.title}
                         </h3>
                       </div>
@@ -158,7 +158,7 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                             : 'max-h-0 opacity-0 mt-0 pointer-events-none'
                         }`}
                       >
-                        <p className="text-xs sm:text-sm text-zinc-400 group-hover:text-zinc-300 font-normal leading-relaxed max-w-2xl sm:pl-12 transition-colors">
+                        <p className="text-xs sm:text-sm text-zinc-600 group-hover:text-zinc-800 font-normal leading-relaxed max-w-2xl sm:pl-12 transition-colors">
                           {ind.workflowDescription}
                         </p>
                       </div>
@@ -172,7 +172,7 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                       {ind.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[11px] font-mono font-medium px-3 py-1 rounded-full bg-zinc-900/90 text-zinc-200 border border-white/20 shadow-md whitespace-nowrap group-hover:border-white/35 transition-colors"
+                          className="text-[11px] font-mono font-medium px-3 py-1 rounded-full bg-white text-zinc-800 border border-black/10 shadow-sm whitespace-nowrap group-hover:border-black/25 transition-colors"
                         >
                           {tag}
                         </span>
@@ -183,7 +183,7 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                       {ind.tags.slice(0, 2).map((tag) => (
                         <span
                           key={tag}
-                          className="text-[11px] font-mono font-medium px-3 py-1 rounded-full bg-zinc-900/90 text-zinc-200 border border-white/20 shadow-md whitespace-nowrap"
+                          className="text-[11px] font-mono font-medium px-3 py-1 rounded-full bg-white text-zinc-800 border border-black/10 shadow-sm whitespace-nowrap"
                         >
                           {tag}
                         </span>
@@ -191,13 +191,13 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     </div>
                     {/* Mobile (< sm): 1 Tag */}
                     <div className="flex sm:hidden items-center gap-1">
-                      <span className="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-zinc-900 text-zinc-200 border border-white/20 shadow-md whitespace-nowrap">
+                      <span className="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-white text-zinc-800 border border-black/10 shadow-sm whitespace-nowrap">
                         {ind.tags[0]}
                       </span>
                     </div>
 
                     {/* Arrow Action Circle on the flat part */}
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-900 border border-white/25 flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:border-white/50 group-hover:translate-x-0.5 transition-all shrink-0 ml-1">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-black/15 flex items-center justify-center text-zinc-600 group-hover:text-black group-hover:border-black/35 group-hover:translate-x-0.5 transition-all shrink-0 ml-1 shadow-sm">
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
                   </div>
@@ -208,9 +208,9 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
         </div>
 
         {/* Non-restriction disclaimer */}
-        <div className="mt-12 text-center max-w-2xl mx-auto p-4 rounded-xl bg-zinc-900/80 border border-white/15 text-xs text-zinc-400">
+        <div className="mt-12 text-center max-w-2xl mx-auto p-4 rounded-xl bg-zinc-100 border border-zinc-200 text-xs text-zinc-600">
           <p>
-            <strong className="text-white">Custom Lead Intake Integration:</strong> DevDoes is not restricted to these six industries. Any business that receives website inquiries, booking forms, or ads leads can configure a custom conversational voice and WhatsApp workflow.
+            <strong className="text-black">Custom Lead Intake Integration:</strong> DevDoes is not restricted to these six industries. Any business that receives website inquiries, booking forms, or ads leads can configure a custom conversational voice and WhatsApp workflow.
           </p>
         </div>
 
@@ -218,10 +218,10 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
           <button
             type="button"
             onClick={onOpenDemo}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-all border border-white shadow-md hover:shadow-blue-500/20"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-white bg-black hover:bg-zinc-800 transition-all border border-black shadow-md hover:shadow-blue-500/20"
           >
             <span>Discuss Your Industry Workflow</span>
-            <ArrowRight className="w-4 h-4 text-black" />
+            <ArrowRight className="w-4 h-4 text-white" />
           </button>
         </div>
       </div>

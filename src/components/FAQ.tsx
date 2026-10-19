@@ -32,8 +32,8 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
         key={faq.id}
         className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
           isOpen
-            ? 'bg-white border-blue-500 shadow-md shadow-blue-500/5'
-            : 'bg-zinc-50 border-zinc-200 hover:border-zinc-300'
+            ? 'bg-zinc-900/90 border-blue-500/50 shadow-md shadow-blue-500/10'
+            : 'bg-zinc-950 border-white/10 hover:border-white/20'
         }`}
       >
         <button
@@ -42,14 +42,14 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
           className="w-full px-5 py-4.5 flex items-center justify-between text-left gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           aria-expanded={isOpen}
         >
-          <span className="text-sm sm:text-base font-bold text-black leading-snug">
+          <span className="text-sm sm:text-base font-bold text-white leading-snug">
             {faq.question}
           </span>
           <div
             className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-all duration-200 ${
               isOpen
                 ? 'bg-blue-600 text-white border-blue-600 rotate-180 shadow-sm'
-                : 'bg-zinc-100 border-zinc-200 text-zinc-500 hover:text-black'
+                : 'bg-zinc-900 border-white/15 text-zinc-400 hover:text-white'
             }`}
           >
             <ChevronDown className="w-4 h-4" />
@@ -57,7 +57,7 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
         </button>
 
         {isOpen && (
-          <div className="px-5 pb-5 pt-1 text-sm text-zinc-600 leading-relaxed border-t border-zinc-200 font-normal">
+          <div className="px-5 pb-5 pt-1 text-sm text-zinc-400 leading-relaxed border-t border-white/10 font-normal">
             {faq.answer}
           </div>
         )}
@@ -66,35 +66,35 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
   };
 
   return (
-    <section id="faqs" className="py-28 bg-white text-black relative border-t border-black/10">
-      <div className="absolute inset-0 bg-grid-light opacity-50 pointer-events-none" />
+    <section id="faqs" className="py-28 bg-black text-white relative border-t border-white/10">
+      <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/20 bg-blue-50 text-xs font-bold text-blue-700 uppercase tracking-wider">
-            <HelpCircle className="w-3.5 h-3.5 text-blue-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-xs font-bold text-blue-400 uppercase tracking-wider">
+            <HelpCircle className="w-3.5 h-3.5 text-blue-400" />
             <span>Got Questions?</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
             Frequently Asked Questions.
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-700 font-medium">
+          <p className="text-base sm:text-lg text-zinc-400 font-medium">
             Straightforward answers regarding our AI calling technology, integrations, and deployment capabilities.
           </p>
 
           {/* Search Filter with subtle blue accent */}
           <div className="max-w-md mx-auto pt-4">
             <div className="relative">
-              <Search className="w-4 h-4 text-blue-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-blue-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search questions (e.g., WhatsApp, recording, demo)..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-black placeholder-zinc-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-500/30 transition-colors font-sans"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 transition-colors font-sans"
               />
             </div>
           </div>
@@ -120,20 +120,20 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
         )}
 
         {/* Still have questions CTA */}
-        <div className="mt-14 p-6 rounded-2xl bg-zinc-50 border border-zinc-200 text-center sm:flex sm:items-center sm:justify-between gap-4 max-w-4xl mx-auto">
+        <div className="mt-14 p-6 rounded-2xl bg-zinc-950 border border-white/15 text-center sm:flex sm:items-center sm:justify-between gap-4 max-w-4xl mx-auto">
           <div className="text-left mb-4 sm:mb-0">
-            <h4 className="text-base font-bold text-black">Have a specific technical question?</h4>
-            <p className="text-xs text-zinc-600 mt-0.5">
+            <h4 className="text-base font-bold text-white">Have a specific technical question?</h4>
+            <p className="text-xs text-zinc-400 mt-0.5">
               Our engineering team is happy to review your telephony or CRM integration setup.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenDemo}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-black hover:bg-zinc-800 transition-colors border border-black shadow-md hover:shadow-blue-500/20"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-colors border border-white shadow-md hover:shadow-white/20"
           >
             <span>Ask During Demo</span>
-            <ArrowRight className="w-4 h-4 text-white" />
+            <ArrowRight className="w-4 h-4 text-black" />
           </button>
         </div>
       </div>
