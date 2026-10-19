@@ -22,19 +22,18 @@ export const Hero: React.FC = () => {
       id="hero"
       className="relative min-h-screen w-full bg-white text-black flex flex-col items-center justify-center px-4 sm:px-8 lg:px-12 text-center overflow-hidden"
     >
-      {/* Subtle monochrome dot grid - clearly visible */}
-      <div className="absolute inset-0 bg-grid-light opacity-100 pointer-events-none" />
-
       {/* Main 2-Column Container */}
       <div className="relative z-10 w-full max-w-7xl xl:max-w-[1450px] mx-auto my-auto py-20 sm:py-24 lg:py-28 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
         {/* Left Column: Headline on crisp white */}
         <div className="flex-1 text-left w-full max-w-3xl lg:max-w-4xl xl:max-w-5xl">
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] 2xl:text-[6.5rem] font-black text-black tracking-tight leading-[1.02]">
+          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] 2xl:text-[6.5rem] font-black text-black tracking-tight leading-[1.08]">
             Never Miss a Lead.
             <br />
-            <span className="inline-block bg-[#9c9dd9] text-black px-3 sm:px-5 py-0.5 sm:py-1 rounded-xl mt-2 sm:mt-3 shadow-sm">
-              Let AI Handle the Follow-Up.
-            </span>
+            Let{' '}
+            <span className="inline bg-[#9c9dd9] text-black px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-xl box-decoration-clone shadow-sm">
+              AI Handle
+            </span>{' '}
+            the Follow-Up.
           </h1>
         </div>
 
