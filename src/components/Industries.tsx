@@ -61,14 +61,10 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
+        <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
             Built for Businesses That Depend on Follow-Ups.
           </h2>
-
-          <p className="text-base sm:text-lg text-zinc-600 font-medium">
-            Tailored voice dialogues and WhatsApp workflows calibrated to the exact customer journey of your industry.
-          </p>
         </div>
 
         {/* 6 Industry Bars (Stacked Line by Line) */}
@@ -183,14 +179,7 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
           })}
         </div>
 
-        {/* Non-restriction disclaimer */}
-        <div className="mt-12 text-center max-w-2xl mx-auto p-4 rounded-xl bg-zinc-100 border border-zinc-200 text-xs text-zinc-600">
-          <p>
-            <strong className="text-black">Custom Lead Intake Integration:</strong> DevDoes is not restricted to these six industries. Any business that receives website inquiries, booking forms, or ads leads can configure a custom conversational voice and WhatsApp workflow.
-          </p>
-        </div>
-
-        <div className="mt-8 text-center">
+        <div className="mt-12 text-center">
           <button
             type="button"
             onClick={onOpenDemo}

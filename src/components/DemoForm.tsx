@@ -226,11 +226,6 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center space-y-4 mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/20 bg-blue-50 text-xs font-bold text-blue-700 uppercase tracking-wider">
-            <PhoneCall className="w-3.5 h-3.5 text-blue-600" />
-            <span>Consultation &amp; Architecture Walkthrough</span>
-          </div>
-
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
             See How AI Calling Can Work for Your Business.
           </h2>

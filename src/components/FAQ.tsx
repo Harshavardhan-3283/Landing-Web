@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/siteContent';
 
 export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
@@ -81,19 +81,10 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-xs font-bold text-blue-400 uppercase tracking-wider">
-            <HelpCircle className="w-3.5 h-3.5 text-blue-400" />
-            <span>Got Questions?</span>
-          </div>
-
+        <div className="text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
             Frequently Asked Questions.
           </h2>
-
-          <p className="text-base sm:text-lg text-zinc-400 font-medium">
-            Straightforward answers regarding our AI calling technology, integrations, and deployment capabilities.
-          </p>
         </div>
 
         {/* 10 FAQ Accordion Items (5 / 5 Side-by-Side) */}
