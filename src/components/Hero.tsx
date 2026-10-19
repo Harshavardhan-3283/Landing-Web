@@ -26,14 +26,22 @@ export const Hero: React.FC = () => {
       <div className="relative z-10 w-full max-w-7xl xl:max-w-[1450px] mx-auto my-auto py-20 sm:py-24 lg:py-28 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
         {/* Left Column: Headline on crisp white */}
         <div className="flex-1 text-left w-full max-w-3xl lg:max-w-4xl xl:max-w-5xl">
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] 2xl:text-[6.5rem] font-black text-black tracking-tight leading-[1.08]">
-            Never Miss a Lead.
+          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] 2xl:text-[6.5rem] font-black text-black tracking-tight leading-[1.12]">
+            Never Miss a{' '}
+            <span className="inline bg-[#86efac] text-black px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-xl box-decoration-clone shadow-sm">
+              Lead
+            </span>
+            .
             <br />
             Let{' '}
             <span className="inline bg-[#9c9dd9] text-black px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-xl box-decoration-clone shadow-sm">
               AI Handle
             </span>{' '}
-            the Follow-Up.
+            the{' '}
+            <span className="inline bg-[#f6ad55] text-black px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-xl box-decoration-clone shadow-sm">
+              Follow-Up
+            </span>
+            .
           </h1>
         </div>
 
