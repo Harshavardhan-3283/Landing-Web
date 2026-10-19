@@ -52,6 +52,53 @@ const industryStyles: Record<
   },
 };
 
+const NotchedTag: React.FC<{ label: string }> = ({ label }) => (
+  <div className="relative inline-flex items-center justify-center pt-2 pb-1 px-1 shrink-0">
+    <svg
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      preserveAspectRatio="none"
+      viewBox="0 0 130 46"
+      fill="none"
+    >
+      <path
+        d="M 0 6 C 10 6, 14 16, 18 26 C 22 36, 30 40, 42 40 L 88 40 C 100 40, 108 36, 112 26 C 116 16, 120 6, 130 6 L 130 44 L 0 44 Z"
+        fill="#000000"
+      />
+      <path
+        d="M 0 6 C 10 6, 14 16, 18 26 C 22 36, 30 40, 42 40 L 88 40 C 100 40, 108 36, 112 26 C 116 16, 120 6, 130 6"
+        stroke="rgba(255,255,255,0.22)"
+        strokeWidth="1.5"
+        className="group-hover:stroke-white/40 transition-colors"
+      />
+    </svg>
+    <span className="relative z-10 text-[10px] sm:text-[11px] font-mono font-medium text-zinc-300 group-hover:text-white px-2.5 sm:px-3 py-1 rounded-full bg-zinc-900 border border-white/15 shadow-sm whitespace-nowrap my-1 transition-colors">
+      {label}
+    </span>
+  </div>
+);
+
+const NotchedActionCircle: React.FC = () => (
+  <div className="relative inline-flex items-center justify-center pt-2 pb-1 px-1 shrink-0">
+    <svg className="w-13 h-11 pointer-events-none" viewBox="0 0 52 44" fill="none">
+      <path
+        d="M 0 6 C 8 6, 12 16, 15 26 C 18 36, 21 40, 26 40 C 31 40, 34 36, 37 26 C 40 16, 44 6, 52 6 L 52 44 L 0 44 Z"
+        fill="#000000"
+      />
+      <path
+        d="M 0 6 C 8 6, 12 16, 15 26 C 18 36, 21 40, 26 40 C 31 40, 34 36, 37 26 C 40 16, 44 6, 52 6"
+        stroke="rgba(255,255,255,0.22)"
+        strokeWidth="1.5"
+        className="group-hover:stroke-white/45 transition-colors"
+      />
+    </svg>
+    <div className="absolute inset-0 flex items-center justify-center">
+      <div className="w-7 h-7 rounded-full bg-zinc-900 border border-white/25 flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:border-white/50 group-hover:translate-x-0.5 transition-all">
+        <ArrowRight className="w-3.5 h-3.5" />
+      </div>
+    </div>
+  </div>
+);
+
 export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
   const [hoveredId, setHoveredId] = React.useState<string | null>(null);
 
@@ -101,45 +148,33 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                 }}
                 className={`group relative rounded-2xl border transition-all duration-300 ease-out cursor-pointer overflow-hidden ${
                   isHovered
-                    ? 'bg-zinc-900/90 border-white/30 scale-[1.015] sm:scale-[1.02] shadow-xl shadow-black/50 z-20 py-5 sm:py-5.5 px-5 sm:px-7'
+                    ? 'bg-zinc-900/90 border-white/30 scale-[1.015] sm:scale-[1.02] shadow-xl shadow-black/50 z-20 py-4.5 sm:py-5 px-5 sm:px-7'
                     : isAnyHovered
-                    ? 'bg-zinc-950/70 border-white/10 opacity-70 py-4 sm:py-4.5 px-5 sm:px-7 z-10'
-                    : 'bg-zinc-950 border-white/15 hover:border-white/30 py-4 sm:py-4.5 px-5 sm:px-7 z-10'
+                    ? 'bg-zinc-950/70 border-white/10 opacity-70 py-4 px-5 sm:px-7 z-10'
+                    : 'bg-zinc-950 border-white/15 hover:border-white/30 py-4 px-5 sm:px-7 z-10'
                 }`}
               >
                 <div className="flex items-start sm:items-center justify-between gap-4">
-                  {/* Left Block: Index Number + (Heading with Icon & Tags Beside It + Description Below) */}
-                  <div className="flex items-start gap-3.5 sm:gap-5 flex-1 min-w-0">
+                  {/* Left Block: Index Number + Icon + Heading + Description Below */}
+                  <div className="flex items-start gap-3.5 sm:gap-4.5 flex-1 min-w-0">
                     {/* Index Number */}
-                    <span className="font-mono text-xs sm:text-sm font-bold text-zinc-500 group-hover:text-white transition-colors w-6 shrink-0 pt-1 sm:pt-1.5">
+                    <span className="font-mono text-xs sm:text-sm font-bold text-zinc-500 group-hover:text-white transition-colors w-6 shrink-0 pt-1.5">
                       {String(index + 1).padStart(2, '0')}
                     </span>
 
-                    {/* Main Content: Heading & Tags on top, Description below */}
+                    {/* Main Content: Heading on top, Description below */}
                     <div className="flex-1 min-w-0">
-                      {/* Row 1: Icon + Heading + Tags BESIDE IT ON THE TAB */}
-                      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+                      {/* Row 1: Icon + Heading */}
+                      <div className="flex items-center gap-3">
                         <div
                           className={`w-9 h-9 rounded-xl ${style.iconBg} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105`}
                         >
                           <Icon className={`w-4.5 h-4.5 ${style.iconText}`} />
                         </div>
 
-                        <h3 className="text-base sm:text-xl font-bold text-white tracking-tight shrink-0">
+                        <h3 className="text-base sm:text-xl font-bold text-white tracking-tight truncate">
                           {ind.title}
                         </h3>
-
-                        {/* Tags ALWAYS VISIBLE ON THE TAB BESIDE THE HEADING */}
-                        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                          {ind.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="text-[10px] sm:text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/5 text-zinc-300 border border-white/10 whitespace-nowrap hover:border-white/20 transition-colors"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
                       </div>
 
                       {/* Row 2: Below Description (Expands smoothly on hover) */}
@@ -150,16 +185,34 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                             : 'max-h-0 opacity-0 mt-0 pointer-events-none'
                         }`}
                       >
-                        <p className="text-xs sm:text-sm text-zinc-400 group-hover:text-zinc-300 font-normal leading-relaxed max-w-3xl sm:pl-12.5 transition-colors">
+                        <p className="text-xs sm:text-sm text-zinc-400 group-hover:text-zinc-300 font-normal leading-relaxed max-w-2xl sm:pl-12 transition-colors">
                           {ind.workflowDescription}
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  {/* Far Right: Arrow Action Button */}
-                  <div className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:border-white/30 group-hover:translate-x-1 transition-all duration-200 shrink-0 self-center">
-                    <ArrowRight className="w-4 h-4" />
+                  {/* Right Block: Notched Tags + Notched Action Circle */}
+                  <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 self-center">
+                    {/* Large screens: all 3 tags */}
+                    <div className="hidden lg:flex items-center gap-1.5 sm:gap-2">
+                      {ind.tags.map((tag) => (
+                        <NotchedTag key={tag} label={tag} />
+                      ))}
+                    </div>
+                    {/* Tablet screens: 2 tags */}
+                    <div className="hidden sm:flex lg:hidden items-center gap-1.5">
+                      {ind.tags.slice(0, 2).map((tag) => (
+                        <NotchedTag key={tag} label={tag} />
+                      ))}
+                    </div>
+                    {/* Mobile screens: 1 tag */}
+                    <div className="flex sm:hidden items-center gap-1">
+                      <NotchedTag label={ind.tags[0]} />
+                    </div>
+
+                    {/* Notched Action Circle matching media_1792408989083_ee51ac30.png */}
+                    <NotchedActionCircle />
                   </div>
                 </div>
               </div>
