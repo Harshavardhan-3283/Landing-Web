@@ -79,7 +79,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
   return (
     <section
       id="problem-solution"
-      className="pt-8 sm:pt-10 lg:pt-14 pb-14 sm:pb-18 lg:pb-24 min-h-[90vh] flex flex-col justify-center bg-black text-white relative border-t border-white/10 select-none overflow-hidden"
+      className="pt-14 sm:pt-16 lg:pt-20 pb-8 sm:pb-10 lg:pb-12 bg-black text-white relative border-t border-white/10 select-none overflow-hidden"
     >
       {/* Subtle dark dot grid */}
       <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
@@ -123,7 +123,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
 
         {/* View Mode 1: Central AI Hub Diagram */}
         {viewMode === 'flow' ? (
-          <div className="mt-8 sm:mt-12">
+          <div className="mt-6 sm:mt-8">
             {/* Main Interactive Diagram Canvas */}
             <div className="relative">
               {/* Long connecting circuit lines SVG overlay with emerald dashed threads */}
