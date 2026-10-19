@@ -1,29 +1,19 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle, Search, ArrowRight } from 'lucide-react';
+import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/siteContent';
 
 export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [initialOpen, setInitialOpen] = useState<boolean>(true);
-  const [searchQuery, setSearchQuery] = useState('');
 
   const handleToggle = (id: string) => {
     setInitialOpen(false);
     setHoveredId((prev) => (prev === id ? null : id));
   };
 
-  const filteredFaqs = FAQ_ITEMS.filter((item) => {
-    if (!searchQuery.trim()) return true;
-    const q = searchQuery.toLowerCase();
-    return (
-      item.question.toLowerCase().includes(q) ||
-      item.answer.toLowerCase().includes(q)
-    );
-  });
-
-  const midPoint = Math.ceil(filteredFaqs.length / 2);
-  const leftFaqs = filteredFaqs.slice(0, midPoint);
-  const rightFaqs = filteredFaqs.slice(midPoint);
+  const midPoint = Math.ceil(FAQ_ITEMS.length / 2);
+  const leftFaqs = FAQ_ITEMS.slice(0, midPoint);
+  const rightFaqs = FAQ_ITEMS.slice(midPoint);
 
   const renderFaqCard = (faq: (typeof FAQ_ITEMS)[0]) => {
     // Only first card is open initially on page load/refresh; closes on hover or when mouse leaves
@@ -104,40 +94,20 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
           <p className="text-base sm:text-lg text-zinc-400 font-medium">
             Straightforward answers regarding our AI calling technology, integrations, and deployment capabilities.
           </p>
-
-          {/* Search Filter */}
-          <div className="max-w-md mx-auto pt-4">
-            <div className="relative">
-              <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search questions (e.g., WhatsApp, recording, demo)..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-zinc-300 text-sm text-black placeholder-zinc-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-500/30 transition-colors font-sans shadow-sm"
-              />
-            </div>
-          </div>
         </div>
 
         {/* 10 FAQ Accordion Items (5 / 5 Side-by-Side) */}
-        {filteredFaqs.length > 0 ? (
-          <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-            {/* Left Column (First 5 FAQs) */}
-            <div className="space-y-4">
-              {leftFaqs.map(renderFaqCard)}
-            </div>
+        <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+          {/* Left Column (First 5 FAQs) */}
+          <div className="space-y-4">
+            {leftFaqs.map(renderFaqCard)}
+          </div>
 
-            {/* Right Column (Next 5 FAQs) */}
-            <div className="space-y-4">
-              {rightFaqs.map(renderFaqCard)}
-            </div>
+          {/* Right Column (Next 5 FAQs) */}
+          <div className="space-y-4">
+            {rightFaqs.map(renderFaqCard)}
           </div>
-        ) : (
-          <div className="text-center py-10 text-zinc-500 text-sm mt-8">
-            No matching questions found for "{searchQuery}".
-          </div>
-        )}
+        </div>
 
         {/* Still have questions CTA */}
         <div className="mt-14 p-6 rounded-2xl bg-white border border-zinc-200 text-center sm:flex sm:items-center sm:justify-between gap-4 max-w-4xl mx-auto shadow-xl">
