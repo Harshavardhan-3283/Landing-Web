@@ -133,7 +133,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                 preserveAspectRatio="none"
               >
                 <path
-                  d="M 310 140 C 390 140, 430 300, 480 300"
+                  d="M 310 115 C 390 115, 430 300, 480 300"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="2.5"
@@ -141,7 +141,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   className="opacity-60"
                 />
                 <path
-                  d="M 310 460 C 390 460, 430 300, 480 300"
+                  d="M 310 485 C 390 485, 430 300, 480 300"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="2.5"
@@ -149,7 +149,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   className="opacity-60"
                 />
                 <path
-                  d="M 520 300 C 570 300, 610 140, 690 140"
+                  d="M 520 300 C 570 300, 610 115, 690 115"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="2.5"
@@ -157,7 +157,7 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   className="opacity-60"
                 />
                 <path
-                  d="M 520 300 C 570 300, 610 460, 690 460"
+                  d="M 520 300 C 570 300, 610 485, 690 485"
                   fill="none"
                   stroke="#10b981"
                   strokeWidth="2.5"
@@ -167,8 +167,8 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
               </svg>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center relative z-10 py-6">
-                {/* Left Column: Pushed to far left, sleek cards */}
-                <div className="lg:col-span-4 flex flex-col items-start space-y-8 w-full max-w-lg lg:max-w-[430px] xl:max-w-[470px]">
+                {/* Left Column: Pushed to far left with increased vertical gap */}
+                <div className="lg:col-span-4 flex flex-col items-start space-y-16 sm:space-y-20 lg:space-y-24 xl:space-y-28 w-full max-w-lg lg:max-w-[430px] xl:max-w-[470px]">
                   {/* Card 1: Instant AI Voice Call */}
                   <div className="p-5 sm:p-6 rounded-2xl border border-white/15 hover:border-blue-400 transition-all text-left bg-zinc-950/90 shadow-xl w-full">
                     <div className="flex items-center justify-between mb-3">
@@ -270,8 +270,8 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
                   </div>
                 </div>
 
-                {/* Right Column: Pushed to far right, sleek cards */}
-                <div className="lg:col-span-4 flex flex-col items-end space-y-8 w-full max-w-lg lg:max-w-[430px] xl:max-w-[470px] lg:ml-auto">
+                {/* Right Column: Pushed to far right with increased vertical gap */}
+                <div className="lg:col-span-4 flex flex-col items-end space-y-16 sm:space-y-20 lg:space-y-24 xl:space-y-28 w-full max-w-lg lg:max-w-[430px] xl:max-w-[470px] lg:ml-auto">
                   {/* Card 3: Appointment Scheduling */}
                   <div className="p-5 sm:p-6 rounded-2xl border border-white/15 hover:border-indigo-400 transition-all text-left bg-zinc-950/90 shadow-xl w-full">
                     <div className="flex items-center justify-between mb-3">
