@@ -3,11 +3,13 @@ import { ChevronDown, HelpCircle, Search, ArrowRight } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/siteContent';
 
 export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
-  const [activeId, setActiveId] = useState<string>('faq-1');
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [initialOpen, setInitialOpen] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const toggleAccordion = (id: string) => {
-    setActiveId((prev) => (prev === id ? '' : id));
+  const handleToggle = (id: string) => {
+    setInitialOpen(false);
+    setHoveredId((prev) => (prev === id ? null : id));
   };
 
   const filteredFaqs = FAQ_ITEMS.filter((item) => {
@@ -24,12 +26,18 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
   const rightFaqs = filteredFaqs.slice(midPoint);
 
   const renderFaqCard = (faq: (typeof FAQ_ITEMS)[0]) => {
-    const isOpen = activeId === faq.id;
+    // Only first card is open initially on page load/refresh; closes on hover or when mouse leaves
+    const isOpen = hoveredId === faq.id || (initialOpen && faq.id === 'faq-1' && hoveredId === null);
 
     return (
       <div
         key={faq.id}
-        onMouseEnter={() => setActiveId(faq.id)}
+        onMouseEnter={() => {
+          setInitialOpen(false);
+          setHoveredId(faq.id);
+        }}
+        onMouseLeave={() => setHoveredId(null)}
+        onClick={() => handleToggle(faq.id)}
         className={`group rounded-2xl border transition-all duration-300 ease-out overflow-hidden cursor-pointer ${
           isOpen
             ? 'bg-white border-blue-600 scale-[1.015] sm:scale-[1.02] shadow-2xl shadow-blue-500/20 z-10'
@@ -38,7 +46,10 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
       >
         <button
           type="button"
-          onClick={() => toggleAccordion(faq.id)}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleToggle(faq.id);
+          }}
           className="w-full px-5 py-4.5 flex items-center justify-between text-left gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer"
           aria-expanded={isOpen}
         >
