@@ -32,7 +32,7 @@ export const Hero: React.FC = () => {
           <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] 2xl:text-[6.5rem] font-black text-black tracking-tight leading-[1.02]">
             Never Miss a Lead.
             <br />
-            <span className="text-zinc-600">
+            <span className="text-black">
               Let AI Handle the Follow-Up.
             </span>
           </h1>
@@ -71,7 +71,7 @@ export const Hero: React.FC = () => {
                   </h4>
                 </div>
 
-                <ul className="text-sm sm:text-base text-zinc-700 space-y-2.5 pt-1 font-medium">
+                <ul className="text-sm sm:text-base text-black space-y-2.5 pt-1 font-medium">
                   <li className="flex items-center gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>Custom AI voice prompts &amp; dialogues</span>
@@ -107,13 +107,13 @@ export const Hero: React.FC = () => {
       <button
         type="button"
         onClick={scrollToNext}
-        className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-400 hover:text-black transition-colors cursor-pointer group z-10"
+        className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-black transition-colors cursor-pointer group z-10"
         aria-label="Scroll to next section"
       >
-        <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400 group-hover:text-black">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-black">
           Scroll
         </span>
-        <ArrowDown className="w-4 h-4 animate-bounce text-zinc-400 group-hover:text-black" />
+        <ArrowDown className="w-4 h-4 animate-bounce text-black" />
       </button>
     </section>
   );
