@@ -73,9 +73,9 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
           </p>
         </div>
 
-        {/* End-to-End Left-to-Right Bands (Full Page Width) */}
+        {/* Full End-to-End Labels with Thin Black Line Gap */}
         <div
-          className="mt-12 sm:mt-14 w-full space-y-4 px-0"
+          className="mt-12 sm:mt-14 w-full border-t border-black border-b border-black divide-y divide-black px-0"
           onMouseLeave={() => setHoveredId(null)}
         >
           {INDUSTRIES.map((ind, index) => {
@@ -101,37 +101,13 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     onOpenDemo();
                   }
                 }}
-                className={`group relative w-full min-h-[100px] sm:min-h-[105px] transition-all duration-300 ease-out cursor-pointer overflow-hidden ${
-                  isHovered
-                    ? 'scale-[1.003] shadow-2xl z-20'
-                    : isAnyHovered
-                    ? 'opacity-85 z-10'
-                    : 'z-10'
+                className={`group relative w-full bg-zinc-950 hover:bg-zinc-900 transition-colors duration-200 cursor-pointer overflow-hidden px-4 sm:px-8 lg:px-12 xl:px-16 py-5 sm:py-6 ${
+                  isHovered ? 'z-20' : isAnyHovered ? 'opacity-90 z-10' : 'z-10'
                 }`}
               >
-                {/* SVG Scooped Cutout Silhouette across full page width end-to-end with black border */}
-                <svg
-                  className="hidden sm:block absolute inset-0 w-full h-full pointer-events-none transition-all duration-300"
-                  preserveAspectRatio="none"
-                  viewBox="0 0 1000 100"
-                  fill="none"
-                >
-                  <path
-                    d="M 0 6 H 460 C 476 6, 486 20, 496 34 C 506 46, 518 52, 534 52 H 915 C 928 52, 936 46, 944 34 C 952 20, 960 6, 974 6 H 1000 V 96 C 1000 98, 998 100, 996 100 H 4 C 2 100, 0 98, 0 96 Z"
-                    fill={isHovered ? '#18181b' : '#09090b'}
-                    stroke="#000000"
-                    strokeWidth="2"
-                    className="transition-colors duration-300"
-                  />
-                </svg>
-
-                {/* Mobile Fallback Container (< sm) */}
-                <div className="sm:hidden absolute inset-0 bg-zinc-950 border-y-2 border-black" />
-
-                {/* Content Layer Spanning Left to Right */}
-                <div className="relative z-10 w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  {/* Left Block (High Tab): Index + Icon + Heading + Matter */}
-                  <div className="flex-1 min-w-0 sm:max-w-[48%] xl:max-w-[46%] pr-2">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-8 w-full">
+                  {/* Left Block: Index Number + Icon + Heading + Matter */}
+                  <div className="flex-1 min-w-0 pr-2">
                     {/* Row 1: Index Number + Icon + Heading */}
                     <div className="flex items-center gap-3">
                       <span className="font-mono text-xs sm:text-sm font-bold text-zinc-500 group-hover:text-white transition-colors w-6 shrink-0">
@@ -150,32 +126,21 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     </div>
 
                     {/* Row 2: Matter (Workflow Description) */}
-                    <div className="mt-2 sm:pl-9">
-                      <p className="text-xs sm:text-[13px] text-zinc-300 group-hover:text-zinc-100 font-normal leading-relaxed line-clamp-2 transition-colors">
+                    <div className="mt-2 pl-9 sm:pl-9">
+                      <p className="text-xs sm:text-[13px] xl:text-sm text-zinc-300 group-hover:text-zinc-100 font-normal leading-relaxed max-w-3xl transition-colors">
                         {ind.workflowDescription}
                       </p>
                     </div>
                   </div>
 
-                  {/* Right Block (Lower Shelf): Tags + Action Circle */}
-                  <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 sm:pt-4 lg:pt-5">
-                    {/* Tags nestled on the shelf */}
-                    <div className="hidden lg:flex items-center gap-2">
+                  {/* Right Block: Tags + Arrow Circle */}
+                  <div className="flex items-center justify-between lg:justify-end gap-3 shrink-0 pt-2 lg:pt-0">
+                    {/* Desktop & Tablet: Tags */}
+                    <div className="hidden sm:flex items-center gap-2">
                       {ind.tags.map((tag) => (
                         <span
                           key={tag}
                           className="text-[11px] font-mono font-medium px-3.5 py-1.5 rounded-xl bg-zinc-900 text-zinc-200 border border-white/15 shadow-sm whitespace-nowrap group-hover:border-white/35 group-hover:text-white transition-all"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    {/* Tablet: 2 Tags */}
-                    <div className="hidden sm:flex lg:hidden items-center gap-1.5">
-                      {ind.tags.slice(0, 2).map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[10px] font-mono font-medium px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-200 border border-white/15 shadow-sm whitespace-nowrap"
                         >
                           {tag}
                         </span>
