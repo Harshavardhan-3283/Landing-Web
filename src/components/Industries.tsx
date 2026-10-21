@@ -248,11 +248,11 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenDemo, onOpenPrivac
           </p>
         </div>
 
-        {/* 2-Column Grid: Industries on Left, Form Card on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-start">
+        {/* 2-Column Grid: Industries on Left (7 cols), Form Card on Right (5 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: 6 Horizontal Industry Rows */}
           <div
-            className="lg:col-span-7 xl:col-span-8 w-full border-t border-black border-b border-black divide-y divide-black"
+            className="lg:col-span-7 xl:col-span-7 w-full border-t border-black border-b border-black divide-y divide-black"
             onMouseLeave={() => setHoveredId(null)}
           >
             {INDUSTRIES.map((ind, index) => {
@@ -340,7 +340,7 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenDemo, onOpenPrivac
           </div>
 
           {/* Right Column: The Form Card (Sticky beside industries) */}
-          <div id="demo-form" className="lg:col-span-5 xl:col-span-4 w-full lg:sticky lg:top-24 scroll-mt-24">
+          <div id="demo-form" className="lg:col-span-5 xl:col-span-5 w-full lg:sticky lg:top-24 scroll-mt-24">
             <div className="relative rounded-3xl bg-zinc-950 border border-white/20 p-6 sm:p-7 shadow-2xl shadow-black/40 text-left text-white overflow-hidden">
               <div className="relative z-10 space-y-4">
                 {/* Header: ₹4/min & Up to Full Setup at Once Badge */}
