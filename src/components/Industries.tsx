@@ -248,11 +248,11 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenDemo, onOpenPrivac
           </p>
         </div>
 
-        {/* 2-Column Grid: Industries on Left (7 cols), Form Card on Right (5 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        {/* 2-Column Grid: Industries on Left, Form Card on Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-start">
           {/* Left Column: 6 Horizontal Industry Rows */}
           <div
-            className="lg:col-span-7 xl:col-span-7 w-full border-t border-black border-b border-black divide-y divide-black"
+            className="lg:col-span-7 xl:col-span-8 w-full border-t border-black border-b border-black divide-y divide-black"
             onMouseLeave={() => setHoveredId(null)}
           >
             {INDUSTRIES.map((ind, index) => {
@@ -284,10 +284,10 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenDemo, onOpenPrivac
                   }`}
                 >
                   <div className="flex flex-col gap-2 w-full">
-                    {/* Top Row: Index + Icon + Heading + Tags (straight to heading) + Action Arrow */}
-                    <div className="flex items-center justify-between gap-3 w-full">
-                      {/* Left Block: Index Number + Icon + Heading + Tags */}
-                      <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 flex-wrap">
+                    {/* Top Row: Index + Icon + Heading + Tags directly beside heading + Action Arrow */}
+                    <div className="flex items-center justify-between gap-2 sm:gap-4 w-full">
+                      {/* Left Block: Index Number + Icon + Heading + Tags (strictly on one row) */}
+                      <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 flex-nowrap overflow-hidden">
                         {/* Index Number */}
                         <span className="font-mono text-xs sm:text-sm font-bold text-zinc-400 group-hover:text-black transition-colors w-5 shrink-0">
                           {String(index + 1).padStart(2, '0')}
@@ -295,22 +295,22 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenDemo, onOpenPrivac
 
                         {/* Icon */}
                         <div
-                          className={`w-7 h-7 rounded-lg ${style.iconBg} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 shadow-xs`}
+                          className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg ${style.iconBg} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 shadow-xs`}
                         >
-                          <Icon className={`w-3.5 h-3.5 ${style.iconText}`} />
+                          <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${style.iconText}`} />
                         </div>
 
                         {/* Heading */}
-                        <h3 className="text-sm sm:text-base font-bold text-black tracking-tight whitespace-nowrap">
+                        <h3 className="text-sm sm:text-base font-bold text-black tracking-tight whitespace-nowrap shrink-0">
                           {ind.title}
                         </h3>
 
-                        {/* Tags straight to the heading */}
-                        <div className="hidden sm:flex items-center gap-1.5 flex-wrap ml-1">
+                        {/* Tags directly beside the heading */}
+                        <div className="flex items-center gap-1.5 flex-nowrap shrink min-w-0 overflow-x-auto scrollbar-none ml-1">
                           {ind.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200 shadow-xs whitespace-nowrap group-hover:border-zinc-300 group-hover:text-black group-hover:bg-zinc-200/70 transition-all"
+                              className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200 shadow-xs whitespace-nowrap group-hover:border-zinc-300 group-hover:text-black group-hover:bg-zinc-200/70 transition-all shrink-0"
                             >
                               {tag}
                             </span>
@@ -327,18 +327,6 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenDemo, onOpenPrivac
                       </div>
                     </div>
 
-                    {/* Mobile Tags (visible on small mobile screens below heading) */}
-                    <div className="flex sm:hidden items-center gap-1.5 flex-wrap pl-7">
-                      {ind.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[9.5px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200 shadow-xs whitespace-nowrap"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
                     {/* Bottom Row: Description spanning full width from left to right */}
                     <div className="pl-7 sm:pl-8 pr-1 sm:pr-2 w-full">
                       <p className="text-xs sm:text-[13px] text-zinc-600 group-hover:text-zinc-900 font-normal leading-relaxed transition-colors w-full">
@@ -352,7 +340,7 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenDemo, onOpenPrivac
           </div>
 
           {/* Right Column: The Form Card (Sticky beside industries) */}
-          <div id="demo-form" className="lg:col-span-5 xl:col-span-5 w-full lg:sticky lg:top-24 scroll-mt-24">
+          <div id="demo-form" className="lg:col-span-5 xl:col-span-4 w-full lg:sticky lg:top-24 scroll-mt-24">
             <div className="relative rounded-3xl bg-zinc-950 border border-white/20 p-6 sm:p-7 shadow-2xl shadow-black/40 text-left text-white overflow-hidden">
               <div className="relative z-10 space-y-4">
                 {/* Header: ₹4/min & Up to Full Setup at Once Badge */}
