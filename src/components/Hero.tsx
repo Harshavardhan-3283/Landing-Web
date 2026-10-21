@@ -2,7 +2,6 @@ import React from 'react';
 import {
   ArrowDown,
   ArrowRight,
-  CheckCircle2,
 } from 'lucide-react';
 
 interface HeroProps {
@@ -33,29 +32,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
       }
     }
   };
-
-  const services = [
-    {
-      title: 'AI Voice Calling',
-      desc: 'automated inbound and outbound customer conversations.',
-    },
-    {
-      title: 'Lead Qualification',
-      desc: 'capture customer requirements and qualify enquiries.',
-    },
-    {
-      title: 'Appointment Scheduling',
-      desc: 'coordinate bookings and follow-ups.',
-    },
-    {
-      title: 'Call Analytics',
-      desc: 'access call history, outcomes, and performance reports.',
-    },
-    {
-      title: 'Business Integrations',
-      desc: 'connect website enquiry forms and supported APIs.',
-    },
-  ];
 
   return (
     <section
@@ -103,51 +79,29 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
         {/* Right Column: Premium Services & Pricing Card */}
         <div id="hero-card" className="w-full max-w-md lg:max-w-[420px] xl:max-w-[450px] shrink-0">
           <div className="relative rounded-2xl bg-zinc-950 border border-white/20 p-4 sm:p-5 shadow-2xl shadow-black/50 overflow-hidden text-left text-white">
-            <div className="relative z-10 space-y-2.5">
+            <div className="relative z-10 space-y-3.5">
               {/* Pricing Presentation & Headline */}
               <div>
-                <span className="text-[11px] sm:text-xs font-semibold text-zinc-400 tracking-wide block mb-1">
+                <span className="text-base sm:text-lg font-semibold text-zinc-300 tracking-tight block mb-1">
                   Starting from
                 </span>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-none">
-                    ₹3<span className="text-emerald-400 text-lg sm:text-xl font-bold">/min</span>
+                  <span className="text-4xl sm:text-5xl font-black text-white tracking-tight leading-none">
+                    ₹3<span className="text-emerald-400 text-xl sm:text-2xl font-bold">/min</span>
                   </span>
-                  <h3 className="text-sm sm:text-[15px] font-bold text-white tracking-tight leading-tight">
+                  <h3 className="text-sm sm:text-base font-bold text-white tracking-tight leading-tight">
                     AI Calling Starting at ₹3/Minute
                   </h3>
                 </div>
 
                 {/* Supporting Description */}
-                <p className="mt-1.5 text-[11px] sm:text-xs text-zinc-300 leading-snug font-normal">
+                <p className="mt-2 text-xs sm:text-[13px] text-zinc-300 leading-relaxed font-normal">
                   Automate calls, qualify leads, and schedule appointments with AI voice automation for growing businesses.
                 </p>
               </div>
 
-              {/* Divider */}
-              <div className="border-t border-white/10" />
-
-              {/* Services Included */}
-              <div className="space-y-1.5">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">
-                  Services Included
-                </div>
-
-                <ul className="space-y-1 text-xs text-zinc-300">
-                  {services.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                      <span className="text-[11px] sm:text-[11.5px] leading-snug">
-                        <strong className="text-white font-semibold">{item.title}</strong>{' '}
-                        <span className="text-zinc-400">— {item.desc}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
               {/* Short Disclaimer */}
-              <div className="pt-1.5 border-t border-white/10 text-[9.5px] sm:text-[10px] text-zinc-400 leading-snug">
+              <div className="pt-2 border-t border-white/10 text-[9.5px] sm:text-[10px] text-zinc-400 leading-snug">
                 <p>
                   * <strong className="text-zinc-300">Disclaimer:</strong> Final pricing depends on call volume, AI configuration, integrations, and applicable usage charges.
                 </p>
@@ -158,7 +112,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
                 <button
                   type="button"
                   onClick={handleQuoteClick}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-black bg-white hover:bg-zinc-200 transition-all shadow-md active:scale-[0.99] cursor-pointer group"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-black bg-white hover:bg-zinc-200 transition-all shadow-md active:scale-[0.99] cursor-pointer group"
                 >
                   <span>Get Your Custom Quote</span>
                   <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-black group-hover:translate-x-1 transition-transform" />
