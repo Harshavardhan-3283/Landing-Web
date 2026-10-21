@@ -206,15 +206,18 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
 
         {/* Two-Column Layout: Left = Turn-Key Setup Highlight Card, Right = Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left Column: ₹4/min Setup Card (from attached design) */}
+          {/* Left Column: ₹3/min Setup Card */}
           <div className="lg:col-span-5 w-full">
             <div className="rounded-2xl bg-zinc-950 border border-white/20 p-7 sm:p-8 xl:p-9 shadow-2xl shadow-black/40 text-left relative overflow-hidden">
               <div className="space-y-6">
-                {/* Rate Highlight: ₹4/min */}
+                {/* Rate Highlight: ₹3/min */}
                 <div className="pb-1">
                   <div className="flex items-baseline gap-2">
                     <span className="text-5xl sm:text-6xl font-black text-white tracking-tight">
-                      ₹4<span className="text-emerald-400 text-2xl sm:text-3xl font-bold">/min</span>
+                      ₹3<span className="text-emerald-400 text-2xl sm:text-3xl font-bold">/min</span>
+                    </span>
+                    <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-md">
+                      Starting at ₹3/min
                     </span>
                   </div>
                 </div>
