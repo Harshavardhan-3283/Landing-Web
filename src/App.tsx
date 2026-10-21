@@ -4,7 +4,6 @@ import { Hero } from './components/Hero';
 import { ProblemSolution } from './components/ProblemSolution';
 import { Industries } from './components/Industries';
 import { FAQ } from './components/FAQ';
-import { DemoForm } from './components/DemoForm';
 import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModals';
 import { TeamSubmissionsModal } from './components/TeamSubmissionsModal';
@@ -13,11 +12,15 @@ export const App: React.FC = () => {
   const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | null>(null);
   const [teamPortalOpen, setTeamPortalOpen] = useState<boolean>(false);
 
-  // Smooth scroll helper
+  // Smooth scroll helper to Hero card form
   const scrollToDemo = () => {
-    const el = document.querySelector('#demo-form');
+    const el = document.querySelector('#hero-card') || document.querySelector('#hero');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
+      const input = document.getElementById('heroFullName');
+      if (input) {
+        setTimeout(() => input.focus(), 400);
+      }
     }
   };
 
@@ -40,8 +43,8 @@ export const App: React.FC = () => {
 
       {/* Main Sections (Alternating Pure White & Black) */}
       <main className="flex-1">
-        {/* Page 1: Hero (White) */}
-        <Hero />
+        {/* Page 1: Hero with Integrated Form (White) */}
+        <Hero onOpenPrivacy={() => setLegalModalType('privacy')} />
 
         {/* Page 2: The Problem & The Solution (Black) */}
         <ProblemSolution onOpenDemo={scrollToDemo} />
@@ -51,9 +54,6 @@ export const App: React.FC = () => {
 
         {/* Page 4: FAQs (Black) */}
         <FAQ onOpenDemo={scrollToDemo} />
-
-        {/* Page 5: Main Enquiry and Demo Request Form (White) */}
-        <DemoForm onOpenPrivacy={() => setLegalModalType('privacy')} />
       </main>
 
       {/* Page 10: Footer (Black) */}
