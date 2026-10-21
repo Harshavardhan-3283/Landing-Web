@@ -10,21 +10,33 @@ import {
   Mail,
   Loader2,
   AlertCircle,
+  PhoneIncoming,
+  PhoneOutgoing,
+  Check,
 } from 'lucide-react';
-import type { EnquiryFormData, FormErrors } from '../types';
+import type { FormErrors } from '../types';
 
 interface HeroProps {
   onOpenPrivacy?: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
-  const [formData, setFormData] = useState<EnquiryFormData>({
+  const [formData, setFormData] = useState<{
+    fullName: string;
+    businessName: string;
+    mobileNumber: string;
+    businessEmail: string;
+    callingRequirements: string[];
+    description: string;
+    consent: boolean;
+    _hp_company: string;
+  }>({
     fullName: '',
     businessName: '',
     mobileNumber: '',
     businessEmail: '',
-    callingRequirements: '',
-    monthlyLeadVolume: '',
+    callingRequirements: ['Inbound AI Calling'],
+    description: '',
     consent: false,
     _hp_company: '',
   });
@@ -40,6 +52,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
     if (nextSection) {
       nextSection.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const toggleCallingOption = (option: string) => {
+    setFormData((prev) => {
+      const exists = prev.callingRequirements.includes(option);
+      const updated = exists
+        ? prev.callingRequirements.filter((item) => item !== option)
+        : [...prev.callingRequirements, option];
+      return { ...prev, callingRequirements: updated };
+    });
+
+    if (errors.callingRequirements) {
+      setErrors((prev) => ({ ...prev, callingRequirements: undefined }));
+    }
+    setApiErrorMessage(null);
   };
 
   const validateForm = (): boolean => {
@@ -63,12 +90,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
       errs.businessEmail = 'Valid business email required.';
     }
 
-    if (!formData.callingRequirements || formData.callingRequirements.trim().length < 2) {
-      errs.callingRequirements = 'Calling requirements description is required.';
+    if (formData.callingRequirements.length === 0) {
+      errs.callingRequirements = 'Please select at least one calling requirement.';
     }
 
-    if (!formData.monthlyLeadVolume || formData.monthlyLeadVolume.trim().length < 2) {
-      errs.monthlyLeadVolume = 'Lead volume & workflow description is required.';
+    if (!formData.description || formData.description.trim().length < 2) {
+      errs.description = 'Please describe what you are interested in.';
     }
 
     if (!formData.consent) {
@@ -108,7 +135,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
     setIsSubmitting(true);
 
     try {
-      const combinedDesc = `${formData.callingRequirements} | Lead Volume & Workflow: ${formData.monthlyLeadVolume}`;
+      const callingText = formData.callingRequirements.join(', ');
       const response = await fetch('/api/enquiries', {
         method: 'POST',
         headers: {
@@ -119,11 +146,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
           businessName: formData.businessName,
           mobileNumber: formData.mobileNumber,
           workEmail: formData.businessEmail,
-          callingRequirements: formData.callingRequirements,
-          monthlyLeadVolume: formData.monthlyLeadVolume,
-          description: combinedDesc,
-          additionalRequirements: combinedDesc,
-          interestedServices: [formData.callingRequirements || 'AI Calling Automation'],
+          callingRequirements: callingText,
+          description: formData.description,
+          additionalRequirements: formData.description,
+          interestedServices: formData.callingRequirements.length > 0 ? formData.callingRequirements : ['AI Calling Automation'],
           industry: 'Lead-Driven Business',
           preferredContact: 'WhatsApp',
           consent: formData.consent,
@@ -159,8 +185,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
       businessName: '',
       mobileNumber: '',
       businessEmail: '',
-      callingRequirements: '',
-      monthlyLeadVolume: '',
+      callingRequirements: ['Inbound AI Calling'],
+      description: '',
       consent: false,
       _hp_company: '',
     });
@@ -424,53 +450,123 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
                     </div>
                   </div>
 
-                  {/* Row 3: Two Types of Requirements Description Boxes */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                      <label htmlFor="heroCallingRequirements" className="block text-[13px] font-medium text-zinc-200 mb-1">
-                        Calling Requirements <span className="text-emerald-400">*</span>
-                      </label>
-                      <textarea
-                        id="heroCallingRequirements"
-                        name="callingRequirements"
-                        rows={2}
-                        value={formData.callingRequirements}
-                        onChange={handleInputChange}
-                        placeholder="e.g. Inbound receptionist, outbound lead vetting, WhatsApp brochures..."
-                        className={`w-full px-3 py-2 rounded-xl bg-zinc-900 border text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors resize-none leading-relaxed ${
-                          errors.callingRequirements
-                            ? 'border-rose-500 bg-rose-950/20 text-rose-200'
-                            : 'border-white/15 focus:border-white focus:ring-1 focus:ring-white/30'
+                  {/* Row 3: Calling Requirements (Previous Options) */}
+                  <div>
+                    <label className="block text-[13px] font-medium text-zinc-200 mb-1.5">
+                      Calling Requirements <span className="text-emerald-400">*</span>
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {/* Option 1: Inbound AI Calling */}
+                      <button
+                        type="button"
+                        onClick={() => toggleCallingOption('Inbound AI Calling')}
+                        className={`py-2 px-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
+                          formData.callingRequirements.includes('Inbound AI Calling')
+                            ? 'bg-emerald-500/15 text-white border-emerald-400 shadow-sm'
+                            : 'bg-zinc-900/90 text-zinc-300 border-white/15 hover:border-white/30 hover:bg-zinc-800'
                         }`}
-                        required
-                      />
-                      {errors.callingRequirements && (
-                        <p className="text-[10px] text-rose-400 font-medium mt-0.5">{errors.callingRequirements}</p>
-                      )}
-                    </div>
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <PhoneIncoming className={`w-3.5 h-3.5 shrink-0 ${formData.callingRequirements.includes('Inbound AI Calling') ? 'text-emerald-400' : 'text-zinc-400'}`} />
+                          <span className="truncate">Inbound Calling</span>
+                        </div>
+                        <div
+                          className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ml-1.5 ${
+                            formData.callingRequirements.includes('Inbound AI Calling')
+                              ? 'bg-emerald-500 text-black border-emerald-400'
+                              : 'border-zinc-600 bg-zinc-800'
+                          }`}
+                        >
+                          {formData.callingRequirements.includes('Inbound AI Calling') && (
+                            <Check className="w-2.5 h-2.5 text-black stroke-[3]" />
+                          )}
+                        </div>
+                      </button>
 
-                    <div>
-                      <label htmlFor="heroLeadVolume" className="block text-[13px] font-medium text-zinc-200 mb-1">
-                        Lead Volume &amp; Workflow <span className="text-emerald-400">*</span>
-                      </label>
-                      <textarea
-                        id="heroLeadVolume"
-                        name="monthlyLeadVolume"
-                        rows={2}
-                        value={formData.monthlyLeadVolume}
-                        onChange={handleInputChange}
-                        placeholder="e.g. 100–500 leads/month, current CRM or telephony tools used..."
-                        className={`w-full px-3 py-2 rounded-xl bg-zinc-900 border text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors resize-none leading-relaxed ${
-                          errors.monthlyLeadVolume
-                            ? 'border-rose-500 bg-rose-950/20 text-rose-200'
-                            : 'border-white/15 focus:border-white focus:ring-1 focus:ring-white/30'
+                      {/* Option 2: Outbound AI Calling */}
+                      <button
+                        type="button"
+                        onClick={() => toggleCallingOption('Outbound AI Calling')}
+                        className={`py-2 px-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
+                          formData.callingRequirements.includes('Outbound AI Calling')
+                            ? 'bg-emerald-500/15 text-white border-emerald-400 shadow-sm'
+                            : 'bg-zinc-900/90 text-zinc-300 border-white/15 hover:border-white/30 hover:bg-zinc-800'
                         }`}
-                        required
-                      />
-                      {errors.monthlyLeadVolume && (
-                        <p className="text-[10px] text-rose-400 font-medium mt-0.5">{errors.monthlyLeadVolume}</p>
-                      )}
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <PhoneOutgoing className={`w-3.5 h-3.5 shrink-0 ${formData.callingRequirements.includes('Outbound AI Calling') ? 'text-emerald-400' : 'text-zinc-400'}`} />
+                          <span className="truncate">Outbound Calling</span>
+                        </div>
+                        <div
+                          className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ml-1.5 ${
+                            formData.callingRequirements.includes('Outbound AI Calling')
+                              ? 'bg-emerald-500 text-black border-emerald-400'
+                              : 'border-zinc-600 bg-zinc-800'
+                          }`}
+                        >
+                          {formData.callingRequirements.includes('Outbound AI Calling') && (
+                            <Check className="w-2.5 h-2.5 text-black stroke-[3]" />
+                          )}
+                        </div>
+                      </button>
+
+                      {/* Option 3: Complete AI Calling CRM (Full Width) */}
+                      <button
+                        type="button"
+                        onClick={() => toggleCallingOption('Complete AI Calling CRM')}
+                        className={`col-span-2 py-2 px-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
+                          formData.callingRequirements.includes('Complete AI Calling CRM')
+                            ? 'bg-emerald-500/15 text-white border-emerald-400 shadow-sm'
+                            : 'bg-zinc-900/90 text-zinc-300 border-white/15 hover:border-white/30 hover:bg-zinc-800'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <Sparkles className={`w-3.5 h-3.5 shrink-0 ${formData.callingRequirements.includes('Complete AI Calling CRM') ? 'text-emerald-400' : 'text-blue-400'}`} />
+                          <span className="font-bold">Complete AI Calling CRM</span>
+                          <span className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-white/10 text-zinc-300 border border-white/10">
+                            Full Suite
+                          </span>
+                        </div>
+                        <div
+                          className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ml-1.5 ${
+                            formData.callingRequirements.includes('Complete AI Calling CRM')
+                              ? 'bg-emerald-500 text-black border-emerald-400'
+                              : 'border-zinc-600 bg-zinc-800'
+                          }`}
+                        >
+                          {formData.callingRequirements.includes('Complete AI Calling CRM') && (
+                            <Check className="w-2.5 h-2.5 text-black stroke-[3]" />
+                          )}
+                        </div>
+                      </button>
                     </div>
+                    {errors.callingRequirements && (
+                      <p className="text-[10px] text-rose-400 font-medium mt-1">{errors.callingRequirements}</p>
+                    )}
+                  </div>
+
+                  {/* Row 4: Interested In Description Box */}
+                  <div>
+                    <label htmlFor="heroDescription" className="block text-[13px] font-medium text-zinc-200 mb-1">
+                      Interested In <span className="text-emerald-400">*</span>
+                    </label>
+                    <textarea
+                      id="heroDescription"
+                      name="description"
+                      rows={2}
+                      value={formData.description}
+                      onChange={handleInputChange}
+                      placeholder="Describe what you are interested in (e.g. monthly lead volume, telephony setup, custom AI prompts)..."
+                      className={`w-full px-3 py-2 rounded-xl bg-zinc-900 border text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors resize-none leading-relaxed ${
+                        errors.description
+                          ? 'border-rose-500 bg-rose-950/20 text-rose-200'
+                          : 'border-white/15 focus:border-white focus:ring-1 focus:ring-white/30'
+                      }`}
+                      required
+                    />
+                    {errors.description && (
+                      <p className="text-[10px] text-rose-400 font-medium mt-0.5">{errors.description}</p>
+                    )}
                   </div>
 
                   {/* Row 4: Agree Checkbox */}

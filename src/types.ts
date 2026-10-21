@@ -3,7 +3,7 @@ export interface EnquiryFormData {
   businessName: string;
   mobileNumber: string;
   businessEmail: string;
-  callingRequirements?: string;
+  callingRequirements?: string[] | string;
   monthlyLeadVolume?: string;
   description?: string;
   consent?: boolean;

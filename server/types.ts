@@ -26,7 +26,7 @@ export interface EnquirySubmissionInput {
   workEmail: string;
   mobileNumber: string;
   description?: string;
-  callingRequirements?: string;
+  callingRequirements?: string | string[];
   industry?: string;
   websiteUrl?: string;
   monthlyLeadVolume?: string;

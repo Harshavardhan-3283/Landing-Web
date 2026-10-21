@@ -96,16 +96,18 @@ app.post('/api/enquiries', async (req: Request, res: Response): Promise<void> =>
       errors.mobileNumber = 'A valid mobile/contact number with at least 7 digits is required.';
     }
 
-    const callingReqs = (body.callingRequirements && body.callingRequirements.trim()) || '';
+    const callingReqs = Array.isArray(body.callingRequirements)
+      ? body.callingRequirements.filter(Boolean).join(', ')
+      : ((body.callingRequirements && body.callingRequirements.trim()) || '');
     const leadVol = (body.monthlyLeadVolume && body.monthlyLeadVolume.trim()) || '';
-    const fullDesc = body.description ? body.description.trim() : [callingReqs, leadVol].filter(Boolean).join(' | ');
+    const fullDesc = body.description ? body.description.trim() : '';
 
-    if (!callingReqs && !fullDesc) {
-      errors.callingRequirements = 'Calling requirements description is required.';
+    if (!callingReqs) {
+      errors.callingRequirements = 'Please select at least one calling requirement.';
     }
 
-    if (!leadVol && !fullDesc) {
-      errors.monthlyLeadVolume = 'Lead volume & workflow description is required.';
+    if (!fullDesc || fullDesc.length < 2) {
+      errors.description = 'Please describe what you are interested in (minimum 2 characters).';
     }
 
     if (body.consent !== true) {
