@@ -56,26 +56,23 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
   const [hoveredId, setHoveredId] = React.useState<string | null>(null);
 
   return (
-    <section id="industries" className="py-20 sm:py-24 bg-white text-black relative border-t border-black/10 overflow-hidden">
+    <section id="industries" className="pt-7 sm:pt-9 pb-16 sm:pb-20 bg-white text-black relative border-t border-black/10 overflow-hidden">
       <div className="absolute inset-0 bg-grid-light opacity-60 pointer-events-none" />
 
       <div className="relative z-10 w-full">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto px-4 sm:px-6">
-          <span className="text-xs font-mono font-bold tracking-widest uppercase text-zinc-500 bg-zinc-100 px-3.5 py-1 rounded-full border border-zinc-200">
-            Industries We Serve
-          </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
             Built for Businesses That Depend on Follow-Ups.
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto">
+          <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto">
             Configured AI voice workflows and instant WhatsApp automations tailored for high-conversion industry funnels.
           </p>
         </div>
 
-        {/* Full End-to-End Labels with Thin Black Line Gap */}
+        {/* Full End-to-End Labels with Thin White Line Between Each */}
         <div
-          className="mt-12 sm:mt-14 w-full border-t border-black border-b border-black divide-y divide-black px-0"
+          className="mt-8 sm:mt-10 w-full border-t border-black border-b border-black px-0"
           onMouseLeave={() => setHoveredId(null)}
         >
           {INDUSTRIES.map((ind, index) => {
@@ -101,7 +98,7 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
                     onOpenDemo();
                   }
                 }}
-                className={`group relative w-full bg-zinc-950 hover:bg-zinc-900 transition-colors duration-200 cursor-pointer overflow-hidden px-4 sm:px-8 lg:px-12 xl:px-16 py-5 sm:py-6 ${
+                className={`group relative w-full bg-zinc-950 hover:bg-zinc-900 border-b border-white last:border-b-0 transition-colors duration-200 cursor-pointer overflow-hidden px-4 sm:px-8 lg:px-12 xl:px-16 py-5 sm:py-6 ${
                   isHovered ? 'z-20' : isAnyHovered ? 'opacity-90 z-10' : 'z-10'
                 }`}
               >
