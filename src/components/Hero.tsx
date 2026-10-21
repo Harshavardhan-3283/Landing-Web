@@ -12,6 +12,8 @@ import {
   AlertCircle,
   ShieldCheck,
   Check,
+  PhoneIncoming,
+  PhoneOutgoing,
 } from 'lucide-react';
 import type { EnquiryFormData, FormErrors } from '../types';
 
@@ -24,12 +26,6 @@ const MONTHLY_LEAD_VOLUME_OPTIONS = [
   '100–500 leads',
   '500–1,000 leads',
   '1,000+ leads',
-];
-
-const INTERESTED_IN_OPTIONS = [
-  'Inbound AI Calling',
-  'Outbound AI Calling',
-  'Complete AI Calling CRM',
 ];
 
 export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
@@ -475,36 +471,93 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
 
                   {/* Row 4: Interested In */}
                   <div>
-                    <label className="block text-[11px] font-bold text-zinc-300 mb-1">
+                    <label className="block text-[11px] font-bold text-zinc-300 mb-1.5">
                       Interested In <span className="text-emerald-400">*</span>
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-                      {INTERESTED_IN_OPTIONS.map((option) => {
-                        const isChecked = formData.interestedIn.includes(option);
-                        return (
-                          <button
-                            type="button"
-                            key={option}
-                            onClick={() => toggleInterestedIn(option)}
-                            className={`p-2 rounded-lg border text-left text-[11px] font-bold flex items-center justify-between transition-all cursor-pointer ${
-                              isChecked
-                                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/50 shadow-xs'
-                                : 'bg-zinc-900 text-zinc-300 border-white/15 hover:border-white/35 hover:bg-zinc-800'
-                            }`}
-                          >
-                            <span className="truncate">{option}</span>
-                            <div
-                              className={`w-3.5 h-3.5 rounded border flex items-center justify-center shrink-0 ml-1 ${
-                                isChecked
-                                  ? 'bg-emerald-500 text-black border-emerald-500'
-                                  : 'border-zinc-600 bg-zinc-800'
-                              }`}
-                            >
-                              {isChecked && <Check className="w-2.5 h-2.5 text-black stroke-[3]" />}
-                            </div>
-                          </button>
-                        );
-                      })}
+                    <div className="grid grid-cols-2 gap-2">
+                      {/* Option 1: Inbound AI Calling */}
+                      <button
+                        type="button"
+                        onClick={() => toggleInterestedIn('Inbound AI Calling')}
+                        className={`py-2 px-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
+                          formData.interestedIn.includes('Inbound AI Calling')
+                            ? 'bg-emerald-500/15 text-white border-emerald-400 shadow-sm'
+                            : 'bg-zinc-900/90 text-zinc-300 border-white/15 hover:border-white/30 hover:bg-zinc-800'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <PhoneIncoming className={`w-3.5 h-3.5 shrink-0 ${formData.interestedIn.includes('Inbound AI Calling') ? 'text-emerald-400' : 'text-zinc-400'}`} />
+                          <span className="truncate">Inbound Calling</span>
+                        </div>
+                        <div
+                          className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ml-1.5 ${
+                            formData.interestedIn.includes('Inbound AI Calling')
+                              ? 'bg-emerald-500 text-black border-emerald-400'
+                              : 'border-zinc-600 bg-zinc-800'
+                          }`}
+                        >
+                          {formData.interestedIn.includes('Inbound AI Calling') && (
+                            <Check className="w-2.5 h-2.5 text-black stroke-[3]" />
+                          )}
+                        </div>
+                      </button>
+
+                      {/* Option 2: Outbound AI Calling */}
+                      <button
+                        type="button"
+                        onClick={() => toggleInterestedIn('Outbound AI Calling')}
+                        className={`py-2 px-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
+                          formData.interestedIn.includes('Outbound AI Calling')
+                            ? 'bg-emerald-500/15 text-white border-emerald-400 shadow-sm'
+                            : 'bg-zinc-900/90 text-zinc-300 border-white/15 hover:border-white/30 hover:bg-zinc-800'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <PhoneOutgoing className={`w-3.5 h-3.5 shrink-0 ${formData.interestedIn.includes('Outbound AI Calling') ? 'text-emerald-400' : 'text-zinc-400'}`} />
+                          <span className="truncate">Outbound Calling</span>
+                        </div>
+                        <div
+                          className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ml-1.5 ${
+                            formData.interestedIn.includes('Outbound AI Calling')
+                              ? 'bg-emerald-500 text-black border-emerald-400'
+                              : 'border-zinc-600 bg-zinc-800'
+                          }`}
+                        >
+                          {formData.interestedIn.includes('Outbound AI Calling') && (
+                            <Check className="w-2.5 h-2.5 text-black stroke-[3]" />
+                          )}
+                        </div>
+                      </button>
+
+                      {/* Option 3: Complete AI Calling CRM (Full Width) */}
+                      <button
+                        type="button"
+                        onClick={() => toggleInterestedIn('Complete AI Calling CRM')}
+                        className={`col-span-2 py-2 px-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
+                          formData.interestedIn.includes('Complete AI Calling CRM')
+                            ? 'bg-emerald-500/15 text-white border-emerald-400 shadow-sm'
+                            : 'bg-zinc-900/90 text-zinc-300 border-white/15 hover:border-white/30 hover:bg-zinc-800'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <Sparkles className={`w-3.5 h-3.5 shrink-0 ${formData.interestedIn.includes('Complete AI Calling CRM') ? 'text-emerald-400' : 'text-blue-400'}`} />
+                          <span className="font-bold">Complete AI Calling CRM</span>
+                          <span className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-white/10 text-zinc-300 border border-white/10">
+                            Full Suite
+                          </span>
+                        </div>
+                        <div
+                          className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ml-1.5 ${
+                            formData.interestedIn.includes('Complete AI Calling CRM')
+                              ? 'bg-emerald-500 text-black border-emerald-400'
+                              : 'border-zinc-600 bg-zinc-800'
+                          }`}
+                        >
+                          {formData.interestedIn.includes('Complete AI Calling CRM') && (
+                            <Check className="w-2.5 h-2.5 text-black stroke-[3]" />
+                          )}
+                        </div>
+                      </button>
                     </div>
                     {errors.interestedIn && (
                       <p className="text-[10px] text-rose-400 font-medium mt-0.5">{errors.interestedIn}</p>
