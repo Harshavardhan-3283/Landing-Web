@@ -96,25 +96,12 @@ app.post('/api/enquiries', async (req: Request, res: Response): Promise<void> =>
       errors.mobileNumber = 'A valid mobile/contact number with at least 7 digits is required.';
     }
 
-    if (!body.industry || body.industry.trim().length === 0) {
-      errors.industry = 'Please select your industry.';
-    }
-
     if (!body.monthlyLeadVolume || body.monthlyLeadVolume.trim().length === 0) {
       errors.monthlyLeadVolume = 'Please select your approximate monthly lead volume.';
     }
 
     if (!body.interestedServices || !Array.isArray(body.interestedServices) || body.interestedServices.length === 0) {
-      errors.interestedServices = 'Please select at least one interested service.';
-    }
-
-    const validContactMethods = ['Phone', 'WhatsApp', 'Email'];
-    if (!body.preferredContact || !validContactMethods.includes(body.preferredContact)) {
-      errors.preferredContact = 'Please choose a valid preferred contact method (Phone, WhatsApp, or Email).';
-    }
-
-    if (body.consent !== true) {
-      errors.consent = 'You must agree to the privacy policy and consent to be contacted regarding your demo.';
+      errors.interestedServices = 'Please select at least one interested option.';
     }
 
     if (body.websiteUrl && body.websiteUrl.trim().length > 0) {
@@ -142,12 +129,12 @@ app.post('/api/enquiries', async (req: Request, res: Response): Promise<void> =>
       businessName: body.businessName.trim(),
       workEmail: body.workEmail.trim().toLowerCase(),
       mobileNumber: body.mobileNumber.trim(),
-      industry: body.industry.trim(),
+      industry: (body.industry && body.industry.trim()) || 'Lead-Driven Business',
       websiteUrl: body.websiteUrl ? body.websiteUrl.trim() : undefined,
       monthlyLeadVolume: body.monthlyLeadVolume.trim(),
       interestedServices: body.interestedServices,
       additionalRequirements: body.additionalRequirements ? body.additionalRequirements.trim() : undefined,
-      preferredContact: body.preferredContact,
+      preferredContact: body.preferredContact || 'WhatsApp',
       consent: true,
       createdAt: new Date().toISOString(),
       ipAddress: clientIp,

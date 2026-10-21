@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import {
-  Send,
-  Loader2,
+  Sparkles,
   CheckCircle2,
-  AlertCircle,
-  PhoneCall,
-  ShieldCheck,
-  Building,
-  Mail,
+  ArrowRight,
   User,
+  Building,
   Phone,
-  Globe,
-  MessageSquare,
+  Mail,
+  Loader2,
+  AlertCircle,
+  ShieldCheck,
+  PhoneCall,
+  Check,
 } from 'lucide-react';
 import type { EnquiryFormData, FormErrors } from '../types';
 
@@ -19,47 +19,27 @@ interface DemoFormProps {
   onOpenPrivacy?: () => void;
 }
 
-const SERVICE_OPTIONS = [
-  'AI Voice Calling',
-  'WhatsApp Automation',
-  'Appointment Scheduling',
-  'Lead Management CRM',
-  'Custom AI Automation',
+const MONTHLY_LEAD_VOLUME_OPTIONS = [
+  'Below 100 leads',
+  '100–500 leads',
+  '500–1,000 leads',
+  '1,000+ leads',
 ];
 
-const INDUSTRY_OPTIONS = [
-  'Hospitals and Clinics',
-  'Real Estate Agencies',
-  'Education & Training Institutes',
-  'Sales & Customer Support Teams',
-  'Home Services & Contractors',
-  'Legal & Financial Services',
-  'Automotive & Dealerships',
-  'B2B SaaS & Tech',
-  'Other Lead-Driven Business',
-];
-
-const LEAD_VOLUME_OPTIONS = [
-  'Less than 100 leads / month',
-  '100 – 500 leads / month',
-  '500 – 2,000 leads / month',
-  '2,000 – 10,000 leads / month',
-  '10,000+ leads / month',
+const INTERESTED_IN_OPTIONS = [
+  'Inbound AI Calling',
+  'Outbound AI Calling',
+  'Complete AI Calling CRM',
 ];
 
 export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
   const [formData, setFormData] = useState<EnquiryFormData>({
     fullName: '',
     businessName: '',
-    workEmail: '',
     mobileNumber: '',
-    industry: '',
-    websiteUrl: '',
+    businessEmail: '',
     monthlyLeadVolume: '',
-    interestedServices: ['AI Voice Calling', 'WhatsApp Automation'],
-    additionalRequirements: '',
-    preferredContact: 'WhatsApp',
-    consent: false,
+    interestedIn: ['Inbound AI Calling'],
     _hp_company: '',
   });
 
@@ -77,40 +57,25 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
     }
 
     if (!formData.businessName.trim() || formData.businessName.trim().length < 2) {
-      errs.businessName = 'Business or Company Name is required.';
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!formData.workEmail.trim() || !emailRegex.test(formData.workEmail.trim())) {
-      errs.workEmail = 'Please provide a valid work email address.';
+      errs.businessName = 'Business Name is required.';
     }
 
     const digitsOnly = formData.mobileNumber.replace(/\D/g, '');
     if (!formData.mobileNumber.trim() || digitsOnly.length < 7 || digitsOnly.length > 16) {
-      errs.mobileNumber = 'Please provide a valid contact number (7 to 15 digits).';
+      errs.mobileNumber = 'Please enter a valid mobile number (7 to 15 digits).';
     }
 
-    if (!formData.industry) {
-      errs.industry = 'Please select your industry.';
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!formData.businessEmail.trim() || !emailRegex.test(formData.businessEmail.trim())) {
+      errs.businessEmail = 'Please provide a valid business email address.';
     }
 
     if (!formData.monthlyLeadVolume) {
-      errs.monthlyLeadVolume = 'Please select your monthly lead volume.';
+      errs.monthlyLeadVolume = 'Please select your approximate monthly lead volume.';
     }
 
-    if (formData.interestedServices.length === 0) {
-      errs.interestedServices = 'Please select at least one interested service.';
-    }
-
-    if (!formData.consent) {
-      errs.consent = 'You must agree to the privacy policy and permit contact regarding your demo.';
-    }
-
-    if (formData.websiteUrl.trim()) {
-      const urlPattern = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/i;
-      if (!urlPattern.test(formData.websiteUrl.trim())) {
-        errs.websiteUrl = 'Please enter a valid website URL or leave blank.';
-      }
+    if (formData.interestedIn.length === 0) {
+      errs.interestedIn = 'Please select at least one area of interest.';
     }
 
     setErrors(errs);
@@ -118,15 +83,10 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
   };
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
-    const { name, value, type } = e.target;
-    if (type === 'checkbox') {
-      const checked = (e.target as HTMLInputElement).checked;
-      setFormData((prev) => ({ ...prev, [name]: checked }));
-    } else {
-      setFormData((prev) => ({ ...prev, [name]: value }));
-    }
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
 
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
@@ -134,16 +94,24 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
     setApiErrorMessage(null);
   };
 
-  const toggleService = (service: string) => {
+  const toggleInterestedIn = (option: string) => {
     setFormData((prev) => {
-      const exists = prev.interestedServices.includes(service);
+      const exists = prev.interestedIn.includes(option);
       const updated = exists
-        ? prev.interestedServices.filter((s) => s !== service)
-        : [...prev.interestedServices, service];
-      return { ...prev, interestedServices: updated };
+        ? prev.interestedIn.filter((item) => item !== option)
+        : [...prev.interestedIn, option];
+      return { ...prev, interestedIn: updated };
     });
-    if (errors.interestedServices) {
-      setErrors((prev) => ({ ...prev, interestedServices: undefined }));
+
+    if (errors.interestedIn) {
+      setErrors((prev) => ({ ...prev, interestedIn: undefined }));
+    }
+  };
+
+  const selectLeadVolume = (volume: string) => {
+    setFormData((prev) => ({ ...prev, monthlyLeadVolume: volume }));
+    if (errors.monthlyLeadVolume) {
+      setErrors((prev) => ({ ...prev, monthlyLeadVolume: undefined }));
     }
   };
 
@@ -166,15 +134,13 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
         body: JSON.stringify({
           fullName: formData.fullName,
           businessName: formData.businessName,
-          workEmail: formData.workEmail,
           mobileNumber: formData.mobileNumber,
-          industry: formData.industry,
-          websiteUrl: formData.websiteUrl,
+          workEmail: formData.businessEmail,
           monthlyLeadVolume: formData.monthlyLeadVolume,
-          interestedServices: formData.interestedServices,
-          additionalRequirements: formData.additionalRequirements,
-          preferredContact: formData.preferredContact,
-          consent: formData.consent,
+          interestedServices: formData.interestedIn,
+          industry: 'Lead-Driven Business',
+          preferredContact: 'WhatsApp',
+          consent: true,
           _hp_company: formData._hp_company,
           sourcePage: window.location.href,
         }),
@@ -186,7 +152,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
         if (data.details) {
           setErrors(data.details);
         }
-        throw new Error(data.error || 'Failed to record demo request. Please try again.');
+        throw new Error(data.error || 'Failed to submit demo request. Please try again.');
       }
 
       setConfirmedEnquiryId(data.enquiryId || 'DEMO-RECEIVED');
@@ -205,461 +171,413 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
     setFormData({
       fullName: '',
       businessName: '',
-      workEmail: '',
       mobileNumber: '',
-      industry: '',
-      websiteUrl: '',
+      businessEmail: '',
       monthlyLeadVolume: '',
-      interestedServices: ['AI Voice Calling', 'WhatsApp Automation'],
-      additionalRequirements: '',
-      preferredContact: 'WhatsApp',
-      consent: false,
+      interestedIn: ['Inbound AI Calling'],
       _hp_company: '',
     });
     setErrors({});
   };
 
+  const focusForm = () => {
+    const input = document.getElementById('fullName');
+    if (input) {
+      input.focus();
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   return (
-    <section id="demo-form" className="py-28 bg-white text-black relative border-t border-black/10 scroll-mt-20">
+    <section id="demo-form" className="py-20 sm:py-24 bg-white text-black relative border-t border-black/10 scroll-mt-20">
       <div className="absolute inset-0 bg-grid-light opacity-60 pointer-events-none" />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Header */}
-        <div className="text-center space-y-4 mb-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
+        <div className="text-center space-y-3 mb-10 sm:mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight leading-tight">
-            See How AI Calling Can Work for Your Business.
+            Book Your Free Setup Demo.
           </h2>
-
-          <p className="text-base sm:text-lg text-zinc-600 max-w-2xl mx-auto font-medium">
-            Tell us a little about your business. Our team will get in touch to understand your requirements and arrange a demo.
+          <p className="text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto font-medium">
+            Lock in your turn-key AI voice calling setup. Fill in your details below and our team will configure a live simulation for your workflow.
           </p>
         </div>
 
-        {/* Form Container Card */}
-        <div className="rounded-2xl bg-white border border-zinc-200 p-6 sm:p-10 shadow-xl relative text-left">
-          {submissionSuccess ? (
-            <div className="py-8 text-center space-y-6">
-              <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
-                <CheckCircle2 className="w-8 h-8 text-emerald-600" />
-              </div>
-
-              <div className="space-y-2">
-                <span className="text-xs font-mono font-bold text-emerald-700 tracking-wider uppercase">
-                  Enquiry Successfully Recorded
-                </span>
-                <h3 className="text-2xl font-black text-black">
-                  Thank You, {formData.fullName}!
-                </h3>
-                <p className="text-sm text-zinc-600 max-w-lg mx-auto font-medium">
-                  Your demo request for <strong className="text-black">{formData.businessName}</strong> has been securely registered in our system.
-                </p>
-              </div>
-
-              {/* Reference ID Card */}
-              <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 max-w-md mx-auto text-left font-mono text-xs space-y-2 shadow-2xs">
-                <div className="flex items-center justify-between">
-                  <span className="text-zinc-500">Reference Tracking ID:</span>
-                  <span className="text-emerald-700 font-bold">{confirmedEnquiryId}</span>
+        {/* Two-Column Layout: Left = Turn-Key Setup Highlight Card, Right = Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Left Column: ₹4/min Setup Card (from attached design) */}
+          <div className="lg:col-span-5 w-full">
+            <div className="rounded-2xl bg-zinc-950 border border-white/20 p-7 sm:p-8 xl:p-9 shadow-2xl shadow-black/40 text-left relative overflow-hidden">
+              <div className="space-y-6">
+                {/* Rate Highlight: ₹4/min */}
+                <div className="pb-1">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-5xl sm:text-6xl font-black text-white tracking-tight">
+                      ₹4<span className="text-emerald-400 text-2xl sm:text-3xl font-bold">/min</span>
+                    </span>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-zinc-500">Preferred Channel:</span>
-                  <span className="text-black font-bold capitalize">{formData.preferredContact}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-zinc-500">Contact Target:</span>
-                  <span className="text-black">{formData.workEmail}</span>
-                </div>
-              </div>
 
-              {/* Next Steps */}
-              <div className="max-w-md mx-auto text-left p-4 rounded-xl bg-blue-50/60 border border-blue-200 text-xs text-zinc-700 space-y-1.5 font-sans font-medium shadow-2xs">
-                <h4 className="font-bold text-black text-sm flex items-center gap-1.5">
-                  <PhoneCall className="w-4 h-4 text-blue-600" />
-                  What Happens Next:
-                </h4>
-                <p>1. Our solution architect reviews your industry ({formData.industry}) requirements.</p>
-                <p>2. We prepare a live call simulation customized with sample dialogues for your services.</p>
-                <p>3. We will connect with you via {formData.preferredContact} within 1 business day.</p>
-              </div>
+                {/* Turn-key Setup Highlight: Up to Full Setup at Once */}
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
+                      <Sparkles className="w-4.5 h-4.5 text-blue-400" />
+                    </div>
+                    <h4 className="text-lg sm:text-xl font-bold text-white leading-tight">
+                      Up to Full Setup at Once
+                    </h4>
+                  </div>
 
-              <div className="pt-4">
-                <button
-                  type="button"
-                  onClick={resetForm}
-                  className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-black hover:bg-zinc-800 border border-black transition-colors shadow-sm"
-                >
-                  Submit Another Enquiry
-                </button>
+                  <ul className="text-sm sm:text-base text-zinc-200 space-y-3 pt-1 font-medium">
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4.5 h-4.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <span>Custom AI voice prompts &amp; dialogues</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4.5 h-4.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <span>WhatsApp business &amp; calendar sync</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4.5 h-4.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <span>End-to-end CRM lead triage configured</span>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Action Button: Book Free Setup Demo */}
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={focusForm}
+                    className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl text-sm sm:text-base font-bold text-black bg-white hover:bg-zinc-200 transition-colors shadow-lg cursor-pointer"
+                  >
+                    <span>Book Free Setup Demo</span>
+                    <ArrowRight className="w-4 h-4 text-black" />
+                  </button>
+                </div>
+
+                {/* Trust Highlights */}
+                <div className="pt-3 border-t border-white/10 text-xs text-zinc-400 space-y-2">
+                  <div className="flex items-center gap-2 text-zinc-300">
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>No locked contracts • Pay only for spoken minutes</span>
+                  </div>
+                  <p className="text-[11px] text-zinc-400 pl-6">
+                    Our team configures and tests the complete voice engine before you go live.
+                  </p>
+                </div>
               </div>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-6">
-              {/* Spam Honeypot */}
-              <div className="hidden" aria-hidden="true">
-                <label htmlFor="_hp_company">Do not fill this field</label>
-                <input
-                  type="text"
-                  id="_hp_company"
-                  name="_hp_company"
-                  value={formData._hp_company}
-                  onChange={handleInputChange}
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
-              </div>
+          </div>
 
-              {/* Error Banner */}
-              {apiErrorMessage && (
-                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-3 text-sm text-rose-700">
-                  <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
-                  <div>
-                    <h5 className="font-bold text-rose-900">Submission Alert</h5>
-                    <p className="mt-0.5 text-xs text-rose-700">{apiErrorMessage}</p>
+          {/* Right Column: The Enquiry Form */}
+          <div className="lg:col-span-7 w-full">
+            <div className="rounded-2xl bg-zinc-950 border border-white/20 p-6 sm:p-8 shadow-2xl text-left text-white relative">
+              {submissionSuccess ? (
+                <div className="py-8 text-center space-y-6">
+                  <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto shadow-sm">
+                    <CheckCircle2 className="w-8 h-8 text-emerald-400" />
                   </div>
-                </div>
-              )}
 
-              {/* Row 1: Full Name & Business Name */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="fullName" className="block text-xs font-bold text-zinc-900 mb-1.5">
-                    Full Name <span className="text-zinc-400">*</span>
-                  </label>
-                  <div className="relative">
-                    <User className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      id="fullName"
-                      name="fullName"
-                      value={formData.fullName}
-                      onChange={handleInputChange}
-                      placeholder="e.g. Harsha Vardhan"
-                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black placeholder-zinc-400 focus:outline-none transition-colors ${
-                        errors.fullName ? 'border-rose-500 bg-rose-50/50 font-semibold text-rose-900' : 'border-zinc-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20'
-                      }`}
-                      required
-                    />
+                  <div className="space-y-2">
+                    <span className="text-xs font-mono font-bold text-emerald-400 tracking-wider uppercase">
+                      Demo Request Recorded
+                    </span>
+                    <h3 className="text-2xl font-black text-white">
+                      Thank You, {formData.fullName}!
+                    </h3>
+                    <p className="text-sm text-zinc-300 max-w-lg mx-auto font-medium">
+                      Your demo request for <strong className="text-white">{formData.businessName}</strong> has been received. Our team will contact you shortly.
+                    </p>
                   </div>
-                  {errors.fullName && (
-                    <p className="text-xs text-rose-600 font-semibold mt-1">{errors.fullName}</p>
-                  )}
-                </div>
 
-                <div>
-                  <label htmlFor="businessName" className="block text-xs font-bold text-zinc-900 mb-1.5">
-                    Business / Organization Name <span className="text-zinc-400">*</span>
-                  </label>
-                  <div className="relative">
-                    <Building className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      id="businessName"
-                      name="businessName"
-                      value={formData.businessName}
-                      onChange={handleInputChange}
-                      placeholder="e.g. Apex Living Real Estate"
-                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black placeholder-zinc-400 focus:outline-none transition-colors ${
-                        errors.businessName ? 'border-rose-500 bg-rose-50/50 font-semibold text-rose-900' : 'border-zinc-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20'
-                      }`}
-                      required
-                    />
+                  {/* Reference ID Card */}
+                  <div className="p-4 rounded-xl bg-zinc-900 border border-white/10 max-w-md mx-auto text-left font-mono text-xs space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-zinc-400">Reference Tracking ID:</span>
+                      <span className="text-emerald-400 font-bold">{confirmedEnquiryId}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-zinc-400">Mobile Number:</span>
+                      <span className="text-white">{formData.mobileNumber}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-zinc-400">Business Email:</span>
+                      <span className="text-white">{formData.businessEmail}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-zinc-400">Lead Volume:</span>
+                      <span className="text-white">{formData.monthlyLeadVolume}</span>
+                    </div>
                   </div>
-                  {errors.businessName && (
-                    <p className="text-xs text-rose-600 font-semibold mt-1">{errors.businessName}</p>
-                  )}
-                </div>
-              </div>
 
-              {/* Row 2: Work Email & Mobile Number */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="workEmail" className="block text-xs font-bold text-zinc-900 mb-1.5">
-                    Work Email Address <span className="text-zinc-400">*</span>
-                  </label>
-                  <div className="relative">
-                    <Mail className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="email"
-                      id="workEmail"
-                      name="workEmail"
-                      value={formData.workEmail}
-                      onChange={handleInputChange}
-                      placeholder="you@company.com"
-                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black placeholder-zinc-400 focus:outline-none transition-colors ${
-                        errors.workEmail ? 'border-rose-500 bg-rose-50/50 font-semibold text-rose-900' : 'border-zinc-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20'
-                      }`}
-                      required
-                    />
+                  {/* Next Steps */}
+                  <div className="max-w-md mx-auto text-left p-4 rounded-xl bg-blue-500/10 border border-blue-500/25 text-xs text-zinc-200 space-y-1.5 font-sans font-medium">
+                    <h4 className="font-bold text-blue-300 text-sm flex items-center gap-1.5">
+                      <PhoneCall className="w-4 h-4 text-blue-400" />
+                      What Happens Next:
+                    </h4>
+                    <p>1. Our voice architect reviews your setup requirements.</p>
+                    <p>2. We build a live call simulation tailored to {formData.interestedIn.join(', ')}.</p>
+                    <p>3. We reach out via WhatsApp/Phone to schedule your walkthrough.</p>
                   </div>
-                  {errors.workEmail && (
-                    <p className="text-xs text-rose-600 font-semibold mt-1">{errors.workEmail}</p>
-                  )}
-                </div>
 
-                <div>
-                  <label htmlFor="mobileNumber" className="block text-xs font-bold text-zinc-900 mb-1.5">
-                    Mobile / Contact Number <span className="text-zinc-400">*</span>
-                  </label>
-                  <div className="relative">
-                    <Phone className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="tel"
-                      id="mobileNumber"
-                      name="mobileNumber"
-                      value={formData.mobileNumber}
-                      onChange={handleInputChange}
-                      placeholder="+91 98450 12345"
-                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black placeholder-zinc-400 focus:outline-none transition-colors ${
-                        errors.mobileNumber ? 'border-rose-500 bg-rose-50/50 font-semibold text-rose-900' : 'border-zinc-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20'
-                      }`}
-                      required
-                    />
-                  </div>
-                  {errors.mobileNumber && (
-                    <p className="text-xs text-rose-600 font-semibold mt-1">{errors.mobileNumber}</p>
-                  )}
-                </div>
-              </div>
-
-              {/* Row 3: Industry & Monthly Lead Volume */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="industry" className="block text-xs font-bold text-zinc-900 mb-1.5">
-                    Industry <span className="text-zinc-400">*</span>
-                  </label>
-                  <select
-                    id="industry"
-                    name="industry"
-                    value={formData.industry}
-                    onChange={handleInputChange}
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black focus:outline-none transition-colors ${
-                      errors.industry ? 'border-rose-500 font-semibold text-rose-900' : 'border-zinc-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20'
-                    }`}
-                    required
-                  >
-                    <option value="" disabled className="text-zinc-400">
-                      Select your industry...
-                    </option>
-                    {INDUSTRY_OPTIONS.map((ind) => (
-                      <option key={ind} value={ind} className="bg-white text-black">
-                        {ind}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.industry && (
-                    <p className="text-xs text-rose-600 font-semibold mt-1">{errors.industry}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label htmlFor="monthlyLeadVolume" className="block text-xs font-bold text-zinc-900 mb-1.5">
-                    Approximate Monthly Lead Volume <span className="text-zinc-400">*</span>
-                  </label>
-                  <select
-                    id="monthlyLeadVolume"
-                    name="monthlyLeadVolume"
-                    value={formData.monthlyLeadVolume}
-                    onChange={handleInputChange}
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black focus:outline-none transition-colors ${
-                      errors.monthlyLeadVolume ? 'border-rose-500 font-semibold text-rose-900' : 'border-zinc-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20'
-                    }`}
-                    required
-                  >
-                    <option value="" disabled className="text-zinc-400">
-                      Select lead volume range...
-                    </option>
-                    {LEAD_VOLUME_OPTIONS.map((vol) => (
-                      <option key={vol} value={vol} className="bg-white text-black">
-                        {vol}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.monthlyLeadVolume && (
-                    <p className="text-xs text-rose-600 font-semibold mt-1">{errors.monthlyLeadVolume}</p>
-                  )}
-                </div>
-              </div>
-
-              {/* Row 4: Website URL */}
-              <div>
-                <label htmlFor="websiteUrl" className="block text-xs font-bold text-zinc-900 mb-1.5">
-                  Website URL <span className="text-zinc-400 font-normal">(Optional)</span>
-                </label>
-                <div className="relative">
-                  <Globe className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="url"
-                    id="websiteUrl"
-                    name="websiteUrl"
-                    value={formData.websiteUrl}
-                    onChange={handleInputChange}
-                    placeholder="https://yourcompany.com"
-                    className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-50 border text-sm text-black placeholder-zinc-400 focus:outline-none transition-colors ${
-                      errors.websiteUrl ? 'border-rose-500 font-semibold text-rose-900' : 'border-zinc-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20'
-                    }`}
-                  />
-                </div>
-                {errors.websiteUrl && (
-                  <p className="text-xs text-rose-600 font-semibold mt-1">{errors.websiteUrl}</p>
-                )}
-              </div>
-
-              {/* Row 5: Interested Services */}
-              <div className="space-y-2">
-                <label className="block text-xs font-bold text-zinc-900">
-                  Interested Services <span className="text-zinc-400">*</span>
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                  {SERVICE_OPTIONS.map((srv) => {
-                    const isChecked = formData.interestedServices.includes(srv);
-                    return (
-                      <button
-                        type="button"
-                        key={srv}
-                        onClick={() => toggleService(srv)}
-                        className={`p-3 rounded-xl border text-left text-xs font-bold flex items-center justify-between transition-all ${
-                          isChecked
-                            ? 'bg-blue-50 text-blue-800 border-blue-500 shadow-xs'
-                            : 'bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-zinc-300 hover:bg-zinc-100'
-                        }`}
-                      >
-                        <span>{srv}</span>
-                        <div
-                          className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
-                            isChecked ? 'bg-blue-600 text-white border-blue-600' : 'border-zinc-300 bg-white'
-                          }`}
-                        >
-                          {isChecked && <CheckCircle2 className="w-3.5 h-3.5 text-white" />}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-                {errors.interestedServices && (
-                  <p className="text-xs text-rose-600 font-semibold mt-1">{errors.interestedServices}</p>
-                )}
-              </div>
-
-              {/* Row 6: Preferred Contact Method */}
-              <div>
-                <label className="block text-xs font-bold text-zinc-900 mb-1.5">
-                  Preferred Contact Method
-                </label>
-                <div className="grid grid-cols-3 gap-3">
-                  {(['WhatsApp', 'Phone', 'Email'] as const).map((method) => {
-                    const isSelected = formData.preferredContact === method;
-
-                    let selectedStyle = 'bg-black text-white border-black shadow-sm';
-                    let iconColor = 'text-white';
-
-                    if (isSelected) {
-                      if (method === 'WhatsApp') {
-                        selectedStyle = 'bg-emerald-50 text-emerald-800 border-emerald-500 shadow-xs';
-                        iconColor = 'text-emerald-600';
-                      } else if (method === 'Phone') {
-                        selectedStyle = 'bg-blue-50 text-blue-800 border-blue-500 shadow-xs';
-                        iconColor = 'text-blue-600';
-                      } else {
-                        selectedStyle = 'bg-violet-50 text-violet-800 border-violet-500 shadow-xs';
-                        iconColor = 'text-violet-600';
-                      }
-                    }
-
-                    return (
-                      <button
-                        type="button"
-                        key={method}
-                        onClick={() => setFormData((prev) => ({ ...prev, preferredContact: method }))}
-                        className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
-                          isSelected
-                            ? selectedStyle
-                            : 'bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-zinc-300 hover:bg-zinc-100'
-                        }`}
-                      >
-                        {method === 'WhatsApp' && <MessageSquare className={`w-3.5 h-3.5 ${iconColor}`} />}
-                        {method === 'Phone' && <PhoneCall className={`w-3.5 h-3.5 ${iconColor}`} />}
-                        {method === 'Email' && <Mail className={`w-3.5 h-3.5 ${iconColor}`} />}
-                        <span>{method}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Row 7: Additional Requirements */}
-              <div>
-                <label htmlFor="additionalRequirements" className="block text-xs font-bold text-zinc-900 mb-1.5">
-                  Additional Requirements / Specific Goals <span className="text-zinc-400 font-normal">(Optional)</span>
-                </label>
-                <textarea
-                  id="additionalRequirements"
-                  name="additionalRequirements"
-                  rows={3}
-                  value={formData.additionalRequirements}
-                  onChange={handleInputChange}
-                  placeholder="Tell us about your current CRM, telephony tools, primary language needs, or specific appointment scheduling requirements..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-black placeholder-zinc-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 transition-colors"
-                />
-              </div>
-
-              {/* Row 8: Consent Checkbox */}
-              <div className="pt-2">
-                <label className="flex items-start gap-3 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    name="consent"
-                    checked={formData.consent}
-                    onChange={handleInputChange}
-                    className="mt-1 w-4 h-4 rounded border-zinc-300 bg-zinc-50 text-blue-600 focus:ring-blue-500"
-                  />
-                  <span className="text-xs text-zinc-600 leading-relaxed font-medium">
-                    I agree to the{' '}
+                  <div className="pt-4">
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        if (onOpenPrivacy) onOpenPrivacy();
-                      }}
-                      className="text-black font-bold underline hover:text-blue-600"
+                      onClick={resetForm}
+                      className="px-6 py-2.5 rounded-xl text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-colors shadow-sm cursor-pointer"
                     >
-                      Privacy Policy
-                    </button>{' '}
-                    and authorize DevDoes to contact me via phone, WhatsApp, or email to schedule and provide my requested product demo.
-                  </span>
-                </label>
-                {errors.consent && (
-                  <p className="text-xs text-rose-600 font-semibold mt-1">{errors.consent}</p>
-                )}
-              </div>
+                      Submit Another Request
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  {/* Spam Honeypot */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="_hp_company">Do not fill this field</label>
+                    <input
+                      type="text"
+                      id="_hp_company"
+                      name="_hp_company"
+                      value={formData._hp_company}
+                      onChange={handleInputChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
 
-              {/* Submit CTA Button */}
-              <div className="pt-4">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-black text-white bg-black hover:bg-zinc-800 shadow-xl shadow-black/10 border border-black transition-all duration-150 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin text-white" />
-                      <span>Recording Your Demo Request...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-5 h-5 text-white" />
-                      <span>Request My Free Demo</span>
-                    </>
+                  {/* Error Banner */}
+                  {apiErrorMessage && (
+                    <div className="p-3.5 rounded-xl bg-rose-950/60 border border-rose-800 text-sm text-rose-300 flex items-start gap-2.5">
+                      <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                      <div>
+                        <h5 className="font-bold text-rose-200">Submission Alert</h5>
+                        <p className="mt-0.5 text-xs text-rose-300">{apiErrorMessage}</p>
+                      </div>
+                    </div>
                   )}
-                </button>
-              </div>
 
-              {/* Confidentiality notice */}
-              <div className="flex items-center justify-center gap-2 text-xs text-zinc-500 text-center pt-2 font-medium">
-                <ShieldCheck className="w-4 h-4 text-zinc-400" />
-                <span>Your business information is strictly confidential. Never sold or shared.</span>
-              </div>
-            </form>
-          )}
+                  {/* Row 1: Full Name & Business Name */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="fullName" className="block text-xs font-bold text-zinc-300 mb-1.5">
+                        Full Name <span className="text-emerald-400">*</span>
+                      </label>
+                      <div className="relative">
+                        <User className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="text"
+                          id="fullName"
+                          name="fullName"
+                          value={formData.fullName}
+                          onChange={handleInputChange}
+                          placeholder="e.g. Harsha Vardhan"
+                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-900 border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+                            errors.fullName
+                              ? 'border-rose-500 bg-rose-950/20 text-rose-200'
+                              : 'border-white/15 focus:border-white focus:ring-1 focus:ring-white/30'
+                          }`}
+                          required
+                        />
+                      </div>
+                      {errors.fullName && (
+                        <p className="text-xs text-rose-400 font-medium mt-1">{errors.fullName}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label htmlFor="businessName" className="block text-xs font-bold text-zinc-300 mb-1.5">
+                        Business Name <span className="text-emerald-400">*</span>
+                      </label>
+                      <div className="relative">
+                        <Building className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="text"
+                          id="businessName"
+                          name="businessName"
+                          value={formData.businessName}
+                          onChange={handleInputChange}
+                          placeholder="e.g. Apex Living Real Estate"
+                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-900 border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+                            errors.businessName
+                              ? 'border-rose-500 bg-rose-950/20 text-rose-200'
+                              : 'border-white/15 focus:border-white focus:ring-1 focus:ring-white/30'
+                          }`}
+                          required
+                        />
+                      </div>
+                      {errors.businessName && (
+                        <p className="text-xs text-rose-400 font-medium mt-1">{errors.businessName}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Row 2: Mobile Number & Business Email */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="mobileNumber" className="block text-xs font-bold text-zinc-300 mb-1.5">
+                        Mobile Number <span className="text-emerald-400">*</span>
+                      </label>
+                      <div className="relative">
+                        <Phone className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="tel"
+                          id="mobileNumber"
+                          name="mobileNumber"
+                          value={formData.mobileNumber}
+                          onChange={handleInputChange}
+                          placeholder="+91 98450 12345"
+                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-900 border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+                            errors.mobileNumber
+                              ? 'border-rose-500 bg-rose-950/20 text-rose-200'
+                              : 'border-white/15 focus:border-white focus:ring-1 focus:ring-white/30'
+                          }`}
+                          required
+                        />
+                      </div>
+                      {errors.mobileNumber && (
+                        <p className="text-xs text-rose-400 font-medium mt-1">{errors.mobileNumber}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label htmlFor="businessEmail" className="block text-xs font-bold text-zinc-300 mb-1.5">
+                        Business Email <span className="text-emerald-400">*</span>
+                      </label>
+                      <div className="relative">
+                        <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="email"
+                          id="businessEmail"
+                          name="businessEmail"
+                          value={formData.businessEmail}
+                          onChange={handleInputChange}
+                          placeholder="you@company.com"
+                          className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-900 border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+                            errors.businessEmail
+                              ? 'border-rose-500 bg-rose-950/20 text-rose-200'
+                              : 'border-white/15 focus:border-white focus:ring-1 focus:ring-white/30'
+                          }`}
+                          required
+                        />
+                      </div>
+                      {errors.businessEmail && (
+                        <p className="text-xs text-rose-400 font-medium mt-1">{errors.businessEmail}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Row 3: Monthly Lead Volume */}
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                      Monthly Lead Volume <span className="text-emerald-400">*</span>
+                    </label>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {MONTHLY_LEAD_VOLUME_OPTIONS.map((vol) => {
+                        const isSelected = formData.monthlyLeadVolume === vol;
+                        return (
+                          <button
+                            type="button"
+                            key={vol}
+                            onClick={() => selectLeadVolume(vol)}
+                            className={`py-2.5 px-3 rounded-xl border text-xs font-bold text-center transition-all cursor-pointer ${
+                              isSelected
+                                ? 'bg-white text-black border-white shadow-md'
+                                : 'bg-zinc-900 text-zinc-300 border-white/15 hover:border-white/35 hover:bg-zinc-800'
+                            }`}
+                          >
+                            <span>{vol}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {errors.monthlyLeadVolume && (
+                      <p className="text-xs text-rose-400 font-medium mt-1">{errors.monthlyLeadVolume}</p>
+                    )}
+                  </div>
+
+                  {/* Row 4: Interested In */}
+                  <div>
+                    <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                      Interested In <span className="text-emerald-400">*</span>
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      {INTERESTED_IN_OPTIONS.map((option) => {
+                        const isChecked = formData.interestedIn.includes(option);
+                        return (
+                          <button
+                            type="button"
+                            key={option}
+                            onClick={() => toggleInterestedIn(option)}
+                            className={`p-3 rounded-xl border text-left text-xs font-bold flex items-center justify-between transition-all cursor-pointer ${
+                              isChecked
+                                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/50 shadow-sm'
+                                : 'bg-zinc-900 text-zinc-300 border-white/15 hover:border-white/35 hover:bg-zinc-800'
+                            }`}
+                          >
+                            <span>{option}</span>
+                            <div
+                              className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ml-1.5 ${
+                                isChecked
+                                  ? 'bg-emerald-500 text-black border-emerald-500'
+                                  : 'border-zinc-600 bg-zinc-800'
+                              }`}
+                            >
+                              {isChecked && <Check className="w-3 h-3 text-black stroke-[3]" />}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {errors.interestedIn && (
+                      <p className="text-xs text-rose-400 font-medium mt-1">{errors.interestedIn}</p>
+                    )}
+                  </div>
+
+                  {/* Submit Button */}
+                  <div className="pt-2">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-xl text-base font-bold text-black bg-white hover:bg-zinc-200 shadow-xl transition-all duration-150 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-5 h-5 animate-spin text-black" />
+                          <span>Submitting Demo Request...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Book Free Setup Demo</span>
+                          <ArrowRight className="w-4 h-4 text-black" />
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Privacy / Confidentiality notice */}
+                  <div className="flex items-center justify-center gap-2 text-[11px] text-zinc-400 text-center pt-1">
+                    <ShieldCheck className="w-3.5 h-3.5 text-zinc-500" />
+                    <span>
+                      Your details are strictly confidential.{' '}
+                      {onOpenPrivacy && (
+                        <button
+                          type="button"
+                          onClick={onOpenPrivacy}
+                          className="underline hover:text-white transition-colors cursor-pointer"
+                        >
+                          Privacy Policy
+                        </button>
+                      )}
+                    </span>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>
