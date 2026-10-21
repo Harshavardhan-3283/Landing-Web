@@ -106,6 +106,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
             <div className="relative z-10 space-y-2.5">
               {/* Pricing Presentation & Headline */}
               <div>
+                <span className="text-[11px] sm:text-xs font-semibold text-zinc-400 tracking-wide block mb-1">
+                  Starting from
+                </span>
                 <div className="flex items-baseline gap-2">
                   <span className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-none">
                     ₹3<span className="text-emerald-400 text-lg sm:text-xl font-bold">/min</span>
@@ -117,7 +120,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
 
                 {/* Supporting Description */}
                 <p className="mt-1.5 text-[11px] sm:text-xs text-zinc-300 leading-snug font-normal">
-                  Automate inbound and outbound calls, qualify leads, manage customer follow-ups, and schedule appointments with intelligent AI voice automation built for growing businesses and enterprise operations.
+                  Automate calls, qualify leads, and schedule appointments with AI voice automation for growing businesses.
                 </p>
               </div>
 
