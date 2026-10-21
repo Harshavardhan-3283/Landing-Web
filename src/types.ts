@@ -3,9 +3,10 @@ export interface EnquiryFormData {
   businessName: string;
   mobileNumber: string;
   businessEmail: string;
+  callingRequirements?: string;
+  monthlyLeadVolume?: string;
   description?: string;
   consent?: boolean;
-  monthlyLeadVolume?: string;
   interestedIn?: string[];
   workEmail?: string;
   industry?: string;
@@ -21,12 +22,13 @@ export interface FormErrors {
   businessName?: string;
   mobileNumber?: string;
   businessEmail?: string;
+  callingRequirements?: string;
+  monthlyLeadVolume?: string;
   description?: string;
   consent?: string;
   workEmail?: string;
   industry?: string;
   websiteUrl?: string;
-  monthlyLeadVolume?: string;
   interestedIn?: string;
   interestedServices?: string;
   preferredContact?: string;

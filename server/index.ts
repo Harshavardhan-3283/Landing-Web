@@ -96,8 +96,16 @@ app.post('/api/enquiries', async (req: Request, res: Response): Promise<void> =>
       errors.mobileNumber = 'A valid mobile/contact number with at least 7 digits is required.';
     }
 
-    if (!body.description || body.description.trim().length < 2) {
-      errors.description = 'Please provide a description of your requirements.';
+    const callingReqs = (body.callingRequirements && body.callingRequirements.trim()) || '';
+    const leadVol = (body.monthlyLeadVolume && body.monthlyLeadVolume.trim()) || '';
+    const fullDesc = body.description ? body.description.trim() : [callingReqs, leadVol].filter(Boolean).join(' | ');
+
+    if (!callingReqs && !fullDesc) {
+      errors.callingRequirements = 'Calling requirements description is required.';
+    }
+
+    if (!leadVol && !fullDesc) {
+      errors.monthlyLeadVolume = 'Lead volume & workflow description is required.';
     }
 
     if (body.consent !== true) {
@@ -123,21 +131,21 @@ app.post('/api/enquiries', async (req: Request, res: Response): Promise<void> =>
 
     // 4. Construct clean enquiry record
     const enquiryId = `DEMO-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
-    const desc = body.description ? body.description.trim() : '';
     const newEnquiry: DemoEnquiry = {
       id: enquiryId,
       fullName: body.fullName.trim(),
       businessName: body.businessName.trim(),
       workEmail: body.workEmail.trim().toLowerCase(),
       mobileNumber: body.mobileNumber.trim(),
-      description: desc,
+      description: fullDesc,
+      callingRequirements: callingReqs || fullDesc,
       industry: (body.industry && body.industry.trim()) || 'Lead-Driven Business',
       websiteUrl: body.websiteUrl ? body.websiteUrl.trim() : undefined,
-      monthlyLeadVolume: (body.monthlyLeadVolume && body.monthlyLeadVolume.trim()) || 'Provided in description',
+      monthlyLeadVolume: leadVol || 'Specified in requirements',
       interestedServices: (body.interestedServices && Array.isArray(body.interestedServices) && body.interestedServices.length > 0)
         ? body.interestedServices
-        : ['AI Calling Automation'],
-      additionalRequirements: desc,
+        : [callingReqs || 'AI Calling Automation'],
+      additionalRequirements: fullDesc,
       preferredContact: body.preferredContact || 'WhatsApp',
       consent: true,
       createdAt: new Date().toISOString(),

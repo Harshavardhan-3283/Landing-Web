@@ -6,6 +6,7 @@ export interface DemoEnquiry {
   mobileNumber: string;
   industry: string;
   description?: string;
+  callingRequirements?: string;
   websiteUrl?: string;
   monthlyLeadVolume: string;
   interestedServices: string[];
@@ -25,6 +26,7 @@ export interface EnquirySubmissionInput {
   workEmail: string;
   mobileNumber: string;
   description?: string;
+  callingRequirements?: string;
   industry?: string;
   websiteUrl?: string;
   monthlyLeadVolume?: string;

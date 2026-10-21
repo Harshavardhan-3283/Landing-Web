@@ -8,7 +8,6 @@ import {
   Building,
   Phone,
   Mail,
-  FileText,
   Loader2,
   AlertCircle,
 } from 'lucide-react';
@@ -24,7 +23,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
     businessName: '',
     mobileNumber: '',
     businessEmail: '',
-    description: '',
+    callingRequirements: '',
+    monthlyLeadVolume: '',
     consent: false,
     _hp_company: '',
   });
@@ -63,8 +63,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
       errs.businessEmail = 'Valid business email required.';
     }
 
-    if (!formData.description || formData.description.trim().length < 3) {
-      errs.description = 'Description is required.';
+    if (!formData.callingRequirements || formData.callingRequirements.trim().length < 2) {
+      errs.callingRequirements = 'Calling requirements description is required.';
+    }
+
+    if (!formData.monthlyLeadVolume || formData.monthlyLeadVolume.trim().length < 2) {
+      errs.monthlyLeadVolume = 'Lead volume & workflow description is required.';
     }
 
     if (!formData.consent) {
@@ -104,6 +108,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
     setIsSubmitting(true);
 
     try {
+      const combinedDesc = `${formData.callingRequirements} | Lead Volume & Workflow: ${formData.monthlyLeadVolume}`;
       const response = await fetch('/api/enquiries', {
         method: 'POST',
         headers: {
@@ -114,10 +119,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
           businessName: formData.businessName,
           mobileNumber: formData.mobileNumber,
           workEmail: formData.businessEmail,
-          description: formData.description,
-          additionalRequirements: formData.description,
-          monthlyLeadVolume: 'Provided in description',
-          interestedServices: ['AI Calling Automation'],
+          callingRequirements: formData.callingRequirements,
+          monthlyLeadVolume: formData.monthlyLeadVolume,
+          description: combinedDesc,
+          additionalRequirements: combinedDesc,
+          interestedServices: [formData.callingRequirements || 'AI Calling Automation'],
           industry: 'Lead-Driven Business',
           preferredContact: 'WhatsApp',
           consent: formData.consent,
@@ -153,7 +159,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
       businessName: '',
       mobileNumber: '',
       businessEmail: '',
-      description: '',
+      callingRequirements: '',
+      monthlyLeadVolume: '',
       consent: false,
       _hp_company: '',
     });
@@ -310,7 +317,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
                   {/* Row 1: Full Name & Business Name */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label htmlFor="heroFullName" className="block text-[11px] font-bold text-zinc-300 mb-1">
+                      <label htmlFor="heroFullName" className="block text-[13px] font-medium text-zinc-200 mb-1">
                         Full Name <span className="text-emerald-400">*</span>
                       </label>
                       <div className="relative">
@@ -336,7 +343,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
                     </div>
 
                     <div>
-                      <label htmlFor="heroBusinessName" className="block text-[11px] font-bold text-zinc-300 mb-1">
+                      <label htmlFor="heroBusinessName" className="block text-[13px] font-medium text-zinc-200 mb-1">
                         Business Name <span className="text-emerald-400">*</span>
                       </label>
                       <div className="relative">
@@ -365,7 +372,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
                   {/* Row 2: Mobile Number & Business Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label htmlFor="heroMobileNumber" className="block text-[11px] font-bold text-zinc-300 mb-1">
+                      <label htmlFor="heroMobileNumber" className="block text-[13px] font-medium text-zinc-200 mb-1">
                         Mobile Number <span className="text-emerald-400">*</span>
                       </label>
                       <div className="relative">
@@ -391,7 +398,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
                     </div>
 
                     <div>
-                      <label htmlFor="heroBusinessEmail" className="block text-[11px] font-bold text-zinc-300 mb-1">
+                      <label htmlFor="heroBusinessEmail" className="block text-[13px] font-medium text-zinc-200 mb-1">
                         Business Email <span className="text-emerald-400">*</span>
                       </label>
                       <div className="relative">
@@ -417,34 +424,53 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
                     </div>
                   </div>
 
-                  {/* Row 3: Description / Requirements Box */}
-                  <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <label htmlFor="heroDescription" className="block text-[11px] font-bold text-zinc-300">
-                        Description / Requirements <span className="text-emerald-400">*</span>
+                  {/* Row 3: Two Types of Requirements Description Boxes */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <label htmlFor="heroCallingRequirements" className="block text-[13px] font-medium text-zinc-200 mb-1">
+                        Calling Requirements <span className="text-emerald-400">*</span>
                       </label>
-                      <span className="text-[10px] text-zinc-400 font-mono">Mandatory</span>
-                    </div>
-                    <div className="relative">
-                      <FileText className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-3" />
                       <textarea
-                        id="heroDescription"
-                        name="description"
-                        rows={3}
-                        value={formData.description}
+                        id="heroCallingRequirements"
+                        name="callingRequirements"
+                        rows={2}
+                        value={formData.callingRequirements}
                         onChange={handleInputChange}
-                        placeholder="Tell us about your calling needs, monthly volume, current tools, or workflow requirements..."
-                        className={`w-full pl-9 pr-3 py-2.5 rounded-xl bg-zinc-900 border text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors resize-none leading-relaxed ${
-                          errors.description
+                        placeholder="e.g. Inbound receptionist, outbound lead vetting, WhatsApp brochures..."
+                        className={`w-full px-3 py-2 rounded-xl bg-zinc-900 border text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors resize-none leading-relaxed ${
+                          errors.callingRequirements
                             ? 'border-rose-500 bg-rose-950/20 text-rose-200'
                             : 'border-white/15 focus:border-white focus:ring-1 focus:ring-white/30'
                         }`}
                         required
                       />
+                      {errors.callingRequirements && (
+                        <p className="text-[10px] text-rose-400 font-medium mt-0.5">{errors.callingRequirements}</p>
+                      )}
                     </div>
-                    {errors.description && (
-                      <p className="text-[10px] text-rose-400 font-medium mt-0.5">{errors.description}</p>
-                    )}
+
+                    <div>
+                      <label htmlFor="heroLeadVolume" className="block text-[13px] font-medium text-zinc-200 mb-1">
+                        Lead Volume &amp; Workflow <span className="text-emerald-400">*</span>
+                      </label>
+                      <textarea
+                        id="heroLeadVolume"
+                        name="monthlyLeadVolume"
+                        rows={2}
+                        value={formData.monthlyLeadVolume}
+                        onChange={handleInputChange}
+                        placeholder="e.g. 100–500 leads/month, current CRM or telephony tools used..."
+                        className={`w-full px-3 py-2 rounded-xl bg-zinc-900 border text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors resize-none leading-relaxed ${
+                          errors.monthlyLeadVolume
+                            ? 'border-rose-500 bg-rose-950/20 text-rose-200'
+                            : 'border-white/15 focus:border-white focus:ring-1 focus:ring-white/30'
+                        }`}
+                        required
+                      />
+                      {errors.monthlyLeadVolume && (
+                        <p className="text-[10px] text-rose-400 font-medium mt-0.5">{errors.monthlyLeadVolume}</p>
+                      )}
+                    </div>
                   </div>
 
                   {/* Row 4: Agree Checkbox */}
@@ -459,18 +485,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
                         className="mt-0.5 w-4 h-4 rounded border-white/20 bg-zinc-900 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-zinc-950 cursor-pointer"
                         required
                       />
-                      <span className="text-[11px] text-zinc-300 leading-snug">
+                      <span className="text-xs font-normal text-zinc-300 leading-snug">
                         I agree to the{' '}
                         {onOpenPrivacy ? (
                           <button
                             type="button"
                             onClick={onOpenPrivacy}
-                            className="text-white font-bold underline hover:text-emerald-400 transition-colors cursor-pointer"
+                            className="text-white font-semibold underline hover:text-emerald-400 transition-colors cursor-pointer"
                           >
                             Privacy Policy
                           </button>
                         ) : (
-                          <span className="text-white font-bold underline">Privacy Policy</span>
+                          <span className="text-white font-semibold underline">Privacy Policy</span>
                         )}{' '}
                         and authorize DevDoes to contact me for the setup demo. <span className="text-emerald-400">*</span>
                       </span>
@@ -503,7 +529,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
 
                   {/* Footer mandatory note */}
                   <div className="text-center pt-0.5">
-                    <span className="text-[10px] text-zinc-500 font-medium">
+                    <span className="text-[11px] text-zinc-400 font-normal">
                       🔒 All fields above are mandatory. Your details are strictly confidential.
                     </span>
                   </div>
