@@ -98,7 +98,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
 
         {/* Right Column: Premium Services & Pricing Card */}
         <div id="hero-card" className="w-full max-w-md lg:max-w-[420px] xl:max-w-[450px] shrink-0">
-          <div className="relative rounded-2xl bg-zinc-900/80 backdrop-blur-xl border border-zinc-700/60 p-4 sm:p-5 shadow-2xl shadow-black/25 overflow-hidden text-left text-white">
+          <div className="relative rounded-2xl bg-zinc-950 border border-white/20 p-4 sm:p-5 shadow-2xl shadow-black/50 overflow-hidden text-left text-white">
             <div className="relative z-10 space-y-2.5">
               {/* Pricing Presentation & Headline */}
               <div>
