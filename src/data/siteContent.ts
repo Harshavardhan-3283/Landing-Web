@@ -244,58 +244,58 @@ export const KEY_FEATURES = [
 
 export const INDUSTRIES = [
   {
-    id: 'healthcare',
-    title: 'Hospitals & Clinics',
-    icon: 'HeartPulse',
-    problemSolved: 'Missed patient enquiries & high no-show consultation rates',
-    workflowDescription:
-      'Instantly calls patients who request appointments, confirms department preferences, answers basic clinic timings, and locks in appointment slots.',
-    tags: ['Patient Booking', 'Department Routing', 'Doctor Calendars'],
-  },
-  {
     id: 'real-estate',
-    title: 'Real Estate Agencies',
+    title: 'Real Estate & Property',
     icon: 'Building2',
     problemSolved: 'Property portal leads cooling down before agent follow-up',
     workflowDescription:
-      'Calls property seekers within 60 seconds of portal form submission, clarifies budget/location preferences, and books site visits for sales agents.',
-    tags: ['Site Visit Booking', 'Budget Qualification', 'Project Inquiries'],
+      'Automatically connect with property enquiries, qualify budgets and location preferences, and schedule site visits to help sales teams convert prospects faster.',
+    tags: ['Lead Qualification', 'Site Visit Booking', 'Instant Follow-ups'],
+  },
+  {
+    id: 'healthcare',
+    title: 'Hospitals & Healthcare',
+    icon: 'HeartPulse',
+    problemSolved: 'Missed patient enquiries & high no-show consultation rates',
+    workflowDescription:
+      'Handle patient enquiries, assist with department selection, and schedule appointments efficiently while reducing the workload on front-desk teams.',
+    tags: ['Patient Booking', 'Department Routing', 'Appointment Reminders'],
   },
   {
     id: 'education',
-    title: 'Education & Training Institutes',
+    title: 'Education & Training',
     icon: 'GraduationCap',
     problemSolved: 'Manual counseling queues & slow student admission follow-ups',
     workflowDescription:
-      'Engages prospective students who download course syllabi, answers batch timing questions, and coordinates academic counseling sessions.',
-    tags: ['Admissions Intake', 'Course Inquiries', 'Counseling Slots'],
+      'Follow up with prospective students, answer course enquiries, share batch information, and schedule counselling sessions to support admissions.',
+    tags: ['Admissions Intake', 'Course Enquiries', 'Counselling Booking'],
   },
   {
     id: 'sales-support',
-    title: 'Sales & Customer Support Teams',
+    title: 'Sales & Customer Support',
     icon: 'Headphones',
     problemSolved: 'SDR bandwidth strained by cold calls and repetitive lead vetting',
     workflowDescription:
-      'Performs first-touch qualification, filters spam or non-serious submissions, and escalates high-intent prospects directly to human reps.',
-    tags: ['Lead Qualification', 'Warm Transfers', 'CRM Sync'],
+      'Automate inbound calls, qualify prospects, and manage enquiry follow-ups while keeping call outcomes organized and synchronized with existing CRM systems.',
+    tags: ['Inbound Calls', 'Lead Qualification', 'CRM Sync'],
   },
   {
-    id: 'service-businesses',
-    title: 'Service-Based Businesses',
+    id: 'home-services',
+    title: 'Home & Professional Services',
     icon: 'Wrench',
     problemSolved: 'Lost customer estimates & uncoordinated callback requests',
     workflowDescription:
-      'Handles urgent service estimate enquiries for home contractors, HVAC, legal, and financial services, scheduling assessment visits quickly.',
-    tags: ['Estimate Scheduling', 'Emergency Triage', 'Direct Callbacks'],
+      'Respond to service enquiries, understand customer requirements, coordinate estimate visits, and schedule callbacks to help service teams respond faster.',
+    tags: ['Estimate Requests', 'Appointment Booking', 'Scheduled Callbacks'],
   },
   {
     id: 'other-lead-driven',
-    title: 'Other Lead-Driven Businesses',
+    title: 'Other Lead-Driven Industries',
     icon: 'Sparkles',
     problemSolved: 'Delayed outreach across digital marketing ad campaigns',
     workflowDescription:
-      'Adaptable for automotive dealerships, event registrations, fitness clubs, and high-ticket service funnels requiring rapid lead contact.',
-    tags: ['High Adaptability', 'Ad Campaign Sync', 'Flexible Workflows'],
+      'Adapt AI calling workflows for dealerships, financial services, event registrations, fitness businesses, and other organizations that depend on timely customer follow-ups.',
+    tags: ['Custom Workflows', 'Lead Follow-ups', 'Flexible Integration'],
   },
 ];
 

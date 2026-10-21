@@ -45,20 +45,20 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-black border-t border-white/10 pt-16 pb-12 text-zinc-400 font-sans relative">
+    <footer className="bg-black border-t border-white/10 pt-10 sm:pt-12 pb-8 text-zinc-400 font-sans relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 pb-8 border-b border-white/10">
           {/* Brand info */}
-          <div className="lg:col-span-5 space-y-4">
-            <BrandLogo size="md" variant="light" />
-            <p className="text-sm text-zinc-300 leading-relaxed max-w-sm pt-2">
+          <div className="lg:col-span-5 space-y-3">
+            <BrandLogo size="sm" variant="light" />
+            <p className="text-xs text-zinc-300 leading-relaxed max-w-sm pt-1">
               DevDoes AI Calling CRM is an enterprise-grade autonomous lead follow-up platform that automates customer communication through AI voice calls, WhatsApp messages, and direct calendar scheduling.
             </p>
-            <div className="pt-2">
+            <div className="pt-1">
               <button
                 type="button"
                 onClick={onOpenDemo}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-all border border-white"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-all border border-white cursor-pointer"
               >
                 <span>Book a Free Demonstration</span>
               </button>
@@ -66,11 +66,11 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Navigation Links */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+          <div className="lg:col-span-2 space-y-2.5">
+            <h4 className="text-[11px] font-bold text-white uppercase tracking-wider font-mono">
               Navigation
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-1.5 text-xs">
               {navLinks.map((link) => (
                 <li key={link.label}>
                   <a
@@ -86,11 +86,11 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Features */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+          <div className="lg:col-span-3 space-y-2.5">
+            <h4 className="text-[11px] font-bold text-white uppercase tracking-wider font-mono">
               Capabilities
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-1.5 text-xs">
               {featureLinks.map((feat) => (
                 <li key={feat.label}>
                   <a
@@ -106,15 +106,15 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Contact & Team Portal */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+          <div className="lg:col-span-2 space-y-2.5">
+            <h4 className="text-[11px] font-bold text-white uppercase tracking-wider font-mono">
               Enquiry &amp; Support
             </h4>
-            <div className="space-y-2 text-xs text-zinc-400">
+            <div className="space-y-1.5 text-xs text-zinc-400">
               <p className="leading-relaxed">
                 Connect directly through our enquiry form to schedule a tailored walkthrough.
               </p>
-              <div className="pt-2">
+              <div className="pt-1.5">
                 <a
                   href="#demo-form"
                   onClick={(e) => handleLinkClick(e, '#demo-form')}
@@ -125,11 +125,11 @@ export const Footer: React.FC<FooterProps> = ({
               </div>
 
               {/* Discreet Business Team Portal Link */}
-              <div className="pt-4 border-t border-white/10">
+              <div className="pt-3 border-t border-white/10">
                 <button
                   type="button"
                   onClick={onOpenTeamPortal}
-                  className="flex items-center gap-1.5 text-[11px] text-zinc-500 hover:text-white transition-colors"
+                  className="flex items-center gap-1.5 text-[11px] text-zinc-500 hover:text-white transition-colors cursor-pointer"
                   title="DevDoes Team Submissions Viewer"
                 >
                   <Lock className="w-3 h-3 text-zinc-500" />
@@ -141,7 +141,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-4 text-zinc-500">
             <span>&copy; {new Date().getFullYear()} DevDoes AI Calling CRM. All rights reserved.</span>
             <span>•</span>
