@@ -160,18 +160,6 @@ export const Industries: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
             );
           })}
         </div>
-
-        {/* Bottom CTA Button */}
-        <div className="mt-12 text-center">
-          <button
-            type="button"
-            onClick={onOpenDemo}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-white bg-black hover:bg-zinc-800 transition-all border border-black shadow-md hover:shadow-blue-500/20"
-          >
-            <span>Discuss Your Industry Workflow</span>
-            <ArrowRight className="w-4 h-4 text-white" />
-          </button>
-        </div>
       </div>
     </section>
   );
