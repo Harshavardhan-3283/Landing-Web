@@ -74,7 +74,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
       errs.monthlyLeadVolume = 'Please select your approximate monthly lead volume.';
     }
 
-    if (formData.interestedIn.length === 0) {
+    if (!formData.interestedIn || formData.interestedIn.length === 0) {
       errs.interestedIn = 'Please select at least one area of interest.';
     }
 
@@ -96,10 +96,11 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
 
   const toggleInterestedIn = (option: string) => {
     setFormData((prev) => {
-      const exists = prev.interestedIn.includes(option);
+      const list = prev.interestedIn || [];
+      const exists = list.includes(option);
       const updated = exists
-        ? prev.interestedIn.filter((item) => item !== option)
-        : [...prev.interestedIn, option];
+        ? list.filter((item) => item !== option)
+        : [...list, option];
       return { ...prev, interestedIn: updated };
     });
 
@@ -319,7 +320,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                       What Happens Next:
                     </h4>
                     <p>1. Our voice architect reviews your setup requirements.</p>
-                    <p>2. We build a live call simulation tailored to {formData.interestedIn.join(', ')}.</p>
+                    <p>2. We build a live call simulation tailored to {formData.interestedIn?.join(', ') || 'your workflow'}.</p>
                     <p>3. We reach out via WhatsApp/Phone to schedule your walkthrough.</p>
                   </div>
 
@@ -506,7 +507,7 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       {INTERESTED_IN_OPTIONS.map((option) => {
-                        const isChecked = formData.interestedIn.includes(option);
+                        const isChecked = Boolean(formData.interestedIn?.includes(option));
                         return (
                           <button
                             type="button"

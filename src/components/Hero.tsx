@@ -8,12 +8,9 @@ import {
   Building,
   Phone,
   Mail,
+  FileText,
   Loader2,
   AlertCircle,
-  ShieldCheck,
-  Check,
-  PhoneIncoming,
-  PhoneOutgoing,
 } from 'lucide-react';
 import type { EnquiryFormData, FormErrors } from '../types';
 
@@ -21,21 +18,14 @@ interface HeroProps {
   onOpenPrivacy?: () => void;
 }
 
-const MONTHLY_LEAD_VOLUME_OPTIONS = [
-  'Below 100 leads',
-  '100–500 leads',
-  '500–1,000 leads',
-  '1,000+ leads',
-];
-
 export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
   const [formData, setFormData] = useState<EnquiryFormData>({
     fullName: '',
     businessName: '',
     mobileNumber: '',
     businessEmail: '',
-    monthlyLeadVolume: '',
-    interestedIn: ['Inbound AI Calling'],
+    description: '',
+    consent: false,
     _hp_company: '',
   });
 
@@ -73,12 +63,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
       errs.businessEmail = 'Valid business email required.';
     }
 
-    if (!formData.monthlyLeadVolume) {
-      errs.monthlyLeadVolume = 'Please select monthly lead volume.';
+    if (!formData.description || formData.description.trim().length < 3) {
+      errs.description = 'Description is required.';
     }
 
-    if (formData.interestedIn.length === 0) {
-      errs.interestedIn = 'Please select at least one option.';
+    if (!formData.consent) {
+      errs.consent = 'You must agree before submitting.';
     }
 
     setErrors(errs);
@@ -86,36 +76,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
   };
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const target = e.target;
+    const { name, value } = target;
+    if (target.type === 'checkbox') {
+      const checked = (target as HTMLInputElement).checked;
+      setFormData((prev) => ({ ...prev, [name]: checked }));
+    } else {
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    }
 
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
     setApiErrorMessage(null);
-  };
-
-  const toggleInterestedIn = (option: string) => {
-    setFormData((prev) => {
-      const exists = prev.interestedIn.includes(option);
-      const updated = exists
-        ? prev.interestedIn.filter((item) => item !== option)
-        : [...prev.interestedIn, option];
-      return { ...prev, interestedIn: updated };
-    });
-
-    if (errors.interestedIn) {
-      setErrors((prev) => ({ ...prev, interestedIn: undefined }));
-    }
-  };
-
-  const selectLeadVolume = (volume: string) => {
-    setFormData((prev) => ({ ...prev, monthlyLeadVolume: volume }));
-    if (errors.monthlyLeadVolume) {
-      setErrors((prev) => ({ ...prev, monthlyLeadVolume: undefined }));
-    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -139,11 +114,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
           businessName: formData.businessName,
           mobileNumber: formData.mobileNumber,
           workEmail: formData.businessEmail,
-          monthlyLeadVolume: formData.monthlyLeadVolume,
-          interestedServices: formData.interestedIn,
+          description: formData.description,
+          additionalRequirements: formData.description,
+          monthlyLeadVolume: 'Provided in description',
+          interestedServices: ['AI Calling Automation'],
           industry: 'Lead-Driven Business',
           preferredContact: 'WhatsApp',
-          consent: true,
+          consent: formData.consent,
           _hp_company: formData._hp_company,
           sourcePage: window.location.href,
         }),
@@ -176,8 +153,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
       businessName: '',
       mobileNumber: '',
       businessEmail: '',
-      monthlyLeadVolume: '',
-      interestedIn: ['Inbound AI Calling'],
+      description: '',
+      consent: false,
       _hp_company: '',
     });
     setErrors({});
@@ -230,7 +207,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
               </div>
 
               {/* Turn-key Setup Highlight: Up to Full Setup at Once */}
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
                     <Sparkles className="w-4 h-4 text-blue-400" />
@@ -440,127 +417,66 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
                     </div>
                   </div>
 
-                  {/* Row 3: Monthly Lead Volume */}
+                  {/* Row 3: Description / Requirements Box */}
                   <div>
-                    <label className="block text-[11px] font-bold text-zinc-300 mb-1">
-                      Monthly Lead Volume <span className="text-emerald-400">*</span>
-                    </label>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {MONTHLY_LEAD_VOLUME_OPTIONS.map((vol) => {
-                        const isSelected = formData.monthlyLeadVolume === vol;
-                        return (
-                          <button
-                            type="button"
-                            key={vol}
-                            onClick={() => selectLeadVolume(vol)}
-                            className={`py-1.5 px-2 rounded-lg border text-[11px] font-bold text-center transition-all cursor-pointer ${
-                              isSelected
-                                ? 'bg-white text-black border-white shadow-xs'
-                                : 'bg-zinc-900 text-zinc-300 border-white/15 hover:border-white/35 hover:bg-zinc-800'
-                            }`}
-                          >
-                            <span>{vol}</span>
-                          </button>
-                        );
-                      })}
+                    <div className="flex items-center justify-between mb-1">
+                      <label htmlFor="heroDescription" className="block text-[11px] font-bold text-zinc-300">
+                        Description / Requirements <span className="text-emerald-400">*</span>
+                      </label>
+                      <span className="text-[10px] text-zinc-400 font-mono">Mandatory</span>
                     </div>
-                    {errors.monthlyLeadVolume && (
-                      <p className="text-[10px] text-rose-400 font-medium mt-0.5">{errors.monthlyLeadVolume}</p>
+                    <div className="relative">
+                      <FileText className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-3" />
+                      <textarea
+                        id="heroDescription"
+                        name="description"
+                        rows={3}
+                        value={formData.description}
+                        onChange={handleInputChange}
+                        placeholder="Tell us about your calling needs, monthly volume, current tools, or workflow requirements..."
+                        className={`w-full pl-9 pr-3 py-2.5 rounded-xl bg-zinc-900 border text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors resize-none leading-relaxed ${
+                          errors.description
+                            ? 'border-rose-500 bg-rose-950/20 text-rose-200'
+                            : 'border-white/15 focus:border-white focus:ring-1 focus:ring-white/30'
+                        }`}
+                        required
+                      />
+                    </div>
+                    {errors.description && (
+                      <p className="text-[10px] text-rose-400 font-medium mt-0.5">{errors.description}</p>
                     )}
                   </div>
 
-                  {/* Row 4: Interested In */}
-                  <div>
-                    <label className="block text-[11px] font-bold text-zinc-300 mb-1.5">
-                      Interested In <span className="text-emerald-400">*</span>
+                  {/* Row 4: Agree Checkbox */}
+                  <div className="pt-0.5">
+                    <label className="flex items-start gap-2.5 cursor-pointer select-none group">
+                      <input
+                        type="checkbox"
+                        id="heroConsent"
+                        name="consent"
+                        checked={formData.consent}
+                        onChange={handleInputChange}
+                        className="mt-0.5 w-4 h-4 rounded border-white/20 bg-zinc-900 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-zinc-950 cursor-pointer"
+                        required
+                      />
+                      <span className="text-[11px] text-zinc-300 leading-snug">
+                        I agree to the{' '}
+                        {onOpenPrivacy ? (
+                          <button
+                            type="button"
+                            onClick={onOpenPrivacy}
+                            className="text-white font-bold underline hover:text-emerald-400 transition-colors cursor-pointer"
+                          >
+                            Privacy Policy
+                          </button>
+                        ) : (
+                          <span className="text-white font-bold underline">Privacy Policy</span>
+                        )}{' '}
+                        and authorize DevDoes to contact me for the setup demo. <span className="text-emerald-400">*</span>
+                      </span>
                     </label>
-                    <div className="grid grid-cols-2 gap-2">
-                      {/* Option 1: Inbound AI Calling */}
-                      <button
-                        type="button"
-                        onClick={() => toggleInterestedIn('Inbound AI Calling')}
-                        className={`py-2 px-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
-                          formData.interestedIn.includes('Inbound AI Calling')
-                            ? 'bg-emerald-500/15 text-white border-emerald-400 shadow-sm'
-                            : 'bg-zinc-900/90 text-zinc-300 border-white/15 hover:border-white/30 hover:bg-zinc-800'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 min-w-0">
-                          <PhoneIncoming className={`w-3.5 h-3.5 shrink-0 ${formData.interestedIn.includes('Inbound AI Calling') ? 'text-emerald-400' : 'text-zinc-400'}`} />
-                          <span className="truncate">Inbound Calling</span>
-                        </div>
-                        <div
-                          className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ml-1.5 ${
-                            formData.interestedIn.includes('Inbound AI Calling')
-                              ? 'bg-emerald-500 text-black border-emerald-400'
-                              : 'border-zinc-600 bg-zinc-800'
-                          }`}
-                        >
-                          {formData.interestedIn.includes('Inbound AI Calling') && (
-                            <Check className="w-2.5 h-2.5 text-black stroke-[3]" />
-                          )}
-                        </div>
-                      </button>
-
-                      {/* Option 2: Outbound AI Calling */}
-                      <button
-                        type="button"
-                        onClick={() => toggleInterestedIn('Outbound AI Calling')}
-                        className={`py-2 px-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
-                          formData.interestedIn.includes('Outbound AI Calling')
-                            ? 'bg-emerald-500/15 text-white border-emerald-400 shadow-sm'
-                            : 'bg-zinc-900/90 text-zinc-300 border-white/15 hover:border-white/30 hover:bg-zinc-800'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 min-w-0">
-                          <PhoneOutgoing className={`w-3.5 h-3.5 shrink-0 ${formData.interestedIn.includes('Outbound AI Calling') ? 'text-emerald-400' : 'text-zinc-400'}`} />
-                          <span className="truncate">Outbound Calling</span>
-                        </div>
-                        <div
-                          className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ml-1.5 ${
-                            formData.interestedIn.includes('Outbound AI Calling')
-                              ? 'bg-emerald-500 text-black border-emerald-400'
-                              : 'border-zinc-600 bg-zinc-800'
-                          }`}
-                        >
-                          {formData.interestedIn.includes('Outbound AI Calling') && (
-                            <Check className="w-2.5 h-2.5 text-black stroke-[3]" />
-                          )}
-                        </div>
-                      </button>
-
-                      {/* Option 3: Complete AI Calling CRM (Full Width) */}
-                      <button
-                        type="button"
-                        onClick={() => toggleInterestedIn('Complete AI Calling CRM')}
-                        className={`col-span-2 py-2 px-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
-                          formData.interestedIn.includes('Complete AI Calling CRM')
-                            ? 'bg-emerald-500/15 text-white border-emerald-400 shadow-sm'
-                            : 'bg-zinc-900/90 text-zinc-300 border-white/15 hover:border-white/30 hover:bg-zinc-800'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <Sparkles className={`w-3.5 h-3.5 shrink-0 ${formData.interestedIn.includes('Complete AI Calling CRM') ? 'text-emerald-400' : 'text-blue-400'}`} />
-                          <span className="font-bold">Complete AI Calling CRM</span>
-                          <span className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-white/10 text-zinc-300 border border-white/10">
-                            Full Suite
-                          </span>
-                        </div>
-                        <div
-                          className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ml-1.5 ${
-                            formData.interestedIn.includes('Complete AI Calling CRM')
-                              ? 'bg-emerald-500 text-black border-emerald-400'
-                              : 'border-zinc-600 bg-zinc-800'
-                          }`}
-                        >
-                          {formData.interestedIn.includes('Complete AI Calling CRM') && (
-                            <Check className="w-2.5 h-2.5 text-black stroke-[3]" />
-                          )}
-                        </div>
-                      </button>
-                    </div>
-                    {errors.interestedIn && (
-                      <p className="text-[10px] text-rose-400 font-medium mt-0.5">{errors.interestedIn}</p>
+                    {errors.consent && (
+                      <p className="text-[10px] text-rose-400 font-medium mt-1">{errors.consent}</p>
                     )}
                   </div>
 
@@ -585,20 +501,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPrivacy }) => {
                     </button>
                   </div>
 
-                  {/* Privacy / Confidentiality notice */}
-                  <div className="flex items-center justify-center gap-1.5 text-[10px] text-zinc-400 text-center pt-0.5">
-                    <ShieldCheck className="w-3 h-3 text-zinc-500" />
-                    <span>
-                      Details strictly confidential.{' '}
-                      {onOpenPrivacy && (
-                        <button
-                          type="button"
-                          onClick={onOpenPrivacy}
-                          className="underline hover:text-white transition-colors cursor-pointer"
-                        >
-                          Privacy Policy
-                        </button>
-                      )}
+                  {/* Footer mandatory note */}
+                  <div className="text-center pt-0.5">
+                    <span className="text-[10px] text-zinc-500 font-medium">
+                      🔒 All fields above are mandatory. Your details are strictly confidential.
                     </span>
                   </div>
                 </form>

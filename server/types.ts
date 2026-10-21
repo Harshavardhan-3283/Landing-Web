@@ -5,6 +5,7 @@ export interface DemoEnquiry {
   workEmail: string;
   mobileNumber: string;
   industry: string;
+  description?: string;
   websiteUrl?: string;
   monthlyLeadVolume: string;
   interestedServices: string[];
@@ -23,12 +24,13 @@ export interface EnquirySubmissionInput {
   businessName: string;
   workEmail: string;
   mobileNumber: string;
-  industry: string;
+  description?: string;
+  industry?: string;
   websiteUrl?: string;
-  monthlyLeadVolume: string;
-  interestedServices: string[];
+  monthlyLeadVolume?: string;
+  interestedServices?: string[];
   additionalRequirements?: string;
-  preferredContact: 'Phone' | 'WhatsApp' | 'Email';
+  preferredContact?: 'Phone' | 'WhatsApp' | 'Email';
   consent: boolean;
   sourcePage?: string;
   _hp_company?: string; // Honeypot field for spam prevention

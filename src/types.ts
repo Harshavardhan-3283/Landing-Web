@@ -3,15 +3,16 @@ export interface EnquiryFormData {
   businessName: string;
   mobileNumber: string;
   businessEmail: string;
-  monthlyLeadVolume: string;
-  interestedIn: string[];
+  description?: string;
+  consent?: boolean;
+  monthlyLeadVolume?: string;
+  interestedIn?: string[];
   workEmail?: string;
   industry?: string;
   websiteUrl?: string;
   interestedServices?: string[];
   additionalRequirements?: string;
   preferredContact?: 'Phone' | 'WhatsApp' | 'Email';
-  consent?: boolean;
   _hp_company: string; // Honeypot
 }
 
@@ -20,6 +21,8 @@ export interface FormErrors {
   businessName?: string;
   mobileNumber?: string;
   businessEmail?: string;
+  description?: string;
+  consent?: string;
   workEmail?: string;
   industry?: string;
   websiteUrl?: string;
@@ -27,7 +30,6 @@ export interface FormErrors {
   interestedIn?: string;
   interestedServices?: string;
   preferredContact?: string;
-  consent?: string;
   general?: string;
 }
 
