@@ -283,55 +283,67 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenDemo, onOpenPrivac
                     isHovered ? 'z-20' : isAnyHovered ? 'opacity-90 z-10' : 'z-10'
                   }`}
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-6 w-full">
-                    {/* Left Block: Index Number + Icon + Heading + Description */}
-                    <div className="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0">
-                      {/* Index Number */}
-                      <span className="font-mono text-xs sm:text-sm font-bold text-zinc-400 group-hover:text-black transition-colors w-5 shrink-0 pt-0.5">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
+                  <div className="flex flex-col gap-2 w-full">
+                    {/* Top Row: Index + Icon + Heading + Tags (straight to heading) + Action Arrow */}
+                    <div className="flex items-center justify-between gap-3 w-full">
+                      {/* Left Block: Index Number + Icon + Heading + Tags */}
+                      <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 flex-wrap">
+                        {/* Index Number */}
+                        <span className="font-mono text-xs sm:text-sm font-bold text-zinc-400 group-hover:text-black transition-colors w-5 shrink-0">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
 
-                      {/* Content Column */}
-                      <div className="flex-1 min-w-0">
-                        {/* Row 1: Icon + Heading */}
-                        <div className="flex items-center gap-2">
-                          <div
-                            className={`w-7 h-7 rounded-lg ${style.iconBg} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 shadow-xs`}
-                          >
-                            <Icon className={`w-3.5 h-3.5 ${style.iconText}`} />
-                          </div>
-
-                          <h3 className="text-sm sm:text-base font-bold text-black tracking-tight">
-                            {ind.title}
-                          </h3>
+                        {/* Icon */}
+                        <div
+                          className={`w-7 h-7 rounded-lg ${style.iconBg} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 shadow-xs`}
+                        >
+                          <Icon className={`w-3.5 h-3.5 ${style.iconText}`} />
                         </div>
 
-                        {/* Row 2: Workflow Description */}
-                        <p className="mt-1 text-xs text-zinc-600 group-hover:text-zinc-900 font-normal leading-relaxed transition-colors">
-                          {ind.workflowDescription}
-                        </p>
-                      </div>
-                    </div>
+                        {/* Heading */}
+                        <h3 className="text-sm sm:text-base font-bold text-black tracking-tight whitespace-nowrap">
+                          {ind.title}
+                        </h3>
 
-                    {/* Right Block: Feature Tags + Action Arrow */}
-                    <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-1 sm:pt-0 pl-7 sm:pl-0">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {ind.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200 shadow-xs whitespace-nowrap group-hover:border-zinc-300 group-hover:text-black group-hover:bg-zinc-200/70 transition-all"
-                          >
-                            {tag}
-                          </span>
-                        ))}
+                        {/* Tags straight to the heading */}
+                        <div className="hidden sm:flex items-center gap-1.5 flex-wrap ml-1">
+                          {ind.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200 shadow-xs whitespace-nowrap group-hover:border-zinc-300 group-hover:text-black group-hover:bg-zinc-200/70 transition-all"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
                       </div>
 
+                      {/* Far Right: Action Arrow */}
                       <div
                         aria-hidden="true"
-                        className="w-7 h-7 rounded-full bg-zinc-100 border border-zinc-300/80 flex items-center justify-center text-zinc-700 group-hover:text-white group-hover:border-black group-hover:bg-black group-hover:translate-x-0.5 transition-all shrink-0 shadow-xs"
+                        className="w-7 h-7 rounded-full bg-zinc-100 border border-zinc-300/80 flex items-center justify-center text-zinc-700 group-hover:text-white group-hover:border-black group-hover:bg-black group-hover:translate-x-0.5 transition-all shrink-0 shadow-xs ml-1"
                       >
                         <ArrowRight className="w-3 h-3" />
                       </div>
+                    </div>
+
+                    {/* Mobile Tags (visible on small mobile screens below heading) */}
+                    <div className="flex sm:hidden items-center gap-1.5 flex-wrap pl-7">
+                      {ind.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[9.5px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200 shadow-xs whitespace-nowrap"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Bottom Row: Description spanning full width from left to right */}
+                    <div className="pl-7 sm:pl-8 pr-1 sm:pr-2 w-full">
+                      <p className="text-xs sm:text-[13px] text-zinc-600 group-hover:text-zinc-900 font-normal leading-relaxed transition-colors w-full">
+                        {ind.workflowDescription}
+                      </p>
                     </div>
                   </div>
                 </div>
