@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   ArrowDown,
-  Sparkles,
   ArrowRight,
   CheckCircle2,
 } from 'lucide-react';
@@ -105,17 +104,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
         <div id="hero-card" className="w-full max-w-md lg:max-w-[420px] xl:max-w-[450px] shrink-0">
           <div className="relative rounded-2xl bg-zinc-950 border border-white/20 p-4 sm:p-5 shadow-2xl shadow-black/50 overflow-hidden text-left text-white">
             <div className="relative z-10 space-y-2.5">
-              {/* Category Pill & Status Tag */}
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/25 flex items-center gap-1">
-                  <Sparkles className="w-2.5 h-2.5 text-emerald-400" />
-                  Services &amp; Pricing
-                </span>
-                <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full">
-                  Starting at ₹3/min
-                </span>
-              </div>
-
               {/* Pricing Presentation & Headline */}
               <div>
                 <div className="flex items-baseline gap-2">
@@ -136,11 +124,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
               {/* Divider */}
               <div className="border-t border-white/10" />
 
-              {/* 5 Services Included */}
+              {/* Services Included */}
               <div className="space-y-1.5">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-semibold flex items-center justify-between">
-                  <span>Services Included</span>
-                  <span className="text-[9px] text-zinc-500 lowercase">5 capabilities</span>
+                <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">
+                  Services Included
                 </div>
 
                 <ul className="space-y-1 text-xs text-zinc-300">
@@ -156,13 +143,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
                 </ul>
               </div>
 
-              {/* Short Disclaimer & Distinguishing Usage Rate */}
-              <div className="space-y-0.5 pt-1.5 border-t border-white/10 text-[9.5px] sm:text-[10px] text-zinc-400 leading-snug">
+              {/* Short Disclaimer */}
+              <div className="pt-1.5 border-t border-white/10 text-[9.5px] sm:text-[10px] text-zinc-400 leading-snug">
                 <p>
                   * <strong className="text-zinc-300">Disclaimer:</strong> Final pricing depends on call volume, AI configuration, integrations, and applicable usage charges.
-                </p>
-                <p className="text-zinc-500 text-[9px]">
-                  Starting usage rate covers active call minutes. Additional setup, platform, telephony, or integration charges are scoped per deployment.
                 </p>
               </div>
 

@@ -216,9 +216,6 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                     <span className="text-5xl sm:text-6xl font-black text-white tracking-tight">
                       ₹3<span className="text-emerald-400 text-2xl sm:text-3xl font-bold">/min</span>
                     </span>
-                    <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-md">
-                      Starting at ₹3/min
-                    </span>
                   </div>
                 </div>
 
