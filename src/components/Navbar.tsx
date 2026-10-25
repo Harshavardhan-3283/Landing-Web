@@ -13,6 +13,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
     { label: 'Home', href: '#hero' },
     { label: 'Problem & Solution', href: '#problem-solution' },
     { label: 'Industries', href: '#industries' },
+    { label: 'Pricing', href: '#pricing' },
     { label: 'FAQs', href: '#faqs' },
     { label: 'Contact', href: '#demo-form' },
   ];
