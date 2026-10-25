@@ -4,22 +4,24 @@ interface NavbarProps {
   onOpenDemo?: () => void;
 }
 
+const NAV_LINKS = [
+  { label: 'Home', href: '#hero' },
+  { label: 'Problem & Solution', href: '#problem-solution' },
+  { label: 'Industries', href: '#industries' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'FAQs', href: '#faqs' },
+  { label: 'Contact', href: '#demo-form' },
+];
+
 export const Navbar: React.FC<NavbarProps> = () => {
+  const [activeSection, setActiveSection] = useState<string>('#hero');
   const [isDarkSection, setIsDarkSection] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const navLinks = [
-    { label: 'Home', href: '#hero' },
-    { label: 'Problem & Solution', href: '#problem-solution' },
-    { label: 'Industries', href: '#industries' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'FAQs', href: '#faqs' },
-    { label: 'Contact', href: '#demo-form' },
-  ];
-
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
+    setActiveSection(href);
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
@@ -27,9 +29,32 @@ export const Navbar: React.FC<NavbarProps> = () => {
   };
 
   useEffect(() => {
-    const checkDarkSection = () => {
+    const updateNavState = () => {
+      const scrollPos = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+
+      // 1. Determine active section based on scroll position
+      if (scrollPos + windowHeight >= documentHeight - 80) {
+        setActiveSection(NAV_LINKS[NAV_LINKS.length - 1].href);
+      } else {
+        const viewThreshold = 200; // Trigger line from viewport top
+        let currentActive = NAV_LINKS[0].href;
+        for (const link of NAV_LINKS) {
+          const el = document.querySelector(link.href);
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= viewThreshold) {
+              currentActive = link.href;
+            }
+          }
+        }
+        setActiveSection(currentActive);
+      }
+
+      // 2. Determine if navbar is over a dark section
       const darkSections = ['#problem-solution', '#faqs', 'footer'];
-      const scrollPos = window.scrollY + 40;
+      const checkPos = scrollPos + 40;
       let inDark = false;
       for (const sel of darkSections) {
         const el = document.querySelector(sel);
@@ -37,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
           const rect = el.getBoundingClientRect();
           const top = rect.top + window.scrollY;
           const bottom = top + rect.height;
-          if (scrollPos >= top && scrollPos < bottom) {
+          if (checkPos >= top && checkPos < bottom) {
             inDark = true;
             break;
           }
@@ -59,7 +84,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
         setIsScrolling(false);
       }, 140);
 
-      checkDarkSection();
+      updateNavState();
     };
 
     const handleScrollEnd = () => {
@@ -67,12 +92,12 @@ export const Navbar: React.FC<NavbarProps> = () => {
         clearTimeout(scrollTimeoutRef.current);
       }
       setIsScrolling(false);
-      checkDarkSection();
+      updateNavState();
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('scrollend', handleScrollEnd, { passive: true });
-    checkDarkSection();
+    updateNavState();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -93,20 +118,39 @@ export const Navbar: React.FC<NavbarProps> = () => {
             : 'opacity-100 translate-y-0 pointer-events-auto'
         }`}
       >
-        {navLinks.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            onClick={(e) => handleLinkClick(e, link.href)}
-            className={`text-xs sm:text-sm font-bold tracking-tight transition-colors duration-200 whitespace-nowrap cursor-pointer select-none ${
-              isDarkSection
-                ? 'text-white hover:text-zinc-300'
-                : 'text-black hover:text-zinc-600'
-            }`}
-          >
-            {link.label}
-          </a>
-        ))}
+        {NAV_LINKS.map((link) => {
+          const isActive = activeSection === link.href;
+          return (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={(e) => handleLinkClick(e, link.href)}
+              className={`relative py-1 text-xs sm:text-sm tracking-tight transition-all duration-200 whitespace-nowrap cursor-pointer select-none ${
+                isActive ? 'font-bold' : 'font-medium'
+              } ${
+                isDarkSection
+                  ? isActive
+                    ? 'text-white'
+                    : 'text-zinc-400 hover:text-white'
+                  : isActive
+                  ? 'text-black'
+                  : 'text-zinc-500 hover:text-black'
+              }`}
+            >
+              <span>{link.label}</span>
+              {/* Active Underline Indicator */}
+              <span
+                className={`absolute -bottom-0.5 left-0 right-0 h-[2.5px] rounded-full transition-all duration-200 origin-center ${
+                  isActive
+                    ? isDarkSection
+                      ? 'bg-white opacity-100 scale-x-100'
+                      : 'bg-black opacity-100 scale-x-100'
+                    : 'opacity-0 scale-x-0'
+                }`}
+              />
+            </a>
+          );
+        })}
       </nav>
     </header>
   );
