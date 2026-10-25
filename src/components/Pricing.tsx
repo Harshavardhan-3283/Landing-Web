@@ -97,7 +97,6 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenDemo }) => {
         >
           {PLANS.map((plan) => {
             const isHovered = hoveredPlanId === plan.id;
-            const isAnyHovered = hoveredPlanId !== null;
 
             return (
               <div
@@ -106,10 +105,8 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenDemo }) => {
                 className={`rounded-2xl p-5 sm:p-5.5 flex flex-col justify-between border transition-all duration-300 ease-out relative cursor-pointer ${
                   isHovered
                     ? plan.popular
-                      ? 'bg-zinc-900 border-emerald-400 ring-2 ring-emerald-400/60 scale-[1.05] -translate-y-2 z-30 shadow-2xl shadow-emerald-500/25'
-                      : 'bg-zinc-900 border-white ring-2 ring-white/40 scale-[1.05] -translate-y-2 z-30 shadow-2xl shadow-black/80'
-                    : isAnyHovered
-                    ? 'bg-zinc-950 border-zinc-800/60 opacity-75 scale-[0.98] z-0 shadow-md'
+                      ? 'bg-zinc-950 border-emerald-400 ring-2 ring-emerald-400/60 scale-[1.05] -translate-y-2 z-30 shadow-2xl shadow-emerald-500/30'
+                      : 'bg-zinc-950 border-white ring-2 ring-white/50 scale-[1.05] -translate-y-2 z-30 shadow-2xl shadow-black/90'
                     : plan.popular
                     ? 'bg-zinc-950 border-emerald-500/50 shadow-emerald-950/20 ring-1 ring-emerald-500/30 z-10'
                     : 'bg-zinc-950 border-zinc-800 shadow-lg z-10'
