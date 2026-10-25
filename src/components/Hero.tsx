@@ -64,7 +64,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] lg:min-h-[640px] lg:max-h-[860px] bg-white text-black flex flex-col justify-center px-4 sm:px-8 lg:px-12 text-center overflow-hidden"
+      className="relative w-full min-h-screen bg-white text-black flex flex-col justify-center px-4 sm:px-8 lg:px-12 text-center overflow-hidden pt-16 sm:pt-20 lg:pt-0"
     >
       {/* Main 2-Column Container */}
       <div className="relative z-10 w-full max-w-7xl xl:max-w-[1360px] mx-auto py-4 sm:py-6 lg:py-6 flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-10">
@@ -187,7 +187,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
       <button
         type="button"
         onClick={scrollToNext}
-        className="hidden lg:flex absolute bottom-2 left-1/2 -translate-x-1/2 flex-col items-center gap-0.5 text-black transition-colors cursor-pointer group z-10"
+        className="hidden lg:flex absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-0.5 text-black transition-colors cursor-pointer group z-10"
         aria-label="Scroll to next section"
       >
         <span className="text-[9px] font-mono uppercase tracking-widest text-zinc-500 group-hover:text-black">
