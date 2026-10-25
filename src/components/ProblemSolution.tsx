@@ -22,13 +22,6 @@ export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10 flex flex-col justify-center">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-2">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <span className="text-zinc-600 font-mono text-xs">—</span>
-            <span className="text-[11px] font-mono font-bold tracking-widest text-zinc-400 uppercase">
-              How It Works
-            </span>
-            <span className="text-zinc-600 font-mono text-xs">—</span>
-          </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-[1.2]">
             Every Missed Follow-Up Is a Missed Opportunity.
