@@ -2,7 +2,11 @@ import React from 'react';
 import {
   ArrowDown,
   ArrowRight,
-  CheckCircle2,
+  Phone,
+  Users,
+  Calendar,
+  BarChart2,
+  Shield,
 } from 'lucide-react';
 
 interface HeroProps {
@@ -36,20 +40,24 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
 
   const services = [
     {
+      icon: Phone,
       title: 'AI Voice Calling',
-      desc: 'automated inbound and outbound customer conversations.',
+      desc: 'Automated inbound and outbound customer conversations.',
     },
     {
+      icon: Users,
       title: 'Lead Qualification',
-      desc: 'capture customer requirements and qualify enquiries.',
+      desc: 'Capture customer requirements and qualify enquiries.',
     },
     {
+      icon: Calendar,
       title: 'Appointment Scheduling',
-      desc: 'coordinate bookings and follow-ups.',
+      desc: 'Coordinate bookings and follow-ups.',
     },
     {
+      icon: BarChart2,
       title: 'Call Analytics',
-      desc: 'access call history, outcomes, and performance reports.',
+      desc: 'Access call history, outcomes, and performance reports.',
     },
   ];
 
@@ -97,63 +105,79 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
         </div>
 
         {/* Right Column: Premium Services & Pricing Card */}
-        <div id="hero-card" className="w-full max-w-md lg:max-w-[420px] xl:max-w-[450px] shrink-0">
-          <div className="relative rounded-2xl bg-zinc-950 border border-white/20 p-4 sm:p-5 shadow-2xl shadow-black/50 overflow-hidden text-left text-white">
-            <div className="relative z-10 space-y-2.5">
-              {/* Pricing Presentation & Headline */}
-              <div>
-                <span className="text-base sm:text-lg font-semibold text-zinc-200 tracking-tight block mb-1">
-                  Starting from
+        <div id="hero-card" className="w-full max-w-lg lg:max-w-[480px] xl:max-w-[510px] shrink-0">
+          <div className="relative rounded-3xl bg-white border border-zinc-200/80 p-5 sm:p-6 shadow-2xl shadow-zinc-200/50 text-left text-black">
+            {/* Top Row: Starting From badge & price (left) + AI calling headline & desc (right) */}
+            <div className="grid grid-cols-12 gap-3 sm:gap-4 items-center pb-4">
+              {/* Left Sub-column: Badge + ₹3/min */}
+              <div className="col-span-5 pr-3 border-r border-zinc-200">
+                <span className="inline-block bg-[#E8E8FD] text-[#5551FF] text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-md uppercase tracking-wider">
+                  Starting From
                 </span>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-none">
-                    ₹3<span className="text-emerald-400 text-lg sm:text-xl font-bold">/min</span>
+                <div className="mt-1 flex items-baseline">
+                  <span className="text-4xl sm:text-5xl font-black text-black tracking-tight leading-none">
+                    ₹3
                   </span>
-                  <h3 className="text-sm sm:text-[15px] font-bold text-white tracking-tight leading-tight">
-                    AI Calling Starting at ₹3/Minute
-                  </h3>
+                  <span className="text-base sm:text-lg font-bold text-black ml-0.5">
+                    /min
+                  </span>
                 </div>
+              </div>
 
-                {/* Supporting Description */}
-                <p className="mt-1.5 text-[11px] sm:text-xs text-zinc-300 leading-snug font-normal">
+              {/* Right Sub-column: Title + Description */}
+              <div className="col-span-7 pl-1">
+                <h3 className="text-sm sm:text-[15px] font-bold text-black leading-snug tracking-tight">
+                  AI Calling Starting at ₹3/Minute
+                </h3>
+                <p className="mt-1 text-[11px] text-zinc-500 leading-relaxed font-normal">
                   Automate calls, qualify leads, and schedule appointments with AI voice automation for growing businesses.
                 </p>
               </div>
+            </div>
 
-              {/* Divider */}
-              <div className="border-t border-white/10" />
+            {/* 4 Feature Points in 2x2 Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mt-1">
+              {services.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="rounded-xl bg-[#F8F9FA] border border-zinc-100 p-2.5 sm:p-3 flex items-start gap-2.5 transition-colors hover:bg-zinc-100/70"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-zinc-200/70 flex items-center justify-center shrink-0 text-zinc-700 mt-0.5">
+                      <Icon className="w-4 h-4 text-zinc-800" />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-xs font-bold text-black tracking-tight">
+                        {item.title}
+                      </h4>
+                      <p className="text-[10px] text-zinc-500 leading-snug mt-0.5">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
 
-              {/* 4 Feature Points (Without 'Services Included' heading) */}
-              <ul className="space-y-1.5 text-xs text-zinc-200">
-                {services.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                    <span className="text-[11px] sm:text-[11.5px] leading-snug">
-                      <strong className="text-white font-semibold">{item.title}</strong>{' '}
-                      <span className="text-zinc-300">— {item.desc}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+            {/* Prominent CTA Button: Get Your Custom Quote */}
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={handleQuoteClick}
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-black hover:bg-zinc-800 transition-all shadow-md active:scale-[0.99] cursor-pointer group"
+              >
+                <span>Get Your Custom Quote</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:translate-x-1 transition-transform" />
+              </button>
+            </div>
 
-              {/* Short Disclaimer */}
-              <div className="pt-1.5 border-t border-white/10 text-[9.5px] sm:text-[10px] text-zinc-400 leading-snug">
-                <p>
-                  * <strong className="text-zinc-300">Disclaimer:</strong> Final pricing depends on call volume, AI configuration, integrations, and applicable usage charges.
-                </p>
-              </div>
-
-              {/* Prominent CTA Button: Get Your Custom Quote */}
-              <div className="pt-0.5">
-                <button
-                  type="button"
-                  onClick={handleQuoteClick}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-black bg-white hover:bg-zinc-200 transition-all shadow-md active:scale-[0.99] cursor-pointer group"
-                >
-                  <span>Get Your Custom Quote</span>
-                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-black group-hover:translate-x-1 transition-transform" />
-                </button>
-              </div>
+            {/* Short Disclaimer */}
+            <div className="mt-3 flex items-start gap-2 text-[10px] sm:text-[10.5px] text-zinc-500 leading-snug">
+              <Shield className="w-3.5 h-3.5 text-zinc-400 shrink-0 mt-0.5" />
+              <p>
+                <span className="font-medium text-zinc-600">Disclaimer:</span> Final pricing depends on call volume, AI configuration, integrations, and applicable usage charges.
+              </p>
             </div>
           </div>
         </div>
