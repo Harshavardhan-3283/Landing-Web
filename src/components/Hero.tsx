@@ -7,7 +7,9 @@ import {
   Calendar,
   BarChart2,
   Shield,
+  Sparkles,
 } from 'lucide-react';
+import { getSignupUrl, getAppUrl } from '../utils/aiToolUrls';
 
 interface HeroProps {
   onOpenPrivacy?: () => void;
@@ -102,21 +104,39 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
               Unify calling operations, customer interactions, and performance insights through intelligent automation — built to help your business operate smarter.
             </p>
           </div>
+
+          {/* Action CTAs: Get Started & Launch App */}
+          <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={getSignupUrl()}
+              className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl text-xs sm:text-sm font-bold text-white bg-black hover:bg-zinc-800 transition-all shadow-md active:scale-[0.99] cursor-pointer group"
+            >
+              <Sparkles className="w-4 h-4 text-emerald-400" />
+              <span>Get Started Free</span>
+              <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a
+              href={getAppUrl()}
+              className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl text-xs sm:text-sm font-bold text-zinc-900 bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 transition-all active:scale-[0.99] cursor-pointer"
+            >
+              <span>Try Now / Launch App</span>
+            </a>
+          </div>
         </div>
 
         {/* Right Column: Premium Services & Pricing Card */}
         <div id="hero-card" className="w-full max-w-lg lg:max-w-[480px] xl:max-w-[510px] shrink-0">
           <div className="relative rounded-3xl bg-white border border-zinc-200/80 p-5 sm:p-6 shadow-2xl shadow-zinc-200/50 text-left text-black">
-            {/* Top Row: Starting From badge & price (left) + AI calling headline & desc (right) */}
+            {/* Top Row: Starting From badge & price (left) + Custom Enterprise Pricing (right) */}
             <div className="grid grid-cols-12 gap-3 sm:gap-4 items-center pb-4">
-              {/* Left Sub-column: Badge + ₹3/min */}
+              {/* Left Sub-column: Badge + ₹4/min */}
               <div className="col-span-5 pr-3 border-r border-zinc-200">
                 <span className="inline-block bg-[#E8E8FD] text-[#5551FF] text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-md uppercase tracking-wider">
                   Starting From
                 </span>
                 <div className="mt-1 flex items-baseline">
                   <span className="text-4xl sm:text-5xl font-black text-black tracking-tight leading-none">
-                    ₹3
+                    ₹4
                   </span>
                   <span className="text-base sm:text-lg font-bold text-black ml-0.5">
                     /min
@@ -124,13 +144,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
                 </div>
               </div>
 
-              {/* Right Sub-column: Title + Description */}
+              {/* Right Sub-column: Title + Subtitle + Description */}
               <div className="col-span-7 pl-1">
                 <h3 className="text-sm sm:text-[15px] font-bold text-black leading-snug tracking-tight">
-                  AI Calling Starting at ₹3/Minute
+                  Custom Enterprise Pricing
                 </h3>
+                <div className="text-xs font-semibold text-zinc-700 mt-0.5">
+                  Starting at ₹4/minute
+                </div>
                 <p className="mt-1 text-[11px] text-zinc-500 leading-relaxed font-normal">
-                  Automate calls, qualify leads, and schedule appointments with AI voice automation for growing businesses.
+                  Volume-based pricing tailored to your calling requirements. Higher usage may qualify for lower per-minute rates.
                 </p>
               </div>
             </div>

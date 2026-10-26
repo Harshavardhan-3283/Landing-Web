@@ -7,7 +7,7 @@ import { saveEnquiry, getLocalEnquiries, updateEnquiryStatus, isFirebaseConfigur
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3002;
 const ADMIN_SECRET_KEY = process.env.ADMIN_SECRET_KEY || 'devdoes-demo-admin-2026';
 
 app.use(cors());

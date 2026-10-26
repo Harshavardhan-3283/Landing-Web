@@ -12,8 +12,10 @@ import {
   CheckCircle2,
   Info,
   Sparkles,
+  ArrowRight,
 } from 'lucide-react';
 import { SAMPLE_DASHBOARD_METRICS, SAMPLE_RECENT_CALLS } from '../data/siteContent';
+import { getAppUrl, getSignupUrl, getLoginUrl } from '../utils/aiToolUrls';
 
 export const DashboardPreview: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'all' | 'appointments' | 'completed' | 'callbacks'>('all');
@@ -87,6 +89,13 @@ export const DashboardPreview: React.FC = () => {
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 Telephony Active
               </span>
+              <a
+                href={getAppUrl()}
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 px-3 py-1 rounded-md transition-colors shadow-sm"
+              >
+                <span>Launch Tool</span>
+                <ArrowRight className="w-3 h-3" />
+              </a>
             </div>
           </div>
 
@@ -419,6 +428,23 @@ export const DashboardPreview: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Bottom CTA under Dashboard Preview */}
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
+          <a
+            href={getSignupUrl()}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold text-black bg-white hover:bg-zinc-200 transition-all shadow-lg active:scale-[0.99] cursor-pointer"
+          >
+            <span>Try AI Calling Now — Free Account</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href={getLoginUrl()}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white bg-zinc-900 border border-white/10 hover:border-white/30 transition-all cursor-pointer"
+          >
+            <span>Existing User? Sign In &rarr;</span>
+          </a>
         </div>
       </div>
     </section>

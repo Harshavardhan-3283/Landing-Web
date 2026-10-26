@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrandLogo } from './BrandLogo';
-import { Shield, FileText, Lock, ArrowUp } from 'lucide-react';
+import { Shield, FileText, Lock, ArrowUp, ExternalLink } from 'lucide-react';
+import { getLoginUrl, getSignupUrl, getAppUrl } from '../utils/aiToolUrls';
 
 interface FooterProps {
   onOpenPrivacy: () => void;
@@ -22,9 +23,16 @@ export const Footer: React.FC<FooterProps> = ({
   const navLinks = [
     { label: 'Home', href: '#hero' },
     { label: 'Problem & Solution', href: '#problem-solution' },
+    { label: 'Pricing Plans', href: '#pricing' },
     { label: 'Industries', href: '#industries' },
     { label: 'FAQs', href: '#faqs' },
     { label: 'Contact', href: '#demo-form' },
+  ];
+
+  const portalLinks = [
+    { label: 'Client Sign In', href: getLoginUrl() },
+    { label: 'Create Account / Sign Up', href: getSignupUrl() },
+    { label: 'Launch AI Portal', href: getAppUrl() },
   ];
 
   const featureLinks = [
@@ -49,19 +57,25 @@ export const Footer: React.FC<FooterProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 pb-8 border-b border-white/10">
           {/* Brand info */}
-          <div className="lg:col-span-5 space-y-3">
+          <div className="lg:col-span-4 space-y-3">
             <BrandLogo size="sm" variant="light" />
             <p className="text-xs text-zinc-300 leading-relaxed max-w-sm pt-1">
               DevDoes AI Calling CRM is an enterprise-grade autonomous lead follow-up platform that automates customer communication through AI voice calls, WhatsApp messages, and direct calendar scheduling.
             </p>
-            <div className="pt-1">
+            <div className="pt-2 flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={onOpenDemo}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-all border border-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-all border border-white cursor-pointer"
               >
-                <span>Book a Free Demonstration</span>
+                <span>Book Demo</span>
               </button>
+              <a
+                href={getSignupUrl()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all cursor-pointer"
+              >
+                <span>Get Started Free</span>
+              </a>
             </div>
           </div>
 
@@ -85,8 +99,28 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
+          {/* AI Tool & Access */}
+          <div className="lg:col-span-2 space-y-2.5">
+            <h4 className="text-[11px] font-bold text-white uppercase tracking-wider font-mono">
+              AI Tool
+            </h4>
+            <ul className="space-y-1.5 text-xs">
+              {portalLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    className="text-zinc-300 hover:text-white transition-colors inline-flex items-center gap-1 group"
+                  >
+                    <span>{link.label}</span>
+                    <ExternalLink className="w-3 h-3 text-zinc-500 group-hover:text-white transition-colors" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Features */}
-          <div className="lg:col-span-3 space-y-2.5">
+          <div className="lg:col-span-2 space-y-2.5">
             <h4 className="text-[11px] font-bold text-white uppercase tracking-wider font-mono">
               Capabilities
             </h4>

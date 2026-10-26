@@ -1,6 +1,7 @@
 import React from 'react';
 import { MousePointerClick, PhoneCall, CalendarClock, LayoutDashboard, ArrowRight } from 'lucide-react';
 import { WORKFLOW_STEPS } from '../data/siteContent';
+import { getSignupUrl } from '../utils/aiToolUrls';
 
 const stepIcons = [
   MousePointerClick,
@@ -121,14 +122,22 @@ export const HowItWorks: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo })
               See the complete 4-step workflow live using your business's real services.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onOpenDemo}
-            className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 transition-all border border-blue-400/30 shadow-md shadow-blue-500/25"
-          >
-            <span>Request Workflow Demo</span>
-            <ArrowRight className="w-4 h-4 text-white" />
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={getSignupUrl()}
+              className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all border border-blue-400/30 shadow-md shadow-blue-500/25"
+            >
+              <span>Get Started Free</span>
+              <ArrowRight className="w-4 h-4 text-white" />
+            </a>
+            <button
+              type="button"
+              onClick={onOpenDemo}
+              className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold text-zinc-300 bg-zinc-900 hover:bg-zinc-800 transition-all border border-white/10"
+            >
+              <span>Request Workflow Demo</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
