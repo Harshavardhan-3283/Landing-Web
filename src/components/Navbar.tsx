@@ -8,7 +8,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Home', href: '#hero' },
-  { label: 'Problem & Solution', href: '#problem-solution' },
+  { label: 'Platform', href: '#platform' },
   { label: 'Industries', href: '#industries' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'FAQs', href: '#faqs' },
@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
       }
 
       // 2. Determine if navbar is over a dark section
-      const darkSections = ['#problem-solution', '#faqs', 'footer'];
+      const darkSections = ['#platform', '#problem-solution', '#faqs', 'footer'];
       const checkPos = scrollPos + 40;
       let inDark = false;
       for (const sel of darkSections) {

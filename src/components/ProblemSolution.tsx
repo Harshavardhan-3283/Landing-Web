@@ -13,7 +13,7 @@ interface ProblemSolutionProps {
 export const ProblemSolution: React.FC<ProblemSolutionProps> = () => {
   return (
     <section
-      id="problem-solution"
+      id="platform"
       className="py-14 sm:py-18 lg:py-20 bg-black text-white relative border-t border-white/10 select-none overflow-hidden"
     >
       {/* Subtle dark dot grid */}

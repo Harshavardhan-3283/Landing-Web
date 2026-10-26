@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   const navLinks = [
     { label: 'Home', href: '#hero' },
-    { label: 'Problem & Solution', href: '#problem-solution' },
+    { label: 'Platform', href: '#platform' },
     { label: 'Pricing Plans', href: '#pricing' },
     { label: 'Industries', href: '#industries' },
     { label: 'FAQs', href: '#faqs' },

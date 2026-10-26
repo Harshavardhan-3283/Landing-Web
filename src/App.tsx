@@ -51,7 +51,7 @@ export const App: React.FC = () => {
           onOpenQuote={scrollToDemo}
         />
 
-        {/* Page 2: The Problem & The Solution (Black) */}
+        {/* Page 2: Platform (Black) */}
         <ProblemSolution onOpenDemo={scrollToDemo} />
 
         {/* Page 3: Industries (White) */}

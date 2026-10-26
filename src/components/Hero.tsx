@@ -18,7 +18,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
   const scrollToNext = () => {
-    const nextSection = document.querySelector('#problem-solution');
+    const nextSection = document.querySelector('#platform') || document.querySelector('#problem-solution');
     if (nextSection) {
       nextSection.scrollIntoView({ behavior: 'smooth' });
     }
