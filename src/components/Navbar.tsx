@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, ArrowRight, LogIn } from 'lucide-react';
+import { Menu, X, ArrowRight, LogIn, ChevronDown } from 'lucide-react';
 import { getLoginUrl, getSignupUrl } from '../utils/aiToolUrls';
 
 interface NavbarProps {
@@ -15,14 +15,58 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#demo-form' },
 ];
 
+const PLATFORM_GROUPS = [
+  {
+    category: 'HOW IT WORKS',
+    options: [
+      { label: 'Platform Overview', target: '#platform' },
+      { label: 'How AI Calling Works', target: '#platform' },
+      { label: 'Inbound & Outbound Calling', target: '#platform' },
+      { label: 'Lead-to-Appointment Workflow', target: '#platform' },
+    ],
+  },
+  {
+    category: 'FEATURES',
+    options: [
+      { label: 'AI Agent Training', target: '#platform' },
+      { label: 'Appointment Scheduling', target: '#platform' },
+      { label: 'Call History & Recordings', target: '#pricing' },
+      { label: 'Analytics & Reports', target: '#pricing' },
+    ],
+  },
+  {
+    category: 'INTEGRATIONS & MANAGEMENT',
+    options: [
+      { label: 'Website Form Integration', target: '#demo-form' },
+      { label: 'WhatsApp Follow-Ups', target: '#platform' },
+      { label: 'Projects & Team Management', target: '#pricing' },
+      { label: 'Usage & Billing', target: '#pricing' },
+    ],
+  },
+];
+
 export const Navbar: React.FC<NavbarProps> = () => {
   const [activeSection, setActiveSection] = useState<string>('#hero');
   const [isDarkSection, setIsDarkSection] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [platformOpen, setPlatformOpen] = useState(false);
+  const [mobilePlatformOpen, setMobilePlatformOpen] = useState(false);
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const platformTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handlePlatformEnter = () => {
+    if (platformTimeoutRef.current) clearTimeout(platformTimeoutRef.current);
+    setPlatformOpen(true);
+  };
+
+  const handlePlatformLeave = () => {
+    platformTimeoutRef.current = setTimeout(() => {
+      setPlatformOpen(false);
+    }, 180);
+  };
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLElement>, href: string) => {
     e.preventDefault();
     setActiveSection(href);
     setMobileMenuOpen(false);
@@ -115,6 +159,44 @@ export const Navbar: React.FC<NavbarProps> = () => {
         <nav className="hidden md:flex items-center gap-4 lg:gap-6">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href;
+            const isPlatform = link.label === 'Platform';
+
+            if (isPlatform) {
+              return (
+                <div
+                  key={link.label}
+                  className="relative"
+                  onMouseEnter={handlePlatformEnter}
+                  onMouseLeave={handlePlatformLeave}
+                >
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      handleLinkClick(e, link.href);
+                      setPlatformOpen((prev) => !prev);
+                    }}
+                    className={`relative py-1 flex items-center gap-1 text-xs lg:text-[13px] tracking-tight transition-all duration-200 whitespace-nowrap cursor-pointer select-none ${
+                      isActive ? 'font-bold' : 'font-medium'
+                    } ${
+                      isDarkSection
+                        ? isActive || platformOpen ? 'text-white' : 'text-zinc-400 hover:text-white'
+                        : isActive || platformOpen ? 'text-black' : 'text-zinc-500 hover:text-black'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${platformOpen ? 'rotate-180' : ''}`} />
+                    <span
+                      className={`absolute -bottom-0.5 left-0 right-0 h-[2px] rounded-full transition-all duration-200 ${
+                        isActive
+                          ? isDarkSection ? 'bg-white scale-x-100' : 'bg-black scale-x-100'
+                          : 'opacity-0 scale-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+              );
+            }
+
             return (
               <a
                 key={link.label}
@@ -190,22 +272,113 @@ export const Navbar: React.FC<NavbarProps> = () => {
         </div>
       </div>
 
+      {/* Platform Mega Menu Dropdown */}
+      {platformOpen && (
+        <div
+          onMouseEnter={handlePlatformEnter}
+          onMouseLeave={handlePlatformLeave}
+          className="hidden md:block absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[92vw] max-w-3xl rounded-2xl bg-zinc-950 border border-zinc-800 text-white shadow-2xl p-6 animate-in fade-in slide-in-from-top-1 duration-150 z-50 select-none"
+        >
+          {/* Header inside popup matching reference: "Platform ^" */}
+          <div className="flex items-center gap-1.5 pb-3 border-b border-zinc-800/80 mb-4 text-xs font-bold text-white">
+            <span>Platform</span>
+            <ChevronDown className="w-3.5 h-3.5 rotate-180 text-zinc-400" />
+          </div>
+
+          <div className="grid grid-cols-3 gap-6 sm:gap-8">
+            {PLATFORM_GROUPS.map((group) => (
+              <div key={group.category} className="space-y-3">
+                <div className="text-[11px] font-mono font-bold tracking-wider text-zinc-400 uppercase">
+                  {group.category}
+                </div>
+                <ul className="space-y-2">
+                  {group.options.map((option) => (
+                    <li key={option.label}>
+                      <a
+                        href={option.target}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setPlatformOpen(false);
+                          const el = document.querySelector(option.target);
+                          if (el) el.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className="block text-xs sm:text-[13px] text-zinc-300 hover:text-white hover:translate-x-0.5 transition-all duration-150 cursor-pointer"
+                      >
+                        {option.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden mt-2 p-4 rounded-2xl bg-zinc-950/95 border border-white/15 text-white backdrop-blur-xl shadow-2xl space-y-3 animate-in fade-in slide-in-from-top-2 duration-150">
           <div className="space-y-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={(e) => handleLinkClick(e, link.href)}
-                className={`block px-3 py-2 rounded-xl text-xs font-semibold transition ${
-                  activeSection === link.href ? 'bg-white/15 text-white' : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              if (link.label === 'Platform') {
+                return (
+                  <div key={link.label} className="space-y-1">
+                    <button
+                      type="button"
+                      onClick={() => setMobilePlatformOpen((prev) => !prev)}
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition ${
+                        activeSection === link.href ? 'bg-white/15 text-white' : 'text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${mobilePlatformOpen ? 'rotate-180' : ''}`} />
+                    </button>
+
+                    {mobilePlatformOpen && (
+                      <div className="pl-3 pr-1 py-2 space-y-3 bg-zinc-900/70 rounded-xl border border-white/10 my-1">
+                        {PLATFORM_GROUPS.map((grp) => (
+                          <div key={grp.category} className="space-y-1.5">
+                            <div className="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-wider">
+                              {grp.category}
+                            </div>
+                            <div className="space-y-1 pl-1">
+                              {grp.options.map((opt) => (
+                                <a
+                                  key={opt.label}
+                                  href={opt.target}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    setMobileMenuOpen(false);
+                                    const el = document.querySelector(opt.target);
+                                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                                  }}
+                                  className="block py-1 text-xs text-zinc-300 hover:text-white"
+                                >
+                                  {opt.label}
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link.href)}
+                  className={`block px-3 py-2 rounded-xl text-xs font-semibold transition ${
+                    activeSection === link.href ? 'bg-white/15 text-white' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </div>
 
           <div className="pt-2 border-t border-white/10 grid grid-cols-2 gap-2">
