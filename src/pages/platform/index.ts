@@ -1,0 +1,12 @@
+export { PlatformOverviewPage } from './PlatformOverviewPage';
+export { HowAiCallingWorksPage } from './HowAiCallingWorksPage';
+export { InboundOutboundCallingPage } from './InboundOutboundCallingPage';
+export { LeadToAppointmentPage } from './LeadToAppointmentPage';
+export { AiAgentTrainingPage } from './AiAgentTrainingPage';
+export { AppointmentSchedulingPage } from './AppointmentSchedulingPage';
+export { CallHistoryRecordingsPage } from './CallHistoryRecordingsPage';
+export { AnalyticsReportsPage } from './AnalyticsReportsPage';
+export { WebsiteFormIntegrationPage } from './WebsiteFormIntegrationPage';
+export { WhatsAppFollowUpsPage } from './WhatsAppFollowUpsPage';
+export { ProjectsTeamManagementPage } from './ProjectsTeamManagementPage';
+export { UsageBillingPage } from './UsageBillingPage';

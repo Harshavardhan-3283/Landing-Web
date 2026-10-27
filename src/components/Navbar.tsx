@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowRight, LogIn, ChevronDown } from 'lucide-react';
 import { getLoginUrl, getSignupUrl } from '../utils/aiToolUrls';
+import { navigate } from '../utils/router';
 
 interface NavbarProps {
   onOpenDemo?: () => void;
@@ -19,28 +20,27 @@ const PLATFORM_GROUPS = [
   {
     category: 'HOW IT WORKS',
     options: [
-      { label: 'Platform Overview', target: '#platform' },
-      { label: 'How AI Calling Works', target: '#platform' },
-      { label: 'Inbound & Outbound Calling', target: '#platform' },
-      { label: 'Lead-to-Appointment Workflow', target: '#platform' },
+      { label: 'Platform Overview', target: '/platform/overview' },
+      { label: 'How AI Calling Works', target: '/platform/how-it-works' },
+      { label: 'Inbound & Outbound Calling', target: '/platform/inbound-outbound' },
+      { label: 'Lead-to-Appointment Workflow', target: '/platform/lead-to-appointment' },
     ],
   },
   {
     category: 'FEATURES',
     options: [
-      { label: 'AI Agent Training', target: '#platform' },
-      { label: 'Appointment Scheduling', target: '#platform' },
-      { label: 'Call History & Recordings', target: '#pricing' },
-      { label: 'Analytics & Reports', target: '#pricing' },
+      { label: 'AI Agent Training', target: '/platform/ai-agent-training' },
+      { label: 'Call History & Recordings', target: '/platform/call-history-recordings' },
+      { label: 'Analytics & Reports', target: '/platform/analytics-reports' },
     ],
   },
   {
     category: 'INTEGRATIONS & MANAGEMENT',
     options: [
-      { label: 'Website Form Integration', target: '#demo-form' },
-      { label: 'WhatsApp Follow-Ups', target: '#platform' },
-      { label: 'Projects & Team Management', target: '#pricing' },
-      { label: 'Usage & Billing', target: '#pricing' },
+      { label: 'Website Form Integration', target: '/platform/website-form-integration' },
+      { label: 'WhatsApp Follow-Ups', target: '/platform/whatsapp-follow-ups' },
+      { label: 'Projects & Team Management', target: '/platform/projects-team-management' },
+      { label: 'Usage & Billing', target: '/platform/usage-billing' },
     ],
   },
 ];
@@ -70,14 +70,29 @@ export const Navbar: React.FC<NavbarProps> = () => {
     e.preventDefault();
     setActiveSection(href);
     setMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+    setPlatformOpen(false);
+
+    if (window.location.pathname !== '/') {
+      navigate('/', href);
+    } else {
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        navigate('/', href);
+      }
     }
   };
 
   useEffect(() => {
     const updateNavState = () => {
+      // If currently on any platform subpage, active section is Platform
+      if (window.location.pathname.startsWith('/platform')) {
+        setActiveSection('#platform');
+        setIsDarkSection(false);
+        return;
+      }
+
       const scrollPos = window.scrollY;
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
@@ -136,11 +151,15 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('scrollend', handleScrollEnd, { passive: true });
+    window.addEventListener('popstate', updateNavState);
+    window.addEventListener('app:navigate', updateNavState);
     updateNavState();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('scrollend', handleScrollEnd);
+      window.removeEventListener('popstate', updateNavState);
+      window.removeEventListener('app:navigate', updateNavState);
       if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
     };
   }, []);
@@ -158,7 +177,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
         {/* Section Links (hidden on small mobile, visible on sm and up) */}
         <nav className="hidden md:flex items-center gap-4 lg:gap-6">
           {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.href;
+            const isPlatformSubpage = typeof window !== 'undefined' && window.location.pathname.startsWith('/platform');
+            const isActive = isPlatformSubpage ? link.label === 'Platform' : activeSection === link.href;
             const isPlatform = link.label === 'Platform';
 
             if (isPlatform) {
@@ -299,8 +319,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                         onClick={(e) => {
                           e.preventDefault();
                           setPlatformOpen(false);
-                          const el = document.querySelector(option.target);
-                          if (el) el.scrollIntoView({ behavior: 'smooth' });
+                          navigate(option.target);
                         }}
                         className="block text-xs sm:text-[13px] text-zinc-300 hover:text-white hover:translate-x-0.5 transition-all duration-150 cursor-pointer"
                       >
@@ -320,6 +339,9 @@ export const Navbar: React.FC<NavbarProps> = () => {
         <div className="md:hidden mt-2 p-4 rounded-2xl bg-zinc-950/95 border border-white/15 text-white backdrop-blur-xl shadow-2xl space-y-3 animate-in fade-in slide-in-from-top-2 duration-150">
           <div className="space-y-1">
             {NAV_LINKS.map((link) => {
+              const isPlatformSubpage = typeof window !== 'undefined' && window.location.pathname.startsWith('/platform');
+              const isItemActive = isPlatformSubpage ? link.label === 'Platform' : activeSection === link.href;
+
               if (link.label === 'Platform') {
                 return (
                   <div key={link.label} className="space-y-1">
@@ -327,7 +349,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                       type="button"
                       onClick={() => setMobilePlatformOpen((prev) => !prev)}
                       className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition ${
-                        activeSection === link.href ? 'bg-white/15 text-white' : 'text-zinc-400 hover:text-white'
+                        isItemActive ? 'bg-white/15 text-white' : 'text-zinc-400 hover:text-white'
                       }`}
                     >
                       <span>{link.label}</span>
@@ -349,8 +371,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                                   onClick={(e) => {
                                     e.preventDefault();
                                     setMobileMenuOpen(false);
-                                    const el = document.querySelector(opt.target);
-                                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                                    navigate(opt.target);
                                   }}
                                   className="block py-1 text-xs text-zinc-300 hover:text-white"
                                 >
@@ -372,7 +393,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
                   className={`block px-3 py-2 rounded-xl text-xs font-semibold transition ${
-                    activeSection === link.href ? 'bg-white/15 text-white' : 'text-zinc-400 hover:text-white'
+                    isItemActive ? 'bg-white/15 text-white' : 'text-zinc-400 hover:text-white'
                   }`}
                 >
                   {link.label}

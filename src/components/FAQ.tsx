@@ -30,7 +30,7 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
         onClick={() => handleToggle(faq.id)}
         className={`group rounded-xl border transition-all duration-300 ease-out overflow-hidden cursor-pointer ${
           isOpen
-            ? 'bg-white border-blue-600 scale-[1.01] shadow-xl shadow-blue-500/20 z-10'
+            ? 'bg-white border-zinc-300 scale-[1.01] shadow-md z-10'
             : 'bg-white border-zinc-200 hover:border-zinc-300 shadow-xs z-0'
         }`}
       >
@@ -40,7 +40,7 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
             e.stopPropagation();
             handleToggle(faq.id);
           }}
-          className="w-full px-4 py-3 sm:py-3.5 flex items-center justify-between text-left gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer"
+          className="w-full px-4 py-3 sm:py-3.5 flex items-center justify-between text-left gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 cursor-pointer"
           aria-expanded={isOpen}
         >
           <span className={`text-xs sm:text-sm font-bold leading-snug transition-colors ${
@@ -51,8 +51,8 @@ export const FAQ: React.FC<{ onOpenDemo: () => void }> = ({ onOpenDemo }) => {
           <div
             className={`w-6 h-6 rounded-md border flex items-center justify-center shrink-0 transition-all duration-200 ${
               isOpen
-                ? 'bg-blue-600 text-white border-blue-600 rotate-180 shadow-xs'
-                : 'bg-zinc-100 border-zinc-200 text-zinc-600 group-hover:bg-blue-50 group-hover:text-blue-600 group-hover:border-blue-200'
+                ? 'bg-zinc-950 text-white border-zinc-950 rotate-180 shadow-xs'
+                : 'bg-zinc-100 border-zinc-200 text-zinc-600 group-hover:bg-zinc-200 group-hover:text-black group-hover:border-zinc-300'
             }`}
           >
             <ChevronDown className="w-3.5 h-3.5" />

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Sparkles,
+  Layers,
   CheckCircle2,
   ArrowRight,
   User,
@@ -222,8 +222,8 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onOpenPrivacy }) => {
                 {/* Turn-key Setup Highlight: Up to Full Setup at Once */}
                 <div className="space-y-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
-                      <Sparkles className="w-4 h-4 text-blue-400" />
+                    <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/20 flex items-center justify-center shrink-0">
+                      <Layers className="w-4 h-4 text-zinc-200" />
                     </div>
                     <h4 className="text-base sm:text-lg font-bold text-white leading-tight">
                       Up to Full Setup at Once

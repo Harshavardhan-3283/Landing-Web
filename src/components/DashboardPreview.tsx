@@ -11,7 +11,7 @@ import {
   Filter,
   CheckCircle2,
   Info,
-  Sparkles,
+  Activity,
   ArrowRight,
 } from 'lucide-react';
 import { SAMPLE_DASHBOARD_METRICS, SAMPLE_RECENT_CALLS } from '../data/siteContent';
@@ -48,8 +48,8 @@ export const DashboardPreview: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-xs font-bold text-blue-400 uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/20 bg-white/5 text-xs font-bold text-zinc-300 uppercase tracking-wider">
+            <Activity className="w-3.5 h-3.5 text-zinc-300" />
             <span>Operations Telemetry</span>
           </div>
 

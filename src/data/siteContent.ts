@@ -291,7 +291,7 @@ export const INDUSTRIES = [
   {
     id: 'other-lead-driven',
     title: 'Other Lead-Driven Industries',
-    icon: 'Sparkles',
+    icon: 'Layers',
     problemSolved: 'Delayed outreach across digital marketing ad campaigns',
     workflowDescription:
       'Adapt AI calling workflows for dealerships, financial services, event registrations, fitness businesses, and other organizations that depend on timely customer follow-ups.',

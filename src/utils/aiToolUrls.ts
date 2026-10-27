@@ -21,10 +21,13 @@ export function getLoginUrl(plan?: string): string {
 /**
  * Builds destination URL for the AI Tool signup / get-started page.
  */
-export function getSignupUrl(plan?: string): string {
+export function getSignupUrl(plan?: string, price?: string): string {
   const url = new URL(`${AI_TOOL_BASE_URL}/signup`);
   if (plan) {
     url.searchParams.set('plan', plan);
+  }
+  if (price) {
+    url.searchParams.set('price', price);
   }
   return url.toString();
 }

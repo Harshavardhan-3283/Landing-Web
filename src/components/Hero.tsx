@@ -7,7 +7,7 @@ import {
   Calendar,
   BarChart2,
   Shield,
-  Sparkles,
+  Zap,
 } from 'lucide-react';
 import { getSignupUrl, getAppUrl } from '../utils/aiToolUrls';
 
@@ -111,7 +111,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
               href={getSignupUrl()}
               className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl text-xs sm:text-sm font-bold text-white bg-black hover:bg-zinc-800 transition-all shadow-md active:scale-[0.99] cursor-pointer group"
             >
-              <Sparkles className="w-4 h-4 text-emerald-400" />
+              <Zap className="w-4 h-4 text-emerald-400" />
               <span>Get Started Free</span>
               <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
             </a>

@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Zap } from 'lucide-react';
+import { getSignupUrl } from '../utils/aiToolUrls';
 
 interface PricingProps {
   onOpenDemo?: (planName?: string) => void;
@@ -21,11 +22,11 @@ const PLANS: Plan[] = [
   {
     id: 'starter',
     name: 'Starter',
-    price: '₹3,999',
+    price: '₹1,999',
     unit: '/ month',
-    description: 'For small teams',
+    description: 'For small teams getting started with AI calling.',
     features: [
-      '500 AI calling minutes',
+      'Up to 250 AI calling minutes',
       'Up to 2 projects',
       'Up to 5 simultaneous calls',
       'Inbound and outbound AI calling',
@@ -40,12 +41,12 @@ const PLANS: Plan[] = [
   {
     id: 'growth',
     name: 'Growth',
-    price: '₹11,999',
+    price: '₹7,999',
     unit: '/ month',
     description: 'For growing teams automating communication.',
     popular: true,
     features: [
-      '1,500 AI calling minutes',
+      'Up to 1,000 AI calling minutes',
       'Up to 10 projects',
       'Up to 10 simultaneous calls',
       'Inbound and outbound AI calling',
@@ -67,7 +68,7 @@ const PLANS: Plan[] = [
     unit: '/ month',
     description: 'For high-volume operations and large teams.',
     features: [
-      '2,500 AI calling minutes',
+      'Up to 2,500 AI calling minutes',
       'Unlimited project setup',
       'High-volume bulk calling with configurable concurrency',
       'Inbound and outbound AI calling',
@@ -84,11 +85,14 @@ const PLANS: Plan[] = [
   },
 ];
 
-export const Pricing: React.FC<PricingProps> = ({ onOpenDemo }) => {
+export const Pricing: React.FC<PricingProps> = ({ onOpenDemo: _onOpenDemo }) => {
   const [hoveredPlanId, setHoveredPlanId] = React.useState<string | null>(null);
 
   return (
     <section id="pricing" className="py-12 sm:py-16 bg-white text-black relative border-t border-black/10 overflow-hidden">
+      {/* Anchor targets for both #subscriptions and #pricing */}
+      <div id="subscriptions" className="relative -top-20 pointer-events-none" />
+      <div id="subscription" className="relative -top-20 pointer-events-none" />
       <div className="absolute inset-0 bg-grid-light opacity-60 pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
@@ -114,6 +118,9 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenDemo }) => {
               <div
                 key={plan.id}
                 onMouseEnter={() => setHoveredPlanId(plan.id)}
+                onClick={() => {
+                  window.location.href = getSignupUrl(plan.id, plan.price);
+                }}
                 className={`rounded-2xl p-4 sm:p-4.5 flex flex-col justify-between border transition-all duration-300 ease-out relative cursor-pointer ${
                   isHovered
                     ? plan.popular
@@ -130,7 +137,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenDemo }) => {
                       ? 'bg-emerald-400 text-zinc-950 ring-2 ring-emerald-300/60 scale-105'
                       : 'bg-emerald-500 text-zinc-950'
                   }`}>
-                    <Sparkles className="w-2.5 h-2.5 text-zinc-950" />
+                    <Zap className="w-2.5 h-2.5 text-zinc-950" />
                     <span>Most Popular</span>
                   </div>
                 )}
@@ -189,11 +196,10 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenDemo }) => {
                     {plan.footnote}
                   </p>
 
-                  <button
-                    type="button"
+                  <a
+                    href={getSignupUrl(plan.id, plan.price)}
                     onClick={(e) => {
                       e.stopPropagation();
-                      onOpenDemo?.(plan.name);
                     }}
                     className={`w-full py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer ${
                       isHovered
@@ -207,7 +213,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenDemo }) => {
                     <ArrowRight className={`w-3.5 h-3.5 transition-transform duration-200 ${
                       isHovered ? 'translate-x-1' : ''
                     }`} />
-                  </button>
+                  </a>
                 </div>
               </div>
             );

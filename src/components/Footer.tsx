@@ -2,6 +2,7 @@ import React from 'react';
 import { BrandLogo } from './BrandLogo';
 import { Shield, FileText, Lock, ArrowUp, ExternalLink } from 'lucide-react';
 import { getLoginUrl, getSignupUrl, getAppUrl } from '../utils/aiToolUrls';
+import { navigate } from '../utils/router';
 
 interface FooterProps {
   onOpenPrivacy: () => void;
@@ -22,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   const navLinks = [
     { label: 'Home', href: '#hero' },
-    { label: 'Platform', href: '#platform' },
+    { label: 'Platform Overview', href: '/platform/overview' },
     { label: 'Pricing Plans', href: '#pricing' },
     { label: 'Industries', href: '#industries' },
     { label: 'FAQs', href: '#faqs' },
@@ -36,19 +37,31 @@ export const Footer: React.FC<FooterProps> = ({
   ];
 
   const featureLinks = [
-    { label: 'Autonomous AI Voice Calling', href: '#demo-form' },
-    { label: 'WhatsApp Lead Follow-Ups', href: '#demo-form' },
-    { label: 'Smart Appointment Scheduling', href: '#demo-form' },
-    { label: 'Call Recording & Transcripts', href: '#demo-form' },
-    { label: 'Lead Management & Reports', href: '#demo-form' },
-    { label: 'Multi-Client Workspaces', href: '#demo-form' },
+    { label: 'How AI Calling Works', href: '/platform/how-it-works' },
+    { label: 'Inbound & Outbound Calling', href: '/platform/inbound-outbound' },
+    { label: 'Lead-to-Appointment Workflow', href: '/platform/lead-to-appointment' },
+    { label: 'AI Agent Training', href: '/platform/ai-agent-training' },
+    { label: 'Call History & Recordings', href: '/platform/call-history-recordings' },
+    { label: 'Analytics & Reports', href: '/platform/analytics-reports' },
+    { label: 'Website Form Integration', href: '/platform/website-form-integration' },
+    { label: 'WhatsApp Follow-Ups', href: '/platform/whatsapp-follow-ups' },
+    { label: 'Projects & Team Management', href: '/platform/projects-team-management' },
+    { label: 'Usage & Billing', href: '/platform/usage-billing' },
   ];
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+    if (href.startsWith('/platform/')) {
+      navigate(href);
+    } else if (href.startsWith('#')) {
+      if (window.location.pathname !== '/') {
+        navigate('/', href);
+      } else {
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
     }
   };
 

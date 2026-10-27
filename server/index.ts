@@ -32,6 +32,11 @@ function isValidPhone(phone: string): boolean {
   return digitsOnly.length >= 7 && digitsOnly.length <= 16;
 }
 
+// Redirect root to Vite client
+app.get('/', (_req: Request, res: Response) => {
+  res.redirect('http://localhost:5000');
+});
+
 // Health check endpoint
 app.get('/api/health', async (_req: Request, res: Response) => {
   try {
