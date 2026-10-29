@@ -8,8 +8,9 @@ export default defineConfig({
   server: {
     port: 5000,
     proxy: {
+      // CRM FastAPI backend (business enquiries + shared APIs)
       '/api': {
-        target: 'http://localhost:3002',
+        target: 'http://localhost:8000',
         changeOrigin: true,
       },
     },

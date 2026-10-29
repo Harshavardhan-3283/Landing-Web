@@ -83,7 +83,7 @@ export const TeamSubmissionsModal: React.FC<TeamSubmissionsModalProps> = ({
       'Work Email',
       'Mobile Number',
       'Industry',
-      'Lead Volume',
+      'Monthly calling minutes',
       'Services',
       'Preferred Contact',
       'Created At',
